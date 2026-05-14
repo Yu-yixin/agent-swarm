@@ -95,13 +95,13 @@ PY
 
 echo "== cleanup checks =="
 docker ps --format '{{.Names}} {{.Status}} {{.Image}}'
-git worktree list
+git -C "$repo_root" worktree list
 if [[ -d "$repo_root/../.agent-worktrees" ]]; then
   find "$repo_root/../.agent-worktrees" -name '*.tmp'
 fi
 
 echo "== git cleanliness =="
-status_output="$(git status --short --untracked-files=all)"
+status_output="$(git -C "$repo_root" status --short --untracked-files=all)"
 printf '%s\n' "$status_output"
 if [[ -n "$status_output" ]]; then
   echo "runtime replay left the repo dirty" >&2
