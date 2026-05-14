@@ -225,6 +225,15 @@ class RealCodexWorkerRuntime:
             )
             raise RuntimeError(f"Docker Codex runtime preflight BLOCKED: {preflight_result.blocked_reason}")
 
+        if not launch.prompt_file_path.exists():
+            self._record_lifecycle(
+                launch.lifecycle_path,
+                event="prompt_missing",
+                message="Worker prompt handoff file is missing before launch.",
+                data={"prompt_file": str(launch.prompt_file_path)},
+            )
+            raise RuntimeError(f"Prompt handoff file is missing: {launch.prompt_file_path}")
+
         self._record_lifecycle(
             launch.lifecycle_path,
             event="agent_started",
