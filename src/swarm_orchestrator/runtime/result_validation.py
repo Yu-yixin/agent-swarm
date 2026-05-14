@@ -72,18 +72,18 @@ class RealCodexWorkerResultValidator:
             launch=launch,
             artifact_path=artifact_path,
         )
-        worker_git_status = self._run_git_status(request.host_worktree_path)
+        worker_git_status = self._run_worker_git_status(request)
         root_git_status = self._run_git_status(request.repo_path)
-        worker_head_sha = self._git_stdout(["git", "-C", request.host_worktree_path, "rev-parse", "HEAD"])
+        worker_head_sha = self._worker_git_stdout(request, "rev-parse", "HEAD")
         worker_commit_count = self._parse_commit_count(
             self._git_stdout(
                 [
                     "git",
                     "-C",
-                    request.host_worktree_path,
+                    request.repo_path,
                     "rev-list",
                     "--count",
-                    f"{request.base_branch}..HEAD",
+                    f"{request.base_branch}..{request.worker_branch}",
                 ]
             )
         )
@@ -293,6 +293,32 @@ class RealCodexWorkerResultValidator:
     def _run_git_status(self, path: Path) -> str:
         result = run_command(["git", "-C", path, "status", "--short", "--untracked-files=all"])
         return result.stdout
+
+    def _run_worker_git_status(self, request: RealCodexWorkerRequest) -> str:
+        result = run_command(
+            [
+                "git",
+                f"--git-dir={request.repo_path / '.git' / 'worktrees' / request.worker_dirname}",
+                f"--work-tree={request.host_worktree_path}",
+                "status",
+                "--short",
+                "--untracked-files=all",
+            ]
+        )
+        return result.stdout
+
+    def _worker_git_stdout(self, request: RealCodexWorkerRequest, *args: str) -> str | None:
+        result = run_command(
+            [
+                "git",
+                f"--git-dir={request.repo_path / '.git' / 'worktrees' / request.worker_dirname}",
+                f"--work-tree={request.host_worktree_path}",
+                *args,
+            ]
+        )
+        if result.return_code != 0:
+            return None
+        return result.stdout.strip() or None
 
     def _git_stdout(self, parts: list[str]) -> str | None:
         result = run_command(parts)
