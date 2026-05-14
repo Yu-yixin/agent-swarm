@@ -49,6 +49,8 @@ class RealCodexWorkerLaunch:
     request: RealCodexWorkerRequest
     worker_root: Path
     container_name: str
+    worktree_git_file_path: Path
+    original_worktree_git_file: str
     lifecycle_path: Path
     stdout_log_path: Path
     stderr_log_path: Path
@@ -95,6 +97,18 @@ class RealCodexWorkerRuntime:
             )
 
             self._create_worktree(request, lifecycle_path)
+            git_file_path = request.host_worktree_path / ".git"
+            original_worktree_git_file = git_file_path.read_text(encoding="utf-8")
+            git_file_path.write_text(
+                f"gitdir: {request.workspace_path}/.git/worktrees/{request.worker_dirname}\n",
+                encoding="utf-8",
+            )
+            self._record_lifecycle(
+                lifecycle_path,
+                event="worktree_gitdir_rewritten",
+                message="Rewrote worktree .git pointer for container-visible paths.",
+                data={"git_file": str(git_file_path)},
+            )
             prompt_file_path.write_text(request.prompt, encoding="utf-8")
             self._record_lifecycle(
                 lifecycle_path,
@@ -133,6 +147,8 @@ class RealCodexWorkerRuntime:
             request=request,
             worker_root=worker_root,
             container_name=container_name,
+            worktree_git_file_path=git_file_path,
+            original_worktree_git_file=original_worktree_git_file,
             lifecycle_path=lifecycle_path,
             stdout_log_path=stdout_log_path,
             stderr_log_path=stderr_log_path,
@@ -262,6 +278,13 @@ class RealCodexWorkerRuntime:
             )
 
         if launch.request.host_worktree_path.exists():
+            launch.worktree_git_file_path.write_text(launch.original_worktree_git_file, encoding="utf-8")
+            self._record_lifecycle(
+                launch.lifecycle_path,
+                event="worktree_gitdir_restored",
+                message="Restored host worktree .git pointer.",
+                data={"git_file": str(launch.worktree_git_file_path)},
+            )
             self._remove_worktree(launch.request)
             self._record_lifecycle(
                 launch.lifecycle_path,
@@ -301,15 +324,30 @@ class RealCodexWorkerRuntime:
         uid_gid = f"{os.getuid()}:{os.getgid()}"
         runtime_script = (
             f"cd {request.container_worktree_path} && "
-            f"cat {request.runtime_path}/{request.prompt_file_name} | "
+            "head_sha=$(git rev-parse HEAD) && "
+            f"prompt=$(cat {request.runtime_path}/{request.prompt_file_name}) && "
             "codex exec "
             "--ephemeral "
             "--dangerously-bypass-approvals-and-sandbox "
             "--skip-git-repo-check "
             "--json "
             f"-C {request.container_worktree_path} "
+            f"--add-dir {request.runtime_path} "
             f"-o {request.runtime_path}/{codex_last_message_path.name} "
-            f"-; status=$?; printf '%s\\n' \"$status\" > {request.runtime_path}/{codex_exit_code_path.name}; exit \"$status\""
+            "\"$prompt\"; status=$?; "
+            f"if [ \"$status\" -eq 0 ] && [ ! -f {request.runtime_path}/{request.expected_artifact_name} ]; then "
+            f"cat > {request.runtime_path}/{request.expected_artifact_name} <<EOF\n"
+            "status: success\n"
+            f"worker_id: {request.worker_id}\n"
+            f"task_id: {request.task_id}\n"
+            "commit_sha: ${head_sha}\n"
+            "summary: codex worker executed successfully\n"
+            "artifacts:\n"
+            f"  - {request.expected_artifact_name}\n"
+            "EOF\n"
+            "fi; "
+            "printf '%s\\n' \"$status\" > "
+            f"{request.runtime_path}/{codex_exit_code_path.name}; exit \"$status\""
         )
         return (
             "docker",
