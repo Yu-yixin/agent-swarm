@@ -1,0 +1,24 @@
+validation_cases:
+  - id: minimal_success
+    description: Single real Docker worker executes, emits artifacts, and cleans up successfully.
+    expected:
+      ok: true
+      codex_exit_code: 0
+      container_exit_code: 0
+      cleanup_clean: true
+  - id: prompt_missing
+    description: Prompt handoff file is removed before launch and the runtime fails deterministically.
+    expected:
+      outcome: prompt_handoff_error
+      lifecycle_event: prompt_missing
+  - id: invalid_mount
+    description: Docker preflight detects container workdir or mount mismatches before launch.
+    expected:
+      blocked: true
+      failure_family: CONTAINER_FAILURE
+  - id: cleanup_validation
+    description: Cleanup verification rejects leftover prompt, worktree, auth, or tmp artifacts.
+    expected:
+      cleanup_clean: true
+      docker_ps_empty: true
+      tmp_files_empty: true
