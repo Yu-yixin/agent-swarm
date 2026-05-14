@@ -6,6 +6,7 @@ import json
 from ..commands import run_command
 from ..models import LaunchArtifacts, WorkerRuntimeContext, WorkerTask
 from .base import WorkerAdapter
+from .docker_preflight import DockerCodexRuntimePreflight
 
 
 class CodexWorkerAdapter(WorkerAdapter):
@@ -20,6 +21,7 @@ class CodexWorkerAdapter(WorkerAdapter):
 
     def __init__(self, command_template: tuple[str, ...] | None = None) -> None:
         self._command_template = command_template
+        self._docker_preflight = DockerCodexRuntimePreflight()
 
     @property
     def adapter_id(self) -> str:
@@ -63,6 +65,13 @@ class CodexWorkerAdapter(WorkerAdapter):
         if self._command_template is None:
             raise RuntimeError(
                 "CodexWorkerAdapter requires a command_template for non-dry-run execution."
+            )
+
+        preflight_result = self._docker_preflight.verify(artifacts.command)
+        if preflight_result.blocked:
+            raise RuntimeError(
+                "Docker Codex runtime preflight BLOCKED: "
+                + str(preflight_result.blocked_reason)
             )
 
         command_result = run_command(artifacts.command, cwd=context.worktree_path)

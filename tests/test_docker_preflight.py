@@ -1,0 +1,103 @@
+from __future__ import annotations
+
+from pathlib import Path
+import unittest
+
+from swarm_orchestrator.adapters.docker_preflight import DockerCodexRuntimePreflight
+from swarm_orchestrator.commands import CommandResult
+
+
+class DockerCodexRuntimePreflightTests(unittest.TestCase):
+    def test_blocks_direct_host_command_template(self) -> None:
+        preflight = DockerCodexRuntimePreflight(runner=self._unexpected_runner)
+        result = preflight.verify(("codex", "exec", "{prompt}"))
+
+        self.assertTrue(result.blocked)
+        self.assertFalse(result.docker_available)
+        self.assertIn("Direct-host Codex fallback is disabled", result.blocked_reason or "")
+
+    def test_reports_codex_missing_inside_container(self) -> None:
+        def runner(parts: tuple[str | Path, ...], cwd: Path | None) -> CommandResult:
+            command = tuple(str(part) for part in parts)
+            if command[:2] == ("docker", "--version"):
+                return CommandResult(
+                    command="docker --version",
+                    return_code=0,
+                    stdout="Docker version 1.0.0\n",
+                    stderr="",
+                )
+            return CommandResult(
+                command="probe",
+                return_code=0,
+                stdout="PWD=/workspace\nGIT=1\nCODEX=0\nAUTH_ENV=1\n",
+                stderr="",
+            )
+
+        preflight = DockerCodexRuntimePreflight(runner=runner)
+        result = preflight.verify(
+            (
+                "docker",
+                "run",
+                "--rm",
+                "-v",
+                "/host:/workspace",
+                "-w",
+                "/workspace",
+                "node:22-bullseye",
+                "codex",
+                "exec",
+                "{prompt}",
+            )
+        )
+
+        self.assertTrue(result.docker_available)
+        self.assertTrue(result.image_configured)
+        self.assertTrue(result.mount_verified)
+        self.assertTrue(result.git_in_container)
+        self.assertFalse(result.codex_in_container)
+        self.assertTrue(result.auth_env_in_container)
+        self.assertEqual(result.docker_image, "node:22-bullseye")
+        self.assertEqual(result.blocked_reason, "codex is missing inside Docker image 'node:22-bullseye'.")
+
+    def test_reports_auth_env_missing_after_git_and_codex_pass(self) -> None:
+        def runner(parts: tuple[str | Path, ...], cwd: Path | None) -> CommandResult:
+            command = tuple(str(part) for part in parts)
+            if command[:2] == ("docker", "--version"):
+                return CommandResult(
+                    command="docker --version",
+                    return_code=0,
+                    stdout="Docker version 1.0.0\n",
+                    stderr="",
+                )
+            return CommandResult(
+                command="probe",
+                return_code=0,
+                stdout="PWD=/workspace\nGIT=1\nCODEX=1\nAUTH_ENV=0\n",
+                stderr="",
+            )
+
+        preflight = DockerCodexRuntimePreflight(runner=runner)
+        result = preflight.verify(
+            (
+                "docker",
+                "run",
+                "-v",
+                "/host:/workspace",
+                "-w",
+                "/workspace",
+                "codex-image:latest",
+                "codex",
+                "exec",
+                "{prompt}",
+            )
+        )
+
+        self.assertTrue(result.blocked)
+        self.assertIn("Codex auth/env is missing inside the Docker container.", result.blocked_reason or "")
+
+    def _unexpected_runner(self, parts: tuple[str | Path, ...], cwd: Path | None) -> CommandResult:
+        raise AssertionError(f"unexpected runner call: {parts!r}")
+
+
+if __name__ == "__main__":
+    unittest.main()
