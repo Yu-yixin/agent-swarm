@@ -4,6 +4,8 @@ Worktree-based orchestration foundation for deterministic, isolated, auditable e
 
 Repository and engineering start governance live in [GOVERNANCE.md](GOVERNANCE.md). That document is the single source of truth for the Repository Bootstrap Contract and the rule that feature work is forbidden before bootstrap completes.
 
+Docker-based real Codex runtime setup is documented in [docs/runtime/codex_docker_runtime.md](docs/runtime/codex_docker_runtime.md).
+
 ## Included
 
 - Standardized worker task entry artifacts
