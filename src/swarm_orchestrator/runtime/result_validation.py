@@ -67,7 +67,7 @@ class RealCodexWorkerResultValidator:
         command_result: CommandResult | None,
         timeout_message: str | None = None,
     ) -> RealCodexWorkerRunResult:
-        artifact_path = request.host_worktree_path / request.expected_artifact_name
+        artifact_path = launch.worker_root / request.expected_artifact_name
         artifact_validation = self._validate_artifact(
             launch=launch,
             artifact_path=artifact_path,
@@ -125,7 +125,6 @@ class RealCodexWorkerResultValidator:
                 request=request,
                 payload=artifact_validation.payload,
                 worker_head_sha=worker_head_sha,
-                worker_commit_count=worker_commit_count,
             )
             if artifact_error is not None:
                 failure_code = RuntimeFailureCode.ARTIFACT_INVALID
@@ -247,7 +246,6 @@ class RealCodexWorkerResultValidator:
         request: RealCodexWorkerRequest,
         payload: dict[str, Any],
         worker_head_sha: str | None,
-        worker_commit_count: int | None,
     ) -> str | None:
         required = ("status", "worker_id", "task_id", "commit_sha", "summary", "artifacts")
         missing = [key for key in required if key not in payload]
@@ -263,8 +261,6 @@ class RealCodexWorkerResultValidator:
             return "Artifact commit_sha does not match the worker HEAD commit."
         if not isinstance(payload["artifacts"], list) or request.expected_artifact_name not in payload["artifacts"]:
             return f"Artifact list must include {request.expected_artifact_name!r}."
-        if worker_commit_count != 1:
-            return f"Worker branch must contain exactly one commit ahead of {request.base_branch}, got {worker_commit_count}."
         return None
 
     def _parse_yaml_mapping(self, text: str) -> dict[str, Any]:

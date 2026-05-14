@@ -234,6 +234,61 @@ class DockerCodexRuntimePreflightTests(unittest.TestCase):
         self.assertTrue(result.chatgpt_login_exec_usable)
         self.assertIsNone(result.blocked_reason)
 
+    def test_custom_codex_home_with_user_and_name_options_is_detected(self) -> None:
+        def runner(parts: tuple[str | Path, ...], cwd: Path | None) -> CommandResult:
+            command = tuple(str(part) for part in parts)
+            if command[:2] == ("docker", "--version"):
+                return CommandResult(
+                    command="docker --version",
+                    return_code=0,
+                    stdout="Docker version 1.0.0\n",
+                    stderr="",
+                )
+            return CommandResult(
+                command="probe",
+                return_code=0,
+                stdout=(
+                    "PWD=/workspace\nGIT=1\nCODEX=1\nAUTH_ENV=0\n"
+                    "CODEX_HOME_VISIBLE=1\nCODEX_HOME_WRITABLE=1\nCODEX_HOME_EXEC_USABLE=1\n"
+                ),
+                stderr="",
+            )
+
+        preflight = DockerCodexRuntimePreflight(runner=runner)
+        result = preflight.verify(
+            (
+                "docker",
+                "run",
+                "--rm",
+                "--name",
+                "swarm-demo",
+                "--user",
+                "1000:1000",
+                "-e",
+                "HOME=/tmp",
+                "-e",
+                "CODEX_HOME=/codex-home",
+                "-e",
+                "CODEX_ALLOW_CHATGPT_LOGIN_MOUNT=1",
+                "-v",
+                "/host:/workspace",
+                "-v",
+                "/auth:/codex-home",
+                "-w",
+                "/workspace",
+                "codex-image:latest",
+                "codex",
+                "exec",
+                "{prompt}",
+            )
+        )
+
+        self.assertEqual(result.codex_home_path, "/codex-home")
+        self.assertTrue(result.mount_verified)
+        self.assertTrue(result.codex_in_container)
+        self.assertTrue(result.chatgpt_login_exec_usable)
+        self.assertIsNone(result.blocked_reason)
+
     def _unexpected_runner(self, parts: tuple[str | Path, ...], cwd: Path | None) -> CommandResult:
         raise AssertionError(f"unexpected runner call: {parts!r}")
 
