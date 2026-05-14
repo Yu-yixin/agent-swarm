@@ -14,10 +14,7 @@ AUTH_ENV_CANDIDATES = (
     "CODEX_AUTH_TOKEN",
 )
 CHATGPT_LOGIN_ALLOW_ENV = "CODEX_ALLOW_CHATGPT_LOGIN_MOUNT"
-CODEX_HOME_AUTH_FILES = (
-    "/root/.codex/config.toml",
-    "/root/.codex/auth.json",
-)
+DEFAULT_CODEX_HOME = "/root/.codex"
 
 
 @dataclass(slots=True)
@@ -25,6 +22,7 @@ class DockerRunConfiguration:
     docker_prefix: tuple[str, ...]
     image: str
     container_workdir: str | None
+    codex_home_path: str
 
 
 @dataclass(slots=True)
@@ -42,6 +40,7 @@ class DockerCodexPreflightResult:
     blocked_reason: str | None
     docker_image: str | None = None
     container_workdir: str | None = None
+    codex_home_path: str | None = None
     probe_command: str = ""
     probe_stdout: str = ""
     probe_stderr: str = ""
@@ -78,6 +77,7 @@ class DockerCodexRuntimePreflight:
                     "Direct-host Codex fallback is disabled. Configure a Docker-based "
                     "`docker run ... codex ...` command_template."
                 ),
+                codex_home_path=None,
             )
 
         docker_check = self._runner(("docker", "--version"), None)
@@ -97,6 +97,7 @@ class DockerCodexRuntimePreflight:
                 blocked_reason=f"Docker runtime unavailable: {reason}",
                 docker_image=configuration.image,
                 container_workdir=configuration.container_workdir,
+                codex_home_path=configuration.codex_home_path,
                 probe_command=docker_check.command,
                 probe_stdout=docker_check.stdout,
                 probe_stderr=docker_check.stderr,
@@ -106,7 +107,7 @@ class DockerCodexRuntimePreflight:
             configuration.image,
             "bash",
             "-lc",
-            self._probe_script(configuration.container_workdir),
+            self._probe_script(configuration.container_workdir, configuration.codex_home_path),
         )
         probe_result = self._runner(probe_command, None)
         if probe_result.return_code != 0:
@@ -128,6 +129,7 @@ class DockerCodexRuntimePreflight:
                 ),
                 docker_image=configuration.image,
                 container_workdir=configuration.container_workdir,
+                codex_home_path=configuration.codex_home_path,
                 probe_command=probe_result.command,
                 probe_stdout=probe_result.stdout,
                 probe_stderr=probe_result.stderr,
@@ -159,7 +161,7 @@ class DockerCodexRuntimePreflight:
         elif chatgpt_login_mount_visible and not chatgpt_login_mount_writable:
             blocked_reason = (
                 "Codex auth is missing inside the Docker container. ChatGPT login mount is visible "
-                "at /root/.codex but is read-only or otherwise not writable, so `codex exec` is "
+                f"at {configuration.codex_home_path} but is read-only or otherwise not writable, so `codex exec` is "
                 "not usable on this machine."
             )
         elif chatgpt_login_mount_visible and chatgpt_login_mount_writable and not chatgpt_login_exec_usable:
@@ -188,6 +190,7 @@ class DockerCodexRuntimePreflight:
             blocked_reason=blocked_reason,
             docker_image=configuration.image,
             container_workdir=configuration.container_workdir,
+            codex_home_path=configuration.codex_home_path,
             probe_command=probe_result.command,
             probe_stdout=probe_result.stdout,
             probe_stderr=probe_result.stderr,
@@ -201,6 +204,7 @@ class DockerCodexRuntimePreflight:
 
         docker_prefix: list[str] = ["docker", "run"]
         container_workdir: str | None = None
+        codex_home_path = DEFAULT_CODEX_HOME
         index = 2
         while index < len(command):
             token = command[index]
@@ -211,6 +215,8 @@ class DockerCodexRuntimePreflight:
                 docker_prefix.extend((token, value))
                 if token in {"-w", "--workdir"}:
                     container_workdir = value
+                if token in {"-e", "--env"}:
+                    codex_home_path = self._parse_codex_home_value(value, codex_home_path)
                 index += 2
                 continue
             if token.startswith("--volume=") or token.startswith("--mount="):
@@ -224,6 +230,8 @@ class DockerCodexRuntimePreflight:
                 continue
             if token.startswith("--env=") or token.startswith("--env-file="):
                 docker_prefix.append(token)
+                if token.startswith("--env="):
+                    codex_home_path = self._parse_codex_home_value(token.split("=", 1)[1], codex_home_path)
                 index += 1
                 continue
             if token.startswith("-w") and token != "-w":
@@ -237,6 +245,7 @@ class DockerCodexRuntimePreflight:
                 continue
             if token.startswith("-e") and token != "-e":
                 docker_prefix.append(token)
+                codex_home_path = self._parse_codex_home_value(token[2:], codex_home_path)
                 index += 1
                 continue
             if token.startswith("--"):
@@ -247,18 +256,27 @@ class DockerCodexRuntimePreflight:
                 docker_prefix=tuple(docker_prefix),
                 image=token,
                 container_workdir=container_workdir,
+                codex_home_path=codex_home_path,
             )
         return None
 
-    def _probe_script(self, container_workdir: str | None) -> str:
+    def _parse_codex_home_value(self, value: str, current: str) -> str:
+        if not value.startswith("CODEX_HOME="):
+            return current
+        configured = value.split("=", 1)[1].strip()
+        return configured or current
+
+    def _probe_script(self, container_workdir: str | None, codex_home_path: str) -> str:
         workdir_check = f"PWD={container_workdir}" if container_workdir else "PWD=$PWD"
+        config_file = f"{codex_home_path}/config.toml"
+        auth_file = f"{codex_home_path}/auth.json"
         return f"""
 set -eu
 printf '%s\\n' "{workdir_check}"
 if command -v git >/dev/null 2>&1; then echo GIT=1; else echo GIT=0; fi
 if command -v codex >/dev/null 2>&1; then echo CODEX=1; else echo CODEX=0; fi
 if env | grep -Eq '^({'|'.join(AUTH_ENV_CANDIDATES)})='; then echo AUTH_ENV=1; else echo AUTH_ENV=0; fi
-if test -f "{CODEX_HOME_AUTH_FILES[0]}" && test -f "{CODEX_HOME_AUTH_FILES[1]}"; then echo CODEX_HOME_VISIBLE=1; else echo CODEX_HOME_VISIBLE=0; fi
-if test -w /root/.codex; then echo CODEX_HOME_WRITABLE=1; else echo CODEX_HOME_WRITABLE=0; fi
-if test -f "{CODEX_HOME_AUTH_FILES[0]}" && test -f "{CODEX_HOME_AUTH_FILES[1]}" && test -w /root/.codex && env | grep -Eq '^{CHATGPT_LOGIN_ALLOW_ENV}=1$'; then echo CODEX_HOME_EXEC_USABLE=1; else echo CODEX_HOME_EXEC_USABLE=0; fi
+if test -f "{config_file}" && test -f "{auth_file}"; then echo CODEX_HOME_VISIBLE=1; else echo CODEX_HOME_VISIBLE=0; fi
+if test -w "{codex_home_path}"; then echo CODEX_HOME_WRITABLE=1; else echo CODEX_HOME_WRITABLE=0; fi
+if test -f "{config_file}" && test -f "{auth_file}" && test -w "{codex_home_path}" && env | grep -Eq '^{CHATGPT_LOGIN_ALLOW_ENV}=1$'; then echo CODEX_HOME_EXEC_USABLE=1; else echo CODEX_HOME_EXEC_USABLE=0; fi
 """

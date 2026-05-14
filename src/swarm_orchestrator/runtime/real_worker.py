@@ -1,0 +1,375 @@
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import UTC, datetime
+import json
+import os
+from pathlib import Path
+import shutil
+import tempfile
+
+from ..adapters.docker_preflight import CHATGPT_LOGIN_ALLOW_ENV, DockerCodexRuntimePreflight
+from ..commands import CommandResult, run_command, shell_join
+
+
+AUTH_SOURCE_FILES = ("auth.json", "config.toml")
+
+
+@dataclass(slots=True)
+class RealCodexWorkerRequest:
+    repo_path: Path
+    base_branch: str
+    docker_image: str
+    output_root: Path
+    prompt: str
+    worker_id: str = "W01"
+    task_id: str = "hello_validation"
+    worker_dirname: str = "demo-worker"
+    worker_branch: str = "agent/W01-hello-validation"
+    workspace_path: str = "/workspace"
+    desktop_path: str = "/desktop"
+    runtime_path: str = "/runtime"
+    codex_home_path: str = "/codex-home"
+    prompt_file_name: str = "prompt.txt"
+    expected_artifact_name: str = "agent_result.yaml"
+
+    @property
+    def host_worktree_path(self) -> Path:
+        return self.repo_path.parent / ".agent-worktrees" / self.worker_dirname
+
+    @property
+    def container_worktree_path(self) -> str:
+        return f"{self.desktop_path}/.agent-worktrees/{self.worker_dirname}"
+
+
+@dataclass(slots=True)
+class RealCodexWorkerLaunch:
+    request: RealCodexWorkerRequest
+    worker_root: Path
+    lifecycle_path: Path
+    stdout_log_path: Path
+    stderr_log_path: Path
+    codex_last_message_path: Path
+    runtime_contract_path: Path
+    prompt_file_path: Path
+    host_auth_home_path: Path
+    command: tuple[str, ...]
+    preflight_result_path: Path
+    create_worktree_command: str
+    cleanup_worktree_commands: tuple[str, ...]
+
+
+class RealCodexWorkerRuntime:
+    def __init__(self, *, preflight: DockerCodexRuntimePreflight | None = None) -> None:
+        self._preflight = preflight or DockerCodexRuntimePreflight()
+
+    def prepare(self, request: RealCodexWorkerRequest) -> RealCodexWorkerLaunch:
+        worker_root = request.output_root / request.task_id
+        if worker_root.exists():
+            shutil.rmtree(worker_root)
+        worker_root.mkdir(parents=True, exist_ok=True)
+
+        lifecycle_path = worker_root / "worker-lifecycle.jsonl"
+        stdout_log_path = worker_root / "worker-stdout.log"
+        stderr_log_path = worker_root / "worker-stderr.log"
+        codex_last_message_path = worker_root / "codex-last-message.txt"
+        runtime_contract_path = worker_root / "worker-runtime-contract.json"
+        prompt_file_path = worker_root / request.prompt_file_name
+        preflight_result_path = worker_root / "docker-preflight.json"
+
+        host_auth_home_path = Path(tempfile.mkdtemp(prefix="codex-home-"))
+        try:
+            self._copy_auth_home(host_auth_home_path)
+
+            self._record_lifecycle(
+                lifecycle_path,
+                event="auth_home_prepared",
+                message="Prepared isolated writable CODEX_HOME copy.",
+                data={"codex_home_path": str(host_auth_home_path)},
+            )
+
+            self._create_worktree(request, lifecycle_path)
+            prompt_file_path.write_text(request.prompt, encoding="utf-8")
+            self._record_lifecycle(
+                lifecycle_path,
+                event="prompt_written",
+                message="Worker prompt file prepared.",
+                data={"prompt_file": prompt_file_path.name},
+            )
+
+            contract_payload = {
+                "worker_id": request.worker_id,
+                "task_id": request.task_id,
+                "workspace_path": request.workspace_path,
+                "worktree_path": request.container_worktree_path,
+                "prompt_file": request.prompt_file_name,
+                "expected_artifact": request.expected_artifact_name,
+            }
+            runtime_contract_path.write_text(
+                json.dumps(contract_payload, indent=2, sort_keys=True) + "\n",
+                encoding="utf-8",
+            )
+
+            command = self._build_command(request, worker_root, host_auth_home_path, codex_last_message_path)
+        except Exception:
+            self._cleanup_auth_home(host_auth_home_path)
+            self._remove_worktree(request)
+            raise
+
+        return RealCodexWorkerLaunch(
+            request=request,
+            worker_root=worker_root,
+            lifecycle_path=lifecycle_path,
+            stdout_log_path=stdout_log_path,
+            stderr_log_path=stderr_log_path,
+            codex_last_message_path=codex_last_message_path,
+            runtime_contract_path=runtime_contract_path,
+            prompt_file_path=prompt_file_path,
+            host_auth_home_path=host_auth_home_path,
+            command=command,
+            preflight_result_path=preflight_result_path,
+            create_worktree_command=shell_join(
+                [
+                    "git",
+                    "-C",
+                    request.repo_path,
+                    "worktree",
+                    "add",
+                    "-b",
+                    request.worker_branch,
+                    request.host_worktree_path,
+                    request.base_branch,
+                ]
+            ),
+            cleanup_worktree_commands=(
+                shell_join(
+                    [
+                        "git",
+                        "-C",
+                        request.repo_path,
+                        "worktree",
+                        "remove",
+                        "--force",
+                        request.host_worktree_path,
+                    ]
+                ),
+                shell_join(["git", "-C", request.repo_path, "branch", "-D", request.worker_branch]),
+            ),
+        )
+
+    def launch(self, launch: RealCodexWorkerLaunch) -> CommandResult:
+        preflight_result = self._preflight.verify(launch.command)
+        launch.preflight_result_path.write_text(
+            json.dumps(
+                {
+                    "docker_available": preflight_result.docker_available,
+                    "image_configured": preflight_result.image_configured,
+                    "mount_verified": preflight_result.mount_verified,
+                    "git_in_container": preflight_result.git_in_container,
+                    "codex_in_container": preflight_result.codex_in_container,
+                    "auth_env_in_container": preflight_result.auth_env_in_container,
+                    "chatgpt_login_mount_visible": preflight_result.chatgpt_login_mount_visible,
+                    "chatgpt_login_mount_writable": preflight_result.chatgpt_login_mount_writable,
+                    "chatgpt_login_exec_usable": preflight_result.chatgpt_login_exec_usable,
+                    "direct_host_fallback_disabled": preflight_result.direct_host_fallback_disabled,
+                    "blocked_reason": preflight_result.blocked_reason,
+                    "docker_image": preflight_result.docker_image,
+                    "container_workdir": preflight_result.container_workdir,
+                    "probe_command": preflight_result.probe_command,
+                    "probe_stdout": preflight_result.probe_stdout,
+                    "probe_stderr": preflight_result.probe_stderr,
+                },
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        if preflight_result.blocked:
+            self._record_lifecycle(
+                launch.lifecycle_path,
+                event="preflight_blocked",
+                message="Docker preflight blocked worker launch.",
+                data={"blocked_reason": preflight_result.blocked_reason},
+            )
+            raise RuntimeError(f"Docker Codex runtime preflight BLOCKED: {preflight_result.blocked_reason}")
+
+        self._record_lifecycle(
+            launch.lifecycle_path,
+            event="agent_started",
+            message="Launching Dockerized Codex worker.",
+            data={"command": shell_join(launch.command)},
+        )
+        command_result = run_command(launch.command)
+        launch.stdout_log_path.write_text(command_result.stdout, encoding="utf-8")
+        launch.stderr_log_path.write_text(command_result.stderr, encoding="utf-8")
+        self._record_lifecycle(
+            launch.lifecycle_path,
+            event="agent_exited",
+            message="Dockerized Codex worker finished.",
+            data={"return_code": command_result.return_code},
+        )
+        return command_result
+
+    def cleanup(self, launch: RealCodexWorkerLaunch) -> None:
+        if launch.prompt_file_path.exists():
+            launch.prompt_file_path.unlink()
+            self._record_lifecycle(
+                launch.lifecycle_path,
+                event="prompt_cleaned",
+                message="Removed transient prompt file.",
+            )
+
+        if launch.request.host_worktree_path.exists():
+            self._remove_worktree(launch.request)
+            self._record_lifecycle(
+                launch.lifecycle_path,
+                event="worktree_removed",
+                message="Removed worker worktree.",
+                data={"worktree_path": str(launch.request.host_worktree_path)},
+            )
+
+        delete_branch = run_command(
+            ["git", "-C", launch.request.repo_path, "branch", "-D", launch.request.worker_branch]
+        )
+        branch_removed = delete_branch.return_code == 0
+        self._record_lifecycle(
+            launch.lifecycle_path,
+            event="branch_removed",
+            message="Removed worker branch.",
+            data={"branch": launch.request.worker_branch, "removed": branch_removed},
+        )
+
+        if launch.host_auth_home_path.exists():
+            self._cleanup_auth_home(launch.host_auth_home_path)
+            self._record_lifecycle(
+                launch.lifecycle_path,
+                event="auth_home_removed",
+                message="Removed isolated writable CODEX_HOME copy.",
+            )
+
+    def _build_command(
+        self,
+        request: RealCodexWorkerRequest,
+        worker_root: Path,
+        auth_home_path: Path,
+        codex_last_message_path: Path,
+    ) -> tuple[str, ...]:
+        uid_gid = f"{os.getuid()}:{os.getgid()}"
+        runtime_script = (
+            f"cd {request.container_worktree_path} && "
+            f"cat {request.runtime_path}/{request.prompt_file_name} | "
+            "codex exec "
+            "--ephemeral "
+            "--dangerously-bypass-approvals-and-sandbox "
+            "--skip-git-repo-check "
+            "--json "
+            f"-C {request.container_worktree_path} "
+            f"-o {request.runtime_path}/{codex_last_message_path.name} "
+            "-"
+        )
+        return (
+            "docker",
+            "run",
+            "--rm",
+            "--user",
+            uid_gid,
+            "-e",
+            "HOME=/tmp",
+            "-e",
+            f"CODEX_HOME={request.codex_home_path}",
+            "-e",
+            f"{CHATGPT_LOGIN_ALLOW_ENV}=1",
+            "-v",
+            f"{request.repo_path}:{request.workspace_path}:ro",
+            "-v",
+            f"{request.repo_path.parent}:{request.desktop_path}",
+            "-v",
+            f"{worker_root}:{request.runtime_path}",
+            "-v",
+            f"{auth_home_path}:{request.codex_home_path}",
+            "-w",
+            request.container_worktree_path,
+            request.docker_image,
+            "bash",
+            "-lc",
+            runtime_script,
+        )
+
+    def _copy_auth_home(self, destination: Path) -> None:
+        source_root = Path.home() / ".codex"
+        for name in AUTH_SOURCE_FILES:
+            source_path = source_root / name
+            if not source_path.exists():
+                raise RuntimeError(f"Required Codex auth file is missing: {source_path}")
+            shutil.copy2(source_path, destination / name)
+
+    def _cleanup_auth_home(self, path: Path) -> None:
+        if path.exists():
+            shutil.rmtree(path, ignore_errors=True)
+
+    def _create_worktree(self, request: RealCodexWorkerRequest, lifecycle_path: Path) -> None:
+        if request.host_worktree_path.exists():
+            raise RuntimeError(f"Worker worktree path already exists: {request.host_worktree_path}")
+
+        existing_branch = run_command(
+            ["git", "-C", request.repo_path, "show-ref", "--verify", f"refs/heads/{request.worker_branch}"]
+        )
+        if existing_branch.return_code == 0:
+            raise RuntimeError(f"Worker branch already exists: {request.worker_branch}")
+
+        request.host_worktree_path.parent.mkdir(parents=True, exist_ok=True)
+        create_result = run_command(
+            [
+                "git",
+                "-C",
+                request.repo_path,
+                "worktree",
+                "add",
+                "-b",
+                request.worker_branch,
+                request.host_worktree_path,
+                request.base_branch,
+            ]
+        )
+        if create_result.return_code != 0:
+            raise RuntimeError(create_result.stderr.strip() or "Failed to create worker worktree.")
+        self._record_lifecycle(
+            lifecycle_path,
+            event="worktree_created",
+            message="Created isolated worker worktree.",
+            data={
+                "worktree_path": str(request.host_worktree_path),
+                "branch": request.worker_branch,
+            },
+        )
+
+    def _remove_worktree(self, request: RealCodexWorkerRequest) -> None:
+        run_command(
+            [
+                "git",
+                "-C",
+                request.repo_path,
+                "worktree",
+                "remove",
+                "--force",
+                request.host_worktree_path,
+            ]
+        )
+
+    def _record_lifecycle(
+        self,
+        path: Path,
+        *,
+        event: str,
+        message: str,
+        data: dict[str, object] | None = None,
+    ) -> None:
+        payload = {
+            "timestamp": datetime.now(UTC).isoformat(),
+            "event": event,
+            "message": message,
+            "data": data or {},
+        }
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(payload, sort_keys=True) + "\n")
