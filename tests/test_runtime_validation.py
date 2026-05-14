@@ -87,6 +87,8 @@ class FakeRuntime:
             request=request,
             worker_root=worker_root,
             container_name="swarm-hello-validation",
+            worktree_git_file_path=request.host_worktree_path / ".git",
+            original_worktree_git_file=(request.host_worktree_path / ".git").read_text(encoding="utf-8"),
             lifecycle_path=lifecycle_path,
             stdout_log_path=stdout_log_path,
             stderr_log_path=stderr_log_path,
