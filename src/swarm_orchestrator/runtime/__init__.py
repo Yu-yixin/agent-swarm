@@ -1,3 +1,11 @@
+from .multi_worker import (
+    MultiWorkerSupervisorRequest,
+    MultiWorkerSupervisorResult,
+    MultiWorkerSupervisorRunner,
+    SupervisorCleanupSummary,
+    SupervisorWorkerSpec,
+    WorkerSummary,
+)
 from .real_worker import RealCodexWorkerLaunch, RealCodexWorkerRequest, RealCodexWorkerRuntime
 from .result_validation import (
     RealCodexWorkerResultValidator,
@@ -7,6 +15,9 @@ from .result_validation import (
 )
 
 __all__ = [
+    "MultiWorkerSupervisorRequest",
+    "MultiWorkerSupervisorResult",
+    "MultiWorkerSupervisorRunner",
     "RealCodexWorkerLaunch",
     "RealCodexWorkerRequest",
     "RealCodexWorkerRuntime",
@@ -14,4 +25,7 @@ __all__ = [
     "RealCodexWorkerRunResult",
     "RealCodexWorkerValidationRunner",
     "RuntimeFailureCode",
+    "SupervisorCleanupSummary",
+    "SupervisorWorkerSpec",
+    "WorkerSummary",
 ]
