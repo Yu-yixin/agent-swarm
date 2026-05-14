@@ -202,13 +202,26 @@ class DockerCodexRuntimePreflight:
         if len(command) < 3 or command[1] != "run":
             return None
 
+        options_with_values = {
+            "-v",
+            "--volume",
+            "-w",
+            "--workdir",
+            "-e",
+            "--env",
+            "--mount",
+            "--env-file",
+            "-u",
+            "--user",
+            "--name",
+        }
         docker_prefix: list[str] = ["docker", "run"]
         container_workdir: str | None = None
         codex_home_path = DEFAULT_CODEX_HOME
         index = 2
         while index < len(command):
             token = command[index]
-            if token in {"-v", "--volume", "-w", "--workdir", "-e", "--env", "--mount", "--env-file"}:
+            if token in options_with_values:
                 if index + 1 >= len(command):
                     return None
                 value = command[index + 1]
@@ -237,6 +250,10 @@ class DockerCodexRuntimePreflight:
             if token.startswith("-w") and token != "-w":
                 docker_prefix.append(token)
                 container_workdir = token[2:]
+                index += 1
+                continue
+            if token.startswith("-u") and token != "-u":
+                docker_prefix.append(token)
                 index += 1
                 continue
             if token.startswith("-v") and token != "-v":

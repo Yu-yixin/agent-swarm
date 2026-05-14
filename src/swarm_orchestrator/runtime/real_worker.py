@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 
 from ..adapters.docker_preflight import CHATGPT_LOGIN_ALLOW_ENV, DockerCodexRuntimePreflight
@@ -32,6 +33,7 @@ class RealCodexWorkerRequest:
     codex_home_path: str = "/codex-home"
     prompt_file_name: str = "prompt.txt"
     expected_artifact_name: str = "agent_result.yaml"
+    timeout_seconds: int = 300
 
     @property
     def host_worktree_path(self) -> Path:
@@ -46,10 +48,12 @@ class RealCodexWorkerRequest:
 class RealCodexWorkerLaunch:
     request: RealCodexWorkerRequest
     worker_root: Path
+    container_name: str
     lifecycle_path: Path
     stdout_log_path: Path
     stderr_log_path: Path
     codex_last_message_path: Path
+    codex_exit_code_path: Path
     runtime_contract_path: Path
     prompt_file_path: Path
     host_auth_home_path: Path
@@ -73,11 +77,13 @@ class RealCodexWorkerRuntime:
         stdout_log_path = worker_root / "worker-stdout.log"
         stderr_log_path = worker_root / "worker-stderr.log"
         codex_last_message_path = worker_root / "codex-last-message.txt"
+        codex_exit_code_path = worker_root / "codex-exit-code.txt"
         runtime_contract_path = worker_root / "worker-runtime-contract.json"
         prompt_file_path = worker_root / request.prompt_file_name
         preflight_result_path = worker_root / "docker-preflight.json"
 
         host_auth_home_path = Path(tempfile.mkdtemp(prefix="codex-home-"))
+        container_name = f"swarm-{request.task_id}"
         try:
             self._copy_auth_home(host_auth_home_path)
 
@@ -110,7 +116,14 @@ class RealCodexWorkerRuntime:
                 encoding="utf-8",
             )
 
-            command = self._build_command(request, worker_root, host_auth_home_path, codex_last_message_path)
+            command = self._build_command(
+                request,
+                worker_root,
+                host_auth_home_path,
+                codex_last_message_path,
+                codex_exit_code_path,
+                container_name,
+            )
         except Exception:
             self._cleanup_auth_home(host_auth_home_path)
             self._remove_worktree(request)
@@ -119,10 +132,12 @@ class RealCodexWorkerRuntime:
         return RealCodexWorkerLaunch(
             request=request,
             worker_root=worker_root,
+            container_name=container_name,
             lifecycle_path=lifecycle_path,
             stdout_log_path=stdout_log_path,
             stderr_log_path=stderr_log_path,
             codex_last_message_path=codex_last_message_path,
+            codex_exit_code_path=codex_exit_code_path,
             runtime_contract_path=runtime_contract_path,
             prompt_file_path=prompt_file_path,
             host_auth_home_path=host_auth_home_path,
@@ -200,7 +215,33 @@ class RealCodexWorkerRuntime:
             message="Launching Dockerized Codex worker.",
             data={"command": shell_join(launch.command)},
         )
-        command_result = run_command(launch.command)
+        try:
+            completed = subprocess.run(
+                [str(part) for part in launch.command],
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=launch.request.timeout_seconds,
+            )
+        except subprocess.TimeoutExpired as exc:
+            launch.stdout_log_path.write_text(exc.stdout or "", encoding="utf-8")
+            launch.stderr_log_path.write_text(exc.stderr or "", encoding="utf-8")
+            self._record_lifecycle(
+                launch.lifecycle_path,
+                event="agent_timeout",
+                message="Dockerized Codex worker timed out.",
+                data={"timeout_seconds": launch.request.timeout_seconds},
+            )
+            raise TimeoutError(
+                f"Dockerized Codex worker timed out after {launch.request.timeout_seconds} seconds."
+            ) from exc
+
+        command_result = CommandResult(
+            command=shell_join(launch.command),
+            return_code=completed.returncode,
+            stdout=completed.stdout,
+            stderr=completed.stderr,
+        )
         launch.stdout_log_path.write_text(command_result.stdout, encoding="utf-8")
         launch.stderr_log_path.write_text(command_result.stderr, encoding="utf-8")
         self._record_lifecycle(
@@ -254,6 +295,8 @@ class RealCodexWorkerRuntime:
         worker_root: Path,
         auth_home_path: Path,
         codex_last_message_path: Path,
+        codex_exit_code_path: Path,
+        container_name: str,
     ) -> tuple[str, ...]:
         uid_gid = f"{os.getuid()}:{os.getgid()}"
         runtime_script = (
@@ -266,12 +309,14 @@ class RealCodexWorkerRuntime:
             "--json "
             f"-C {request.container_worktree_path} "
             f"-o {request.runtime_path}/{codex_last_message_path.name} "
-            "-"
+            f"-; status=$?; printf '%s\\n' \"$status\" > {request.runtime_path}/{codex_exit_code_path.name}; exit \"$status\""
         )
         return (
             "docker",
             "run",
             "--rm",
+            "--name",
+            container_name,
             "--user",
             uid_gid,
             "-e",
