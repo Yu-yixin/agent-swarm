@@ -26,7 +26,7 @@ The current preflight verifies all of the following before real Codex execution:
 4. the container workdir is mounted correctly
 5. `git` exists inside the container
 6. `codex` exists inside the container
-7. at least one supported auth/env variable is visible inside the container
+7. at least one supported auth source is visible inside the container
 
 Supported auth/env variable names:
 
@@ -34,6 +34,17 @@ Supported auth/env variable names:
 - `OPENAI_ACCESS_TOKEN`
 - `CODEX_API_KEY`
 - `CODEX_AUTH_TOKEN`
+
+Optional ChatGPT login mount recognized by preflight:
+
+```bash
+-v "$HOME/.codex:/root/.codex:ro"
+```
+
+The current preflight can distinguish:
+
+- API-key style auth injected through environment variables
+- ChatGPT login state mounted read-only at `/root/.codex`
 
 The preflight intentionally does not accept a direct-host `codex exec` fallback.
 
@@ -127,6 +138,7 @@ Allowed patterns:
 - `-e CODEX_API_KEY`
 - `-e CODEX_AUTH_TOKEN`
 - `--env-file /safe/local/path/to/runtime.env`
+- `-v "$HOME/.codex:/root/.codex:ro"`
 
 Forbidden patterns:
 
@@ -140,11 +152,16 @@ Example safe launch:
 ```bash
 docker run --rm \
   -v "$HOST_DESKTOP_ROOT:/desktop" \
+  -v "$HOME/.codex:/root/.codex:ro" \
   -w "/desktop/.agent-worktrees/W01-create-hello-world-file" \
   -e OPENAI_API_KEY \
   <codex-runtime-image> \
   codex exec --skip-git-repo-check "Create hello world"
 ```
+
+Important note:
+
+On this machine, a read-only `~/.codex` mount is detectable by preflight, and `codex --version` works with that mount, but an authenticated `codex exec` currently fails because the CLI attempts to write inside `/root/.codex`. That means ChatGPT login state is not currently reusable inside Docker with a strict read-only mount alone.
 
 ## Example Command Template
 
@@ -153,6 +170,7 @@ The orchestrator command template should follow this shape:
 ```bash
 docker run --rm \
   -v "<host_mount_root>:<container_mount_root>" \
+  -v "$HOME/.codex:/root/.codex:ro" \
   -w "<container_worker_worktree_path>" \
   -e OPENAI_API_KEY \
   <codex_runtime_image> \
@@ -164,6 +182,7 @@ Example using a Desktop-level mount:
 ```bash
 docker run --rm \
   -v "/mnt/c/Users/yuyix/Desktop:/desktop" \
+  -v "$HOME/.codex:/root/.codex:ro" \
   -w "/desktop/.agent-worktrees/W01-create-hello-world-file" \
   -e OPENAI_API_KEY \
   my-codex-runtime:latest \
@@ -193,7 +212,7 @@ Expected result:
 - mount verified: yes
 - `git` in container: yes
 - `codex` in container: yes
-- auth/env in container: yes
+- auth/env or ChatGPT login mount in container: yes
 - result: preflight passes
 
 ## No-Secrets Rules

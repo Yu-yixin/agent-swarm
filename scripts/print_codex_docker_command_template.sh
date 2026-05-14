@@ -6,11 +6,13 @@ set -eu
 : "${CODEX_CONTAINER_MOUNT_ROOT:?Set CODEX_CONTAINER_MOUNT_ROOT to the matching in-container mount root.}"
 : "${CODEX_CONTAINER_WORKDIR:?Set CODEX_CONTAINER_WORKDIR to the worker worktree path inside the container.}"
 
-cat <<EOF
-docker run --rm \\
-  -v "${CODEX_HOST_MOUNT_ROOT}:${CODEX_CONTAINER_MOUNT_ROOT}" \\
-  -w "${CODEX_CONTAINER_WORKDIR}" \\
-  -e OPENAI_API_KEY \\
-  ${CODEX_DOCKER_IMAGE} \\
-  codex exec --skip-git-repo-check "{prompt}"
-EOF
+printf '%s\n' 'docker run --rm \'
+printf '  -v "%s:%s" \\\n' "${CODEX_HOST_MOUNT_ROOT}" "${CODEX_CONTAINER_MOUNT_ROOT}"
+if [ "${CODEX_USE_CHATGPT_LOGIN_MOUNT:-0}" = "1" ]; then
+  CODEX_HOST_CODEX_HOME="${CODEX_HOST_CODEX_HOME:-$HOME/.codex}"
+  printf '  -v "%s:/root/.codex:ro" \\\n' "${CODEX_HOST_CODEX_HOME}"
+fi
+printf '  -w "%s" \\\n' "${CODEX_CONTAINER_WORKDIR}"
+printf '%s\n' '  -e OPENAI_API_KEY \'
+printf '  %s \\\n' "${CODEX_DOCKER_IMAGE}"
+printf '%s\n' '  codex exec --skip-git-repo-check "{prompt}"'

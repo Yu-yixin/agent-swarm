@@ -29,7 +29,7 @@ class DockerCodexRuntimePreflightTests(unittest.TestCase):
             return CommandResult(
                 command="probe",
                 return_code=0,
-                stdout="PWD=/workspace\nGIT=1\nCODEX=0\nAUTH_ENV=1\n",
+                stdout="PWD=/workspace\nGIT=1\nCODEX=0\nAUTH_ENV=1\nCODEX_HOME=0\n",
                 stderr="",
             )
 
@@ -56,6 +56,7 @@ class DockerCodexRuntimePreflightTests(unittest.TestCase):
         self.assertTrue(result.git_in_container)
         self.assertFalse(result.codex_in_container)
         self.assertTrue(result.auth_env_in_container)
+        self.assertFalse(result.chatgpt_login_mount_in_container)
         self.assertEqual(result.docker_image, "node:22-bullseye")
         self.assertEqual(result.blocked_reason, "codex is missing inside Docker image 'node:22-bullseye'.")
 
@@ -72,7 +73,7 @@ class DockerCodexRuntimePreflightTests(unittest.TestCase):
             return CommandResult(
                 command="probe",
                 return_code=0,
-                stdout="PWD=/workspace\nGIT=1\nCODEX=1\nAUTH_ENV=0\n",
+                stdout="PWD=/workspace\nGIT=1\nCODEX=1\nAUTH_ENV=0\nCODEX_HOME=0\n",
                 stderr="",
             )
 
@@ -93,7 +94,48 @@ class DockerCodexRuntimePreflightTests(unittest.TestCase):
         )
 
         self.assertTrue(result.blocked)
-        self.assertIn("Codex auth/env is missing inside the Docker container.", result.blocked_reason or "")
+        self.assertIn("Codex auth is missing inside the Docker container.", result.blocked_reason or "")
+
+    def test_recognizes_chatgpt_login_mount_as_distinct_auth_source(self) -> None:
+        def runner(parts: tuple[str | Path, ...], cwd: Path | None) -> CommandResult:
+            command = tuple(str(part) for part in parts)
+            if command[:2] == ("docker", "--version"):
+                return CommandResult(
+                    command="docker --version",
+                    return_code=0,
+                    stdout="Docker version 1.0.0\n",
+                    stderr="",
+                )
+            return CommandResult(
+                command="probe",
+                return_code=0,
+                stdout="PWD=/workspace\nGIT=1\nCODEX=1\nAUTH_ENV=0\nCODEX_HOME=1\n",
+                stderr="",
+            )
+
+        preflight = DockerCodexRuntimePreflight(runner=runner)
+        result = preflight.verify(
+            (
+                "docker",
+                "run",
+                "-v",
+                "/host:/workspace",
+                "-v",
+                "/home/test/.codex:/root/.codex:ro",
+                "-w",
+                "/workspace",
+                "codex-image:latest",
+                "codex",
+                "exec",
+                "{prompt}",
+            )
+        )
+
+        self.assertTrue(result.docker_available)
+        self.assertTrue(result.codex_in_container)
+        self.assertFalse(result.auth_env_in_container)
+        self.assertTrue(result.chatgpt_login_mount_in_container)
+        self.assertIsNone(result.blocked_reason)
 
     def _unexpected_runner(self, parts: tuple[str | Path, ...], cwd: Path | None) -> CommandResult:
         raise AssertionError(f"unexpected runner call: {parts!r}")
