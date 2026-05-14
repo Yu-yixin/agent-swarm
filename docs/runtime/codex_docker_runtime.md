@@ -44,7 +44,9 @@ Optional ChatGPT login mount recognized by preflight:
 The current preflight can distinguish:
 
 - API-key style auth injected through environment variables
-- ChatGPT login state mounted read-only at `/root/.codex`
+- `chatgpt_login_mount_visible`
+- `chatgpt_login_mount_writable`
+- `chatgpt_login_exec_usable`
 
 The preflight intentionally does not accept a direct-host `codex exec` fallback.
 
@@ -140,6 +142,10 @@ Allowed patterns:
 - `--env-file /safe/local/path/to/runtime.env`
 - `-v "$HOME/.codex:/root/.codex:ro"`
 
+Optional explicit opt-in for writable login-state auth:
+
+- `-e CODEX_ALLOW_CHATGPT_LOGIN_MOUNT=1`
+
 Forbidden patterns:
 
 - committing real secret values into repo files
@@ -161,7 +167,19 @@ docker run --rm \
 
 Important note:
 
-On this machine, a read-only `~/.codex` mount is detectable by preflight, and `codex --version` works with that mount, but an authenticated `codex exec` currently fails because the CLI attempts to write inside `/root/.codex`. That means ChatGPT login state is not currently reusable inside Docker with a strict read-only mount alone.
+On this machine, a read-only `~/.codex` mount is detectable by preflight, and `codex --version` works with that mount, but an authenticated `codex exec` currently fails because the CLI attempts to write inside `/root/.codex`. That means:
+
+- `chatgpt_login_mount_visible`: yes
+- `chatgpt_login_mount_writable`: no
+- `chatgpt_login_exec_usable`: no
+
+A safe read-only mount is therefore insufficient on this machine and must remain `BLOCKED` unless API-key auth is present.
+
+If you choose to use mounted ChatGPT login state instead of API-key auth, preflight only clears it when the mount is both writable and explicitly allowed with:
+
+```bash
+-e CODEX_ALLOW_CHATGPT_LOGIN_MOUNT=1
+```
 
 ## Example Command Template
 

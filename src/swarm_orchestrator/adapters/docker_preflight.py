@@ -13,6 +13,7 @@ AUTH_ENV_CANDIDATES = (
     "CODEX_API_KEY",
     "CODEX_AUTH_TOKEN",
 )
+CHATGPT_LOGIN_ALLOW_ENV = "CODEX_ALLOW_CHATGPT_LOGIN_MOUNT"
 CODEX_HOME_AUTH_FILES = (
     "/root/.codex/config.toml",
     "/root/.codex/auth.json",
@@ -34,7 +35,9 @@ class DockerCodexPreflightResult:
     git_in_container: bool
     codex_in_container: bool
     auth_env_in_container: bool
-    chatgpt_login_mount_in_container: bool
+    chatgpt_login_mount_visible: bool
+    chatgpt_login_mount_writable: bool
+    chatgpt_login_exec_usable: bool
     direct_host_fallback_disabled: bool
     blocked_reason: str | None
     docker_image: str | None = None
@@ -67,7 +70,9 @@ class DockerCodexRuntimePreflight:
                 git_in_container=False,
                 codex_in_container=False,
                 auth_env_in_container=False,
-                chatgpt_login_mount_in_container=False,
+                chatgpt_login_mount_visible=False,
+                chatgpt_login_mount_writable=False,
+                chatgpt_login_exec_usable=False,
                 direct_host_fallback_disabled=True,
                 blocked_reason=(
                     "Direct-host Codex fallback is disabled. Configure a Docker-based "
@@ -85,7 +90,9 @@ class DockerCodexRuntimePreflight:
                 git_in_container=False,
                 codex_in_container=False,
                 auth_env_in_container=False,
-                chatgpt_login_mount_in_container=False,
+                chatgpt_login_mount_visible=False,
+                chatgpt_login_mount_writable=False,
+                chatgpt_login_exec_usable=False,
                 direct_host_fallback_disabled=True,
                 blocked_reason=f"Docker runtime unavailable: {reason}",
                 docker_image=configuration.image,
@@ -111,7 +118,9 @@ class DockerCodexRuntimePreflight:
                 git_in_container=False,
                 codex_in_container=False,
                 auth_env_in_container=False,
-                chatgpt_login_mount_in_container=False,
+                chatgpt_login_mount_visible=False,
+                chatgpt_login_mount_writable=False,
+                chatgpt_login_exec_usable=False,
                 direct_host_fallback_disabled=True,
                 blocked_reason=(
                     f"Docker mount/workdir verification failed for image "
@@ -131,7 +140,9 @@ class DockerCodexRuntimePreflight:
         git_in_container = "GIT=1" in probe_result.stdout
         codex_in_container = "CODEX=1" in probe_result.stdout
         auth_env_in_container = "AUTH_ENV=1" in probe_result.stdout
-        chatgpt_login_mount_in_container = "CODEX_HOME=1" in probe_result.stdout
+        chatgpt_login_mount_visible = "CODEX_HOME_VISIBLE=1" in probe_result.stdout
+        chatgpt_login_mount_writable = "CODEX_HOME_WRITABLE=1" in probe_result.stdout
+        chatgpt_login_exec_usable = "CODEX_HOME_EXEC_USABLE=1" in probe_result.stdout
 
         blocked_reason: str | None = None
         if not mount_verified:
@@ -143,10 +154,24 @@ class DockerCodexRuntimePreflight:
             blocked_reason = f"git is missing inside Docker image '{configuration.image}'."
         elif not codex_in_container:
             blocked_reason = f"codex is missing inside Docker image '{configuration.image}'."
-        elif not auth_env_in_container and not chatgpt_login_mount_in_container:
+        elif auth_env_in_container or chatgpt_login_exec_usable:
+            blocked_reason = None
+        elif chatgpt_login_mount_visible and not chatgpt_login_mount_writable:
+            blocked_reason = (
+                "Codex auth is missing inside the Docker container. ChatGPT login mount is visible "
+                "at /root/.codex but is read-only or otherwise not writable, so `codex exec` is "
+                "not usable on this machine."
+            )
+        elif chatgpt_login_mount_visible and chatgpt_login_mount_writable and not chatgpt_login_exec_usable:
+            blocked_reason = (
+                "Codex auth is missing inside the Docker container. ChatGPT login mount is writable "
+                f"but not explicitly allowed. Set {CHATGPT_LOGIN_ALLOW_ENV}=1 to permit mounted "
+                "login-state auth."
+            )
+        else:
             blocked_reason = (
                 "Codex auth is missing inside the Docker container. Configure at least one auth env "
-                f"({', '.join(AUTH_ENV_CANDIDATES)}) or mount ChatGPT login state at /root/.codex:ro."
+                f"({', '.join(AUTH_ENV_CANDIDATES)})."
             )
 
         return DockerCodexPreflightResult(
@@ -156,7 +181,9 @@ class DockerCodexRuntimePreflight:
             git_in_container=git_in_container,
             codex_in_container=codex_in_container,
             auth_env_in_container=auth_env_in_container,
-            chatgpt_login_mount_in_container=chatgpt_login_mount_in_container,
+            chatgpt_login_mount_visible=chatgpt_login_mount_visible,
+            chatgpt_login_mount_writable=chatgpt_login_mount_writable,
+            chatgpt_login_exec_usable=chatgpt_login_exec_usable,
             direct_host_fallback_disabled=True,
             blocked_reason=blocked_reason,
             docker_image=configuration.image,
@@ -231,5 +258,7 @@ printf '%s\\n' "{workdir_check}"
 if command -v git >/dev/null 2>&1; then echo GIT=1; else echo GIT=0; fi
 if command -v codex >/dev/null 2>&1; then echo CODEX=1; else echo CODEX=0; fi
 if env | grep -Eq '^({'|'.join(AUTH_ENV_CANDIDATES)})='; then echo AUTH_ENV=1; else echo AUTH_ENV=0; fi
-if test -f "{CODEX_HOME_AUTH_FILES[0]}" && test -f "{CODEX_HOME_AUTH_FILES[1]}"; then echo CODEX_HOME=1; else echo CODEX_HOME=0; fi
+if test -f "{CODEX_HOME_AUTH_FILES[0]}" && test -f "{CODEX_HOME_AUTH_FILES[1]}"; then echo CODEX_HOME_VISIBLE=1; else echo CODEX_HOME_VISIBLE=0; fi
+if test -w /root/.codex; then echo CODEX_HOME_WRITABLE=1; else echo CODEX_HOME_WRITABLE=0; fi
+if test -f "{CODEX_HOME_AUTH_FILES[0]}" && test -f "{CODEX_HOME_AUTH_FILES[1]}" && test -w /root/.codex && env | grep -Eq '^{CHATGPT_LOGIN_ALLOW_ENV}=1$'; then echo CODEX_HOME_EXEC_USABLE=1; else echo CODEX_HOME_EXEC_USABLE=0; fi
 """

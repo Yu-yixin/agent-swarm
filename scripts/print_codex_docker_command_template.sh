@@ -11,6 +11,9 @@ printf '  -v "%s:%s" \\\n' "${CODEX_HOST_MOUNT_ROOT}" "${CODEX_CONTAINER_MOUNT_R
 if [ "${CODEX_USE_CHATGPT_LOGIN_MOUNT:-0}" = "1" ]; then
   CODEX_HOST_CODEX_HOME="${CODEX_HOST_CODEX_HOME:-$HOME/.codex}"
   printf '  -v "%s:/root/.codex:ro" \\\n' "${CODEX_HOST_CODEX_HOME}"
+  if [ "${CODEX_ALLOW_CHATGPT_LOGIN_MOUNT:-0}" = "1" ]; then
+    printf '%s\n' '  -e CODEX_ALLOW_CHATGPT_LOGIN_MOUNT=1 \'
+  fi
 fi
 printf '  -w "%s" \\\n' "${CODEX_CONTAINER_WORKDIR}"
 printf '%s\n' '  -e OPENAI_API_KEY \'
