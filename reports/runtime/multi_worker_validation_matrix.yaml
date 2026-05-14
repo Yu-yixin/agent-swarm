@@ -1,0 +1,16 @@
+validation_cases:
+  - name: three_worker_success
+    expected: passed=true
+    observed: passed=true
+  - name: unique_worker_artifacts
+    expected: all artifact paths are distinct
+    observed: true
+  - name: unique_worker_branches
+    expected: all worker branches are distinct
+    observed: true
+  - name: failure_propagation
+    expected: any worker failure forces final_gate.passed=false
+    observed: covered-by-unittest
+  - name: cleanup_invariants
+    expected: git clean, no orphan worktrees, no temp prompt files
+    observed: true

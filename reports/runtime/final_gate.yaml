@@ -1,0 +1,43 @@
+run_id: multi_worker_validation
+status: success
+passed: true
+worker_count: 3
+success_count: 3
+failure_count: 0
+workers:
+  W01:
+    passed: true
+    status: success
+    artifact: agent_result.yaml
+    artifact_path: /mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/multi-worker-validation/workers/hello_a/agent_result.yaml
+    codex_exit_code: 0
+    container_exit_code: 0
+    worker_branch: worker/W01-hello-a
+    failure_code: null
+    failure_reason: null
+  W02:
+    passed: true
+    status: success
+    artifact: agent_result.yaml
+    artifact_path: /mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/multi-worker-validation/workers/hello_b/agent_result.yaml
+    codex_exit_code: 0
+    container_exit_code: 0
+    worker_branch: worker/W02-hello-b
+    failure_code: null
+    failure_reason: null
+  W03:
+    passed: true
+    status: success
+    artifact: agent_result.yaml
+    artifact_path: /mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/multi-worker-validation/workers/hello_c/agent_result.yaml
+    codex_exit_code: 0
+    container_exit_code: 0
+    worker_branch: worker/W03-hello-c
+    failure_code: null
+    failure_reason: null
+final_gate:
+  passed: true
+cleanup:
+  git_status_clean: true
+  orphan_worktrees: false
+  temp_prompt_files: false
