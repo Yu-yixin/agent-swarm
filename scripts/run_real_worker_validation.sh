@@ -6,23 +6,36 @@ cd "$repo_root"
 
 current_branch="$(git branch --show-current)"
 output_root="$repo_root/.swarm-runs/real-worker-validation"
+skip_unit_tests="${SKIP_UNIT_TESTS:-0}"
+worker_timeout_seconds="${REAL_WORKER_TIMEOUT_SECONDS:-180}"
 
 echo "repo_root=$repo_root"
 echo "branch=$current_branch"
 echo "output_root=$output_root"
 
-echo "== unit tests =="
-PYTHONPATH=src python3 -m unittest discover -s tests -v
+if [[ "$skip_unit_tests" != "1" ]]; then
+  echo "== focused unit tests =="
+  PYTHONPATH=src python3 -m unittest \
+    tests.test_runtime_validation \
+    tests.test_runtime_contract \
+    tests.test_container_worktree_mapping \
+    tests.test_prompt_handoff \
+    tests.test_cleanup_invariants \
+    tests.test_worker_verification_artifacts \
+    tests.test_worker_metrics_artifacts \
+    -v
+fi
 
 echo "== real worker validation =="
 result_path="$(
-  PYTHONPATH=src python3 - <<'PY'
+  PYTHONPATH=src python3 - <<'PY' "$worker_timeout_seconds"
 from pathlib import Path
 import subprocess
 import sys
 
 from swarm_orchestrator.runtime import RealCodexWorkerRequest, RealCodexWorkerValidationRunner
 
+worker_timeout_seconds = int(sys.argv[1])
 repo = Path.cwd().resolve()
 base_branch = subprocess.run(
     ["git", "branch", "--show-current"],
@@ -36,7 +49,7 @@ request = RealCodexWorkerRequest(
     docker_image="agent-swarm-codex-runtime:local",
     output_root=repo / ".swarm-runs" / "real-worker-validation",
     prompt="Reply with exactly OK and nothing else.",
-    timeout_seconds=180,
+    timeout_seconds=worker_timeout_seconds,
 )
 result = RealCodexWorkerValidationRunner().run(request)
 print(result.validation_report_path)

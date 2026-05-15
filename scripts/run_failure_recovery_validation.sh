@@ -12,6 +12,7 @@ matrix_path="$repo_root/reports/runtime/recovery_validation_matrix.yaml"
 report_path="$repo_root/reports/runtime/failure_recovery_v1_report.md"
 summary_path="$output_root/failure_recovery_summary.json"
 real_worker_log="$output_root/real_worker_validation.log"
+real_worker_script_timeout_seconds="${REAL_WORKER_SCRIPT_TIMEOUT_SECONDS:-420}"
 
 rm -rf "$output_root"
 mkdir -p "$output_root"
@@ -19,6 +20,13 @@ mkdir -p "$output_root"
 echo "repo_root=$repo_root"
 echo "branch=$current_branch"
 echo "output_root=$output_root"
+
+status_before="$(git -C "$repo_root" status --short --untracked-files=all)"
+if [[ -n "$status_before" ]]; then
+  echo "git status must be clean before replay" >&2
+  printf '%s\n' "$status_before" >&2
+  exit 1
+fi
 
 echo "== unit tests =="
 PYTHONPATH=src python3 -m unittest discover -s tests -v
@@ -293,7 +301,9 @@ PY
 
 echo "== real docker validation =="
 real_worker_ok=true
-if scripts/run_real_worker_validation.sh >"$real_worker_log" 2>&1; then
+echo "real_worker_validation_timeout_seconds=$real_worker_script_timeout_seconds"
+if timeout --signal=TERM --kill-after=10 "$real_worker_script_timeout_seconds" \
+  env SKIP_UNIT_TESTS=1 REAL_WORKER_TIMEOUT_SECONDS=180 scripts/run_real_worker_validation.sh >"$real_worker_log" 2>&1; then
   real_worker_ok=true
 else
   real_worker_ok=false
