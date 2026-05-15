@@ -16,6 +16,7 @@ from .result_validation import (
     WorkerExecutionMetrics,
     WorkerSupplementalArtifactWriter,
 )
+from .supervisor_digest_gate import SupervisorDigestGateGenerator
 from .yamlish import YamlParseError, dump_yaml, parse_yaml, parse_yaml_mapping
 
 __all__ = [
@@ -33,6 +34,7 @@ __all__ = [
     "RealCodexWorkerValidationRunner",
     "RuntimeFailureCode",
     "SupervisorCleanupSummary",
+    "SupervisorDigestGateGenerator",
     "SupervisorWorkerSpec",
     "WorkerExecutionMetrics",
     "WorkerSupplementalArtifactWriter",

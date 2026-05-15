@@ -9,6 +9,7 @@ from ..commands import run_command
 from .artifact_bus import ArtifactBus, ArtifactBusError
 from .real_worker import RealCodexWorkerRequest
 from .result_validation import RealCodexWorkerValidationRunner, RuntimeFailureCode
+from .supervisor_digest_gate import SupervisorDigestGateGenerator
 
 
 @dataclass(slots=True)
@@ -79,6 +80,7 @@ class MultiWorkerSupervisorResult:
     cleanup: SupervisorCleanupSummary
     artifact_root: Path
     reactor_digest_path: Path
+    blocking_failures: list[dict[str, str]]
     final_gate_path: Path
     supervisor_result_path: Path
 
@@ -92,6 +94,7 @@ class MultiWorkerSupervisorRunner:
         *,
         worker_runner_factory: WorkerRunnerFactory | None = None,
         reactor_digest_generator: Any | None = None,
+        final_gate_generator: SupervisorDigestGateGenerator | None = None,
     ) -> None:
         self._worker_runner_factory = worker_runner_factory or (lambda _spec: RealCodexWorkerValidationRunner())
         if reactor_digest_generator is None:
@@ -100,6 +103,7 @@ class MultiWorkerSupervisorRunner:
             self._reactor_digest_generator = ReactorDigestGenerator()
         else:
             self._reactor_digest_generator = reactor_digest_generator
+        self._final_gate_generator = final_gate_generator or SupervisorDigestGateGenerator()
 
     def run(self, request: MultiWorkerSupervisorRequest) -> MultiWorkerSupervisorResult:
         request.output_root.mkdir(parents=True, exist_ok=True)
@@ -161,11 +165,18 @@ class MultiWorkerSupervisorRunner:
             )
 
         cleanup = self._verify_cleanup(request.repo_path)
-        passed = self._compute_passed(worker_summaries, cleanup)
-        success_count = sum(1 for summary in worker_summaries.values() if summary.passed)
-        failure_count = len(worker_summaries) - success_count
-        status = "success" if passed else "failure"
         reactor_digest_path = self._reactor_digest_generator.generate(run_id=request.run_id, artifact_root=artifact_root)
+        final_gate = self._final_gate_generator.generate(
+            run_id=request.run_id,
+            repo_path=request.repo_path,
+            artifact_root=artifact_root,
+            final_gate_path=request.final_gate_path,
+            cleanup=cleanup,
+        )
+        passed = bool(final_gate["passed"])
+        success_count = int(final_gate["success_count"])
+        failure_count = int(final_gate["failure_count"])
+        status = "success" if passed else "failure"
 
         supervisor_result_path = request.output_root / "supervisor-result.json"
         result = MultiWorkerSupervisorResult(
@@ -179,6 +190,7 @@ class MultiWorkerSupervisorRunner:
             cleanup=cleanup,
             artifact_root=artifact_root,
             reactor_digest_path=reactor_digest_path,
+            blocking_failures=list(final_gate["blocking_failures"]),
             final_gate_path=request.final_gate_path,
             supervisor_result_path=supervisor_result_path,
         )
@@ -186,24 +198,7 @@ class MultiWorkerSupervisorRunner:
             json.dumps(self._to_jsonable(result), indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )
-        request.final_gate_path.write_text(self._render_final_gate(result), encoding="utf-8")
         return result
-
-    def _compute_passed(
-        self,
-        worker_summaries: dict[str, WorkerSummary],
-        cleanup: SupervisorCleanupSummary,
-    ) -> bool:
-        artifact_paths = [str(summary.artifact_path) for summary in worker_summaries.values()]
-        worker_branches = [summary.worker_branch for summary in worker_summaries.values()]
-        return (
-            all(summary.passed for summary in worker_summaries.values())
-            and len(set(artifact_paths)) == len(artifact_paths)
-            and len(set(worker_branches)) == len(worker_branches)
-            and cleanup.git_status_clean
-            and not cleanup.orphan_worktrees
-            and not cleanup.temp_prompt_files
-        )
 
     def _verify_cleanup(self, repo_path: Path) -> SupervisorCleanupSummary:
         git_status = run_command(["git", "-C", repo_path, "status", "--short", "--untracked-files=all"])
@@ -222,79 +217,10 @@ class MultiWorkerSupervisorRunner:
             temp_prompt_files_output=tmp_files,
         )
 
-    def _render_final_gate(self, result: MultiWorkerSupervisorResult) -> str:
-        payload = {
-            "run_id": result.run_id,
-            "status": result.status,
-            "passed": result.passed,
-            "artifact_root": str(result.artifact_root),
-            "reactor_digest_path": str(result.reactor_digest_path),
-            "worker_count": result.worker_count,
-            "success_count": result.success_count,
-            "failure_count": result.failure_count,
-            "workers": {
-                worker_id: {
-                    "passed": summary.passed,
-                    "status": summary.status,
-                    "artifact": summary.artifact,
-                    "artifact_path": str(summary.artifact_path),
-                    "codex_exit_code": summary.codex_exit_code,
-                    "container_exit_code": summary.container_exit_code,
-                    "worker_branch": summary.worker_branch,
-                    "failure_code": summary.failure_code,
-                    "failure_reason": summary.failure_reason,
-                    "artifact_bus_dir": str(summary.artifact_bus_dir) if summary.artifact_bus_dir is not None else None,
-                    "collected_artifacts": {
-                        name: str(path) for name, path in summary.collected_artifacts.items()
-                    },
-                }
-                for worker_id, summary in result.workers.items()
-            },
-            "final_gate": {"passed": result.passed},
-            "cleanup": {
-                "git_status_clean": result.cleanup.git_status_clean,
-                "orphan_worktrees": result.cleanup.orphan_worktrees,
-                "temp_prompt_files": result.cleanup.temp_prompt_files,
-            },
-        }
-        return self._dump_yaml(payload)
-
     def _artifact_bus_error_code(self, error: ArtifactBusError) -> str:
         if error.code == "ARTIFACT_MISSING":
             return RuntimeFailureCode.ARTIFACT_MISSING.value
         return RuntimeFailureCode.ARTIFACT_INVALID.value
-
-    def _dump_yaml(self, value: Any, indent: int = 0) -> str:
-        if not isinstance(value, dict):
-            raise TypeError("Final gate YAML payload must be a mapping.")
-        lines: list[str] = []
-        for key, item in value.items():
-            prefix = " " * indent
-            if isinstance(item, dict):
-                lines.append(f"{prefix}{key}:")
-                lines.append(self._dump_yaml(item, indent + 2).rstrip("\n"))
-            elif isinstance(item, list):
-                lines.append(f"{prefix}{key}:")
-                if not item:
-                    lines.append(f"{prefix}  []")
-                else:
-                    for element in item:
-                        lines.append(f"{prefix}  - {self._scalar_yaml(element)}")
-            else:
-                lines.append(f"{prefix}{key}: {self._scalar_yaml(item)}")
-        return "\n".join(lines) + "\n"
-
-    def _scalar_yaml(self, value: Any) -> str:
-        if value is None:
-            return "null"
-        if isinstance(value, bool):
-            return "true" if value else "false"
-        if isinstance(value, (int, float)):
-            return str(value)
-        text = str(value)
-        if text == "" or any(char in text for char in (":", "#", "\n", "'", '"')):
-            return json.dumps(text)
-        return text
 
     def _to_jsonable(self, result: MultiWorkerSupervisorResult) -> dict[str, Any]:
         return self._convert(asdict(result))

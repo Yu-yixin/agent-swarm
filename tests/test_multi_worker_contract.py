@@ -67,14 +67,14 @@ class MultiWorkerContractTests(unittest.TestCase):
             self.assertEqual(result.failure_count, 0)
 
             final_gate_text = result.final_gate_path.read_text(encoding="utf-8")
+            self.assertIn("schema_version: v1", final_gate_text)
             self.assertIn("run_id: multi_worker_validation", final_gate_text)
             self.assertIn("passed: true", final_gate_text)
+            self.assertIn("type: reactor_digest", final_gate_text)
             self.assertIn("worker_count: 3", final_gate_text)
             self.assertIn("success_count: 3", final_gate_text)
             self.assertIn("failure_count: 0", final_gate_text)
-            self.assertIn("W01:", final_gate_text)
-            self.assertIn("W02:", final_gate_text)
-            self.assertIn("W03:", final_gate_text)
+            self.assertIn("blocking_failures: []", final_gate_text)
 
     def test_supervisor_result_tracks_isolated_branches_and_artifacts(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
