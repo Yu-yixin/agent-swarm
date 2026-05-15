@@ -24,6 +24,8 @@ The reactor writes:
 .artifacts/<run_id>/reactor/supervisor_digest.yaml
 ```
 
+The reactor output must be deterministic for the same artifact set and must not mutate any worker-owned file.
+
 ## Allowed Actions
 
 - read worker artifacts

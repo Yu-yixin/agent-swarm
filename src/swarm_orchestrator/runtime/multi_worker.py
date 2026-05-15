@@ -78,6 +78,7 @@ class MultiWorkerSupervisorResult:
     workers: dict[str, WorkerSummary]
     cleanup: SupervisorCleanupSummary
     artifact_root: Path
+    reactor_digest_path: Path
     final_gate_path: Path
     supervisor_result_path: Path
 
@@ -86,8 +87,19 @@ WorkerRunnerFactory = Callable[[SupervisorWorkerSpec], RealCodexWorkerValidation
 
 
 class MultiWorkerSupervisorRunner:
-    def __init__(self, *, worker_runner_factory: WorkerRunnerFactory | None = None) -> None:
+    def __init__(
+        self,
+        *,
+        worker_runner_factory: WorkerRunnerFactory | None = None,
+        reactor_digest_generator: Any | None = None,
+    ) -> None:
         self._worker_runner_factory = worker_runner_factory or (lambda _spec: RealCodexWorkerValidationRunner())
+        if reactor_digest_generator is None:
+            from ..reactor import ReactorDigestGenerator
+
+            self._reactor_digest_generator = ReactorDigestGenerator()
+        else:
+            self._reactor_digest_generator = reactor_digest_generator
 
     def run(self, request: MultiWorkerSupervisorRequest) -> MultiWorkerSupervisorResult:
         request.output_root.mkdir(parents=True, exist_ok=True)
@@ -153,6 +165,7 @@ class MultiWorkerSupervisorRunner:
         success_count = sum(1 for summary in worker_summaries.values() if summary.passed)
         failure_count = len(worker_summaries) - success_count
         status = "success" if passed else "failure"
+        reactor_digest_path = self._reactor_digest_generator.generate(run_id=request.run_id, artifact_root=artifact_root)
 
         supervisor_result_path = request.output_root / "supervisor-result.json"
         result = MultiWorkerSupervisorResult(
@@ -165,6 +178,7 @@ class MultiWorkerSupervisorRunner:
             workers=worker_summaries,
             cleanup=cleanup,
             artifact_root=artifact_root,
+            reactor_digest_path=reactor_digest_path,
             final_gate_path=request.final_gate_path,
             supervisor_result_path=supervisor_result_path,
         )
@@ -214,6 +228,7 @@ class MultiWorkerSupervisorRunner:
             "status": result.status,
             "passed": result.passed,
             "artifact_root": str(result.artifact_root),
+            "reactor_digest_path": str(result.reactor_digest_path),
             "worker_count": result.worker_count,
             "success_count": result.success_count,
             "failure_count": result.failure_count,
