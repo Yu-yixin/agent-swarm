@@ -303,7 +303,7 @@ printf 'real_worker_log=%s\n' "$real_worker_log"
 
 cp "$scenario_final_gate_path" "$final_gate_path"
 
-python3 - <<'PY' "$summary_path" "$matrix_path" "$report_path" "$repo_root" "$current_branch" "$real_worker_log" "$real_worker_ok"
+python3 - <<'PY' "$summary_path" "$matrix_path" "$report_path" "$repo_root" "$current_branch" "$real_worker_log" "$real_worker_ok" "$final_gate_path"
 from __future__ import annotations
 
 import json
@@ -318,6 +318,7 @@ repo_root = Path(sys.argv[4]).resolve()
 current_branch = sys.argv[5]
 real_worker_log = Path(sys.argv[6]).resolve()
 real_worker_ok = sys.argv[7] == "true"
+final_gate_path = Path(sys.argv[8]).resolve()
 
 summary = json.loads(summary_path.read_text(encoding="utf-8"))
 scenarios = summary["scenario_results"]
@@ -351,7 +352,7 @@ matrix_path.write_text("\n".join(matrix_lines) + "\n", encoding="utf-8")
 
 output_lines = []
 for name, path_text in required_outputs.items():
-    path = Path(path_text)
+    path = final_gate_path if name == "final_gate.yaml" else Path(path_text)
     output_lines.append(f"- `{name}`: `{path.relative_to(repo_root) if path.is_relative_to(repo_root) else path}`")
 
 scenario_lines = []
@@ -402,13 +403,17 @@ if [[ "$real_worker_ok" != "true" ]]; then
 fi
 
 echo "== required outputs =="
-python3 - <<'PY' "$summary_path"
+python3 - <<'PY' "$summary_path" "$final_gate_path"
 import json
 import sys
 from pathlib import Path
 
 summary = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+final_gate_path = Path(sys.argv[2]).resolve()
 for name, path in summary["required_outputs"].items():
+    if name == "final_gate.yaml":
+        print(f"{name}={final_gate_path}")
+        continue
     print(f"{name}={path}")
 PY
 
