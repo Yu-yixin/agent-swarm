@@ -8,10 +8,11 @@ from typing import Any, Callable
 from ..commands import run_command
 from ..contracts import SupervisorWorkerSpec
 from .artifact_bus import ArtifactBus, ArtifactBusError
-from .dependency_dag import DependencyDagValidator
+from .dependency_dag import DependencyDagValidator, ValidatedDependencyDag
 from .real_worker import RealCodexWorkerRequest
 from .result_validation import RealCodexWorkerValidationRunner, RuntimeFailureCode
 from .supervisor_digest_gate import SupervisorDigestGateGenerator
+from .yamlish import dump_yaml
 
 
 @dataclass(slots=True)
@@ -42,6 +43,7 @@ class WorkerSummary:
     validation_report_path: Path
     collected_artifacts: dict[str, Path]
     artifact_bus_dir: Path | None
+    depends_on: tuple[str, ...] = ()
 
 
 @dataclass(slots=True)
@@ -62,10 +64,13 @@ class MultiWorkerSupervisorResult:
     worker_count: int
     success_count: int
     failure_count: int
+    blocked_count: int
     workers: dict[str, WorkerSummary]
     cleanup: SupervisorCleanupSummary
     artifact_root: Path
     reactor_digest_path: Path
+    dag_execution_trace_path: Path
+    execution_layers: tuple[tuple[str, ...], ...]
     blocking_failures: list[dict[str, str]]
     final_gate_path: Path
     supervisor_result_path: Path
@@ -103,56 +108,13 @@ class MultiWorkerSupervisorRunner:
         workers_root.mkdir(parents=True, exist_ok=True)
         artifact_bus = ArtifactBus(repo_path=request.repo_path, root=artifact_root)
         artifact_bus.prepare_layout()
-        worker_summaries: dict[str, WorkerSummary] = {}
-
-        for worker_id in dag.topological_order:
-            spec = workers_by_id[worker_id]
-            worker_request = RealCodexWorkerRequest(
-                repo_path=request.repo_path,
-                base_branch=request.base_branch,
-                docker_image=request.docker_image,
-                output_root=workers_root,
-                prompt=spec.prompt,
-                worker_id=spec.worker_id,
-                task_id=spec.task_id,
-                worker_dirname=spec.resolved_worker_dirname(),
-                worker_branch=spec.branch,
-                expected_artifact_name=spec.expected_artifact,
-                timeout_seconds=request.timeout_seconds,
-            )
-            worker_result = self._worker_runner_factory(spec).run(worker_request)
-            collected_artifacts: dict[str, Path] = {}
-            artifact_bus_dir: Path | None = None
-            passed = worker_result.ok
-            failure_code = worker_result.failure_code.value if worker_result.failure_code is not None else None
-            failure_reason = worker_result.failure_reason
-            try:
-                collected = artifact_bus.collect_worker_artifacts(
-                    worker_id=spec.worker_id,
-                    worker_root=worker_result.artifact_path.parent,
-                    required_files=request.required_worker_artifacts,
-                )
-                collected_artifacts = collected.files
-                artifact_bus_dir = collected.artifact_dir
-            except ArtifactBusError as exc:
-                passed = False
-                if failure_code is None:
-                    failure_code = self._artifact_bus_error_code(exc)
-                    failure_reason = exc.message
-            worker_summaries[spec.worker_id] = WorkerSummary(
-                passed=passed,
-                status="success" if passed else "failure",
-                artifact=spec.expected_artifact,
-                artifact_path=worker_result.artifact_path,
-                codex_exit_code=worker_result.codex_exit_code,
-                container_exit_code=worker_result.container_exit_code,
-                worker_branch=spec.branch,
-                failure_code=failure_code,
-                failure_reason=failure_reason,
-                validation_report_path=worker_result.validation_report_path,
-                collected_artifacts=collected_artifacts,
-                artifact_bus_dir=artifact_bus_dir,
-            )
+        worker_summaries, dag_execution_trace_path = self._run_dag(
+            request=request,
+            dag=dag,
+            workers_by_id=workers_by_id,
+            workers_root=workers_root,
+            artifact_bus=artifact_bus,
+        )
 
         cleanup = self._verify_cleanup(request.repo_path)
         reactor_digest_path = self._reactor_digest_generator.generate(run_id=request.run_id, artifact_root=artifact_root)
@@ -164,8 +126,9 @@ class MultiWorkerSupervisorRunner:
             cleanup=cleanup,
         )
         passed = bool(final_gate["passed"])
-        success_count = int(final_gate["success_count"])
-        failure_count = int(final_gate["failure_count"])
+        success_count = sum(1 for summary in worker_summaries.values() if summary.status == "success")
+        failure_count = sum(1 for summary in worker_summaries.values() if summary.status == "failure")
+        blocked_count = sum(1 for summary in worker_summaries.values() if summary.status == "blocked")
         status = "success" if passed else "failure"
 
         supervisor_result_path = request.output_root / "supervisor-result.json"
@@ -176,10 +139,13 @@ class MultiWorkerSupervisorRunner:
             worker_count=len(worker_summaries),
             success_count=success_count,
             failure_count=failure_count,
+            blocked_count=blocked_count,
             workers=worker_summaries,
             cleanup=cleanup,
             artifact_root=artifact_root,
             reactor_digest_path=reactor_digest_path,
+            dag_execution_trace_path=dag_execution_trace_path,
+            execution_layers=dag.execution_layers,
             blocking_failures=list(final_gate["blocking_failures"]),
             final_gate_path=request.final_gate_path,
             supervisor_result_path=supervisor_result_path,
@@ -189,6 +155,148 @@ class MultiWorkerSupervisorRunner:
             encoding="utf-8",
         )
         return result
+
+    def _run_dag(
+        self,
+        *,
+        request: MultiWorkerSupervisorRequest,
+        dag: ValidatedDependencyDag,
+        workers_by_id: dict[str, SupervisorWorkerSpec],
+        workers_root: Path,
+        artifact_bus: ArtifactBus,
+    ) -> tuple[dict[str, WorkerSummary], Path]:
+        execution_order: list[str] = []
+        trace_states: dict[str, dict[str, Any]] = {}
+        worker_summaries: dict[str, WorkerSummary] = {}
+
+        for layer_index, layer in enumerate(dag.execution_layers):
+            for worker_id in layer:
+                spec = workers_by_id[worker_id]
+                blocking_dependencies = [
+                    dependency_id
+                    for dependency_id in spec.depends_on
+                    if worker_summaries[dependency_id].status != "success"
+                ]
+                if blocking_dependencies:
+                    failure_reason = "Upstream dependency failed: " + ", ".join(blocking_dependencies)
+                    worker_summaries[worker_id] = self._blocked_worker_summary(
+                        request=request,
+                        spec=spec,
+                        failure_reason=failure_reason,
+                    )
+                    trace_states[worker_id] = {
+                        "state": "blocked",
+                        "layer": layer_index,
+                        "reason": RuntimeFailureCode.UPSTREAM_WORKER_FAILED.value,
+                        "blocked_by": blocking_dependencies,
+                    }
+                    continue
+
+                execution_order.append(worker_id)
+                worker_summary = self._run_worker(
+                    request=request,
+                    spec=spec,
+                    workers_root=workers_root,
+                    artifact_bus=artifact_bus,
+                )
+                worker_summaries[worker_id] = worker_summary
+                trace_state: dict[str, Any] = {
+                    "state": worker_summary.status,
+                    "layer": layer_index,
+                }
+                if worker_summary.failure_code is not None:
+                    trace_state["reason"] = worker_summary.failure_code
+                trace_states[worker_id] = trace_state
+
+        trace_payload = {
+            "run_id": request.run_id,
+            "execution_order": execution_order,
+            "execution_layers": [list(layer) for layer in dag.execution_layers],
+            "worker_states": trace_states,
+        }
+        trace_path = artifact_bus.root / "supervisor" / "dag_execution_trace.yaml"
+        trace_path.write_text(dump_yaml(trace_payload), encoding="utf-8")
+        return worker_summaries, trace_path
+
+    def _run_worker(
+        self,
+        *,
+        request: MultiWorkerSupervisorRequest,
+        spec: SupervisorWorkerSpec,
+        workers_root: Path,
+        artifact_bus: ArtifactBus,
+    ) -> WorkerSummary:
+        worker_request = RealCodexWorkerRequest(
+            repo_path=request.repo_path,
+            base_branch=request.base_branch,
+            docker_image=request.docker_image,
+            output_root=workers_root,
+            prompt=spec.prompt,
+            worker_id=spec.worker_id,
+            task_id=spec.task_id,
+            worker_dirname=spec.resolved_worker_dirname(),
+            worker_branch=spec.branch,
+            expected_artifact_name=spec.expected_artifact,
+            timeout_seconds=request.timeout_seconds,
+        )
+        worker_result = self._worker_runner_factory(spec).run(worker_request)
+        collected_artifacts: dict[str, Path] = {}
+        artifact_bus_dir: Path | None = None
+        passed = worker_result.ok
+        failure_code = worker_result.failure_code.value if worker_result.failure_code is not None else None
+        failure_reason = worker_result.failure_reason
+        try:
+            collected = artifact_bus.collect_worker_artifacts(
+                worker_id=spec.worker_id,
+                worker_root=worker_result.artifact_path.parent,
+                required_files=self._required_collection_files(request=request, spec=spec),
+            )
+            collected_artifacts = collected.files
+            artifact_bus_dir = collected.artifact_dir
+        except ArtifactBusError as exc:
+            passed = False
+            if failure_code is None:
+                failure_code = self._artifact_bus_error_code(exc)
+                failure_reason = exc.message
+        return WorkerSummary(
+            passed=passed,
+            status="success" if passed else "failure",
+            artifact=spec.expected_artifact,
+            artifact_path=worker_result.artifact_path,
+            codex_exit_code=worker_result.codex_exit_code,
+            container_exit_code=worker_result.container_exit_code,
+            worker_branch=spec.branch,
+            failure_code=failure_code,
+            failure_reason=failure_reason,
+            validation_report_path=worker_result.validation_report_path,
+            collected_artifacts=collected_artifacts,
+            artifact_bus_dir=artifact_bus_dir,
+            depends_on=spec.depends_on,
+        )
+
+    def _blocked_worker_summary(
+        self,
+        *,
+        request: MultiWorkerSupervisorRequest,
+        spec: SupervisorWorkerSpec,
+        failure_reason: str,
+    ) -> WorkerSummary:
+        worker_root = request.output_root / "workers" / spec.task_id
+        return WorkerSummary(
+            passed=False,
+            status="blocked",
+            artifact=spec.expected_artifact,
+            artifact_path=worker_root / spec.expected_artifact,
+            codex_exit_code=None,
+            container_exit_code=None,
+            worker_branch=spec.branch,
+            failure_code=RuntimeFailureCode.UPSTREAM_WORKER_FAILED.value,
+            failure_reason=failure_reason,
+            validation_report_path=worker_root / "worker-result.json",
+            collected_artifacts={},
+            artifact_bus_dir=None,
+            depends_on=spec.depends_on,
+        )
 
     def _verify_cleanup(self, repo_path: Path) -> SupervisorCleanupSummary:
         git_status = run_command(["git", "-C", repo_path, "status", "--short", "--untracked-files=all"])
@@ -211,6 +319,17 @@ class MultiWorkerSupervisorRunner:
         if error.code == "ARTIFACT_MISSING":
             return RuntimeFailureCode.ARTIFACT_MISSING.value
         return RuntimeFailureCode.ARTIFACT_INVALID.value
+
+    def _required_collection_files(
+        self,
+        *,
+        request: MultiWorkerSupervisorRequest,
+        spec: SupervisorWorkerSpec,
+    ) -> tuple[str, ...]:
+        files = list(request.required_worker_artifacts)
+        if spec.expected_artifact not in files:
+            files.insert(0, spec.expected_artifact)
+        return tuple(files)
 
     def _to_jsonable(self, result: MultiWorkerSupervisorResult) -> dict[str, Any]:
         return self._convert(asdict(result))
