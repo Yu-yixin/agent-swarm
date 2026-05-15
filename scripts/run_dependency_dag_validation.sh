@@ -50,10 +50,14 @@ workers = [
         task_id="produce_base",
         branch="worker/W01-produce-base",
         prompt=(
-            "Create /runtime/base_summary.yaml with exactly:\n"
+            "Use the absolute path /runtime/base_summary.yaml, starting with a slash.\n"
+            "Do not create a relative runtime/ directory in the worktree.\n"
+            "Run exactly this shell command:\n"
+            "cat >/runtime/base_summary.yaml <<'EOF'\n"
             "base_summary:\n"
             "  source: W01\n"
             "  status: ready\n"
+            "EOF\n"
             "Do not read /dependency-inputs. Keep the worktree clean."
         ),
         produces=("base_summary.yaml",),
@@ -63,12 +67,16 @@ workers = [
         task_id="consume_base_a",
         branch="worker/W02-consume-base-a",
         prompt=(
+            "Use absolute paths only.\n"
             "Read /dependency-inputs/W01/base_summary.yaml.\n"
             "Verify /dependency-inputs/W03/analysis_b.yaml does not exist. If it exists, fail.\n"
-            "Create /runtime/analysis_a.yaml with exactly:\n"
+            "Do not create a relative runtime/ directory in the worktree.\n"
+            "Run exactly this shell command:\n"
+            "cat >/runtime/analysis_a.yaml <<'EOF'\n"
             "analysis_a:\n"
             "  source: W02\n"
             "  upstream: W01\n"
+            "EOF\n"
             "Keep the worktree clean."
         ),
         depends_on=("W01",),
@@ -80,12 +88,16 @@ workers = [
         task_id="consume_base_b",
         branch="worker/W03-consume-base-b",
         prompt=(
+            "Use absolute paths only.\n"
             "Read /dependency-inputs/W01/base_summary.yaml.\n"
             "Verify /dependency-inputs/W02/analysis_a.yaml does not exist. If it exists, fail.\n"
-            "Create /runtime/analysis_b.yaml with exactly:\n"
+            "Do not create a relative runtime/ directory in the worktree.\n"
+            "Run exactly this shell command:\n"
+            "cat >/runtime/analysis_b.yaml <<'EOF'\n"
             "analysis_b:\n"
             "  source: W03\n"
             "  upstream: W01\n"
+            "EOF\n"
             "Keep the worktree clean."
         ),
         depends_on=("W01",),
@@ -97,14 +109,18 @@ workers = [
         task_id="aggregate_results",
         branch="worker/W04-aggregate-results",
         prompt=(
+            "Use absolute paths only.\n"
             "Read /dependency-inputs/W02/analysis_a.yaml and /dependency-inputs/W03/analysis_b.yaml.\n"
             "Verify /dependency-inputs/W01/base_summary.yaml does not exist. If it exists, fail.\n"
-            "Create /runtime/final_summary.yaml with exactly:\n"
+            "Do not create a relative runtime/ directory in the worktree.\n"
+            "Run exactly this shell command:\n"
+            "cat >/runtime/final_summary.yaml <<'EOF'\n"
             "final_summary:\n"
             "  source: W04\n"
             "  upstream:\n"
             "    - W02\n"
             "    - W03\n"
+            "EOF\n"
             "Keep the worktree clean."
         ),
         depends_on=("W02", "W03"),
