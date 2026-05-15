@@ -96,6 +96,7 @@ status:
 base_branch:
 artifact_root:
 output_root:
+frozen_base_ref:
 started_at:
 updated_at:
 completed_at:
@@ -141,6 +142,7 @@ Decision rules:
 
 ```text
 - only `SUCCESS_TRUSTED` workers may produce `can_reuse_artifact=true`
+- trusted workers from a different `frozen_base_ref` must be invalidated and rerun
 - `FAILED_UNTRUSTED`, `BLOCKED_UPSTREAM`, `INVALIDATED`, `RUNNING`, and `NOT_STARTED` force `must_rerun_worker=true`
 - any worker that cannot be reused forces `must_block_downstream=true` for source-run downstream trust evaluation
 - replay decisions must be derivable only from persisted YAML state

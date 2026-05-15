@@ -39,12 +39,26 @@ cleanup:
   git_status_clean: true
   orphan_worktrees: false
   temp_prompt_files: false
+
+merge:
+  gate_path: .artifacts/<run_id>/supervisor/merge_gate.yaml
+  result_path: .artifacts/<run_id>/supervisor/auto_merge_result.yaml
+  ready: true
+  auto_merge_enabled: false
+  auto_merge_safe: true
+  mode: noop
+  committed_workers: []
+  noop_workers: [W01, W02, W03]
+  applied: false
+  status: not_requested
+  blockers: []
 ```
 
 ## Failure Codes
 
 - `REACTOR_DIGEST_MISSING`
 - `REACTOR_DIGEST_INVALID`
+- `AUTO_MERGE_NOT_APPLIED`
 
 ## Gate Rules
 
@@ -52,3 +66,5 @@ cleanup:
 - missing reactor digest fails deterministically with `REACTOR_DIGEST_MISSING`
 - invalid reactor digest fails deterministically with `REACTOR_DIGEST_INVALID`
 - raw worker outputs are forbidden inputs for the supervisor gate path
+- merge readiness is summarized from the persisted merge gate artifacts
+- if restricted auto-merge was explicitly requested and did not apply, the final gate must fail with `AUTO_MERGE_NOT_APPLIED`

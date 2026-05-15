@@ -1,0 +1,53 @@
+modified_files:
+  - docs/runtime/failure_recovery_contract.md
+  - docs/runtime/multi_worker_contract.md
+  - docs/runtime/runtime_contract.md
+  - docs/runtime/supervisor_digest_contract.md
+  - scripts/run_failure_recovery_validation.sh
+  - scripts/run_real_worker_validation.sh
+  - src/swarm_orchestrator/runtime/__init__.py
+  - src/swarm_orchestrator/runtime/multi_worker.py
+  - src/swarm_orchestrator/runtime/replay/planner.py
+  - src/swarm_orchestrator/runtime/state/recovery_state.py
+  - src/swarm_orchestrator/runtime/supervisor_digest_gate.py
+  - tests/runtime_test_support.py
+
+untracked_files:
+  - docs/runtime/merge_gate_contract.md
+  - docs/runtime/task_splitting_readiness.md
+  - reports/runtime/dirty_inventory.yaml
+  - scripts/run_merge_automation_validation.sh
+  - scripts/run_partial_replay_hardening_validation.sh
+  - src/swarm_orchestrator/runtime/merge_gate.py
+  - tests/runtime/replay/test_replay_hardening.py
+  - tests/test_merge_automation.py
+  - tests/test_runtime_freeze.py
+
+intended_runtime_changes:
+  - src/swarm_orchestrator/runtime/__init__.py
+  - src/swarm_orchestrator/runtime/merge_gate.py
+  - src/swarm_orchestrator/runtime/multi_worker.py
+  - src/swarm_orchestrator/runtime/replay/planner.py
+  - src/swarm_orchestrator/runtime/state/recovery_state.py
+  - src/swarm_orchestrator/runtime/supervisor_digest_gate.py
+
+intended_tests:
+  - scripts/run_failure_recovery_validation.sh
+  - scripts/run_merge_automation_validation.sh
+  - scripts/run_partial_replay_hardening_validation.sh
+  - scripts/run_real_worker_validation.sh
+  - tests/runtime/replay/test_replay_hardening.py
+  - tests/runtime_test_support.py
+  - tests/test_merge_automation.py
+  - tests/test_runtime_freeze.py
+
+intended_docs:
+  - docs/runtime/failure_recovery_contract.md
+  - docs/runtime/merge_gate_contract.md
+  - docs/runtime/multi_worker_contract.md
+  - docs/runtime/runtime_contract.md
+  - docs/runtime/supervisor_digest_contract.md
+  - docs/runtime/task_splitting_readiness.md
+  - reports/runtime/dirty_inventory.yaml
+
+unexpected_files: []

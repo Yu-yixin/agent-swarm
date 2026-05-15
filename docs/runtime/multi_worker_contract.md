@@ -13,7 +13,7 @@ The supervisor contract covers:
 
 The supervisor contract does not cover:
 
-- automatic merge
+- merge policy details beyond emitting merge-gate inputs
 - parallel execution guarantees
 - dependency DAG scheduling
 - long-term state sharing between workers

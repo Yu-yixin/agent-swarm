@@ -180,6 +180,8 @@ The runtime uses an isolated external worktree.
 Rules:
 
 ```text
+- base_branch is resolved to a frozen commit before the first worker launch
+- every worker in the run is created from that same frozen commit, not a moving branch tip
 - host worktree root: <repo_parent>/.agent-worktrees/<worker_dirname>
 - worker branch name is isolated from base_branch
 - worker .git pointer is rewritten for container-visible gitdir paths before launch
