@@ -1,0 +1,20 @@
+subtask_execution_v1_validation:
+  passed: true
+  dependency_order_verified: true
+  expected_artifacts_verified: true
+  ownership_enforcement_verified: true
+  failure_skip_behavior_verified: true
+  final_gate_written: true
+  scenarios:
+    accept_path:
+      expected: ACCEPT
+      actual: ACCEPT
+    missing_artifact:
+      expected: REJECT
+      actual: REJECT
+    ownership_violation:
+      expected: REJECT
+      actual: REJECT
+    dependency_failure:
+      expected: REJECT
+      actual: REJECT
