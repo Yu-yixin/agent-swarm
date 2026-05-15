@@ -15,6 +15,8 @@ class SupervisorDigestGateGenerator:
         artifact_root: Path,
         final_gate_path: Path,
         cleanup: Any,
+        recovery_decision_path: Path | None = None,
+        replay_execution_trace_path: Path | None = None,
     ) -> dict[str, Any]:
         digest_path = artifact_root / "reactor" / "supervisor_digest.yaml"
         source_path = self._display_path(repo_path=repo_path, path=digest_path)
@@ -77,6 +79,12 @@ class SupervisorDigestGateGenerator:
             and not cleanup.orphan_worktrees
             and not cleanup.temp_prompt_files
         )
+        recovery = self._recovery_summary(
+            repo_path=repo_path,
+            artifact_root=artifact_root,
+            recovery_decision_path=recovery_decision_path,
+            replay_execution_trace_path=replay_execution_trace_path,
+        )
         payload = {
             "schema_version": "v1",
             "run_id": run_id,
@@ -98,6 +106,7 @@ class SupervisorDigestGateGenerator:
                 "orphan_worktrees": cleanup.orphan_worktrees,
                 "temp_prompt_files": cleanup.temp_prompt_files,
             },
+            "recovery": recovery,
         }
         final_gate_path.parent.mkdir(parents=True, exist_ok=True)
         final_gate_path.write_text(dump_yaml(payload), encoding="utf-8")
@@ -209,3 +218,32 @@ class SupervisorDigestGateGenerator:
             return str(path.relative_to(repo_path))
         except ValueError:
             return str(path)
+
+    def _recovery_summary(
+        self,
+        *,
+        repo_path: Path,
+        artifact_root: Path,
+        recovery_decision_path: Path | None,
+        replay_execution_trace_path: Path | None,
+    ) -> dict[str, Any]:
+        decision_path = recovery_decision_path or (artifact_root / "supervisor" / "recovery_decision.yaml")
+        trace_path = replay_execution_trace_path or (artifact_root / "supervisor" / "replay_execution_trace.yaml")
+        decision = self._load_mapping(decision_path)
+        summary = decision.get("summary") if isinstance(decision.get("summary"), dict) else {}
+        return {
+            "decision_path": self._display_path(repo_path=repo_path, path=decision_path),
+            "execution_trace_path": self._display_path(repo_path=repo_path, path=trace_path),
+            "source_run_id": decision.get("source_run_id"),
+            "reusable_workers": summary.get("reusable_workers", []),
+            "rerun_workers": summary.get("rerun_workers", []),
+            "blocked_workers": summary.get("blocked_workers", []),
+        }
+
+    def _load_mapping(self, path: Path) -> dict[str, Any]:
+        if not path.exists():
+            return {}
+        try:
+            return parse_yaml_mapping(path.read_text(encoding="utf-8"))
+        except ValueError:
+            return {}

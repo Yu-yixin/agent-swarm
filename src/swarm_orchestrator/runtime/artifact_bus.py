@@ -84,6 +84,50 @@ class ArtifactBus:
             files=collected,
         )
 
+    def import_worker_artifacts(
+        self,
+        *,
+        worker_id: str,
+        source_dir: Path,
+    ) -> CollectedWorkerArtifacts:
+        self.prepare_layout()
+        artifact_dir = self._secure_child(self._root / "workers", worker_id)
+        if artifact_dir.exists():
+            existing = sorted(path.name for path in artifact_dir.iterdir())
+            if existing:
+                raise ArtifactBusError(
+                    "ARTIFACT_TARGET_CONFLICT",
+                    f"Artifact directory already contains files for worker {worker_id}: {', '.join(existing)}",
+                )
+        self._mkdir_checked(artifact_dir)
+
+        source_root = source_dir.resolve()
+        if not source_root.exists() or not source_root.is_dir():
+            raise ArtifactBusError(
+                "ARTIFACT_MISSING",
+                f"Source artifact directory is missing for worker {worker_id}: {source_dir}",
+            )
+
+        collected: dict[str, Path] = {}
+        for source_path in sorted(source_root.iterdir(), key=lambda path: path.name):
+            if source_path.is_dir():
+                continue
+            resolved = self._secure_source_file(source_root=source_root, filename=source_path.name)
+            target_path = self._secure_child(artifact_dir, source_path.name)
+            if target_path.exists():
+                raise ArtifactBusError(
+                    "ARTIFACT_TARGET_CONFLICT",
+                    f"Artifact target already exists and cannot be overwritten: {target_path}",
+                )
+            shutil.copy2(resolved, target_path)
+            collected[source_path.name] = target_path
+        return CollectedWorkerArtifacts(
+            worker_id=worker_id,
+            worker_root=source_root,
+            artifact_dir=artifact_dir,
+            files=collected,
+        )
+
     def stage_dependency_inputs(
         self,
         *,

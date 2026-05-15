@@ -9,8 +9,10 @@ from ..commands import run_command
 from ..contracts import SupervisorWorkerSpec
 from .artifact_bus import ArtifactBus, ArtifactBusError
 from .dependency_dag import DependencyDagValidator, ValidatedDependencyDag
+from .replay import RecoveryPlanner, ReplayPlan
 from .real_worker import RealCodexWorkerRequest
 from .result_validation import RealCodexWorkerValidationRunner, RuntimeFailureCode
+from .state import ArtifactTrustState, RecoveryStateStore, WorkerTrustState
 from .supervisor_digest_gate import SupervisorDigestGateGenerator
 from .yamlish import dump_yaml
 
@@ -25,6 +27,8 @@ class MultiWorkerSupervisorRequest:
     run_id: str
     workers: list[SupervisorWorkerSpec]
     artifact_root: Path | None = None
+    replay_from_run_id: str | None = None
+    replay_artifact_root: Path | None = None
     required_worker_artifacts: tuple[str, ...] = ("agent_result.yaml", "verification.yaml", "metrics.yaml")
     timeout_seconds: int = 300
 
@@ -43,8 +47,12 @@ class WorkerSummary:
     validation_report_path: Path
     collected_artifacts: dict[str, Path]
     artifact_bus_dir: Path | None
+    worker_head_sha: str | None = None
     dependency_input_dir: Path | None = None
     depends_on: tuple[str, ...] = ()
+    worker_state: str | None = None
+    artifact_trust_state: str | None = None
+    reused_from_run_id: str | None = None
 
 
 @dataclass(slots=True)
@@ -75,6 +83,11 @@ class MultiWorkerSupervisorResult:
     blocking_failures: list[dict[str, str]]
     final_gate_path: Path
     supervisor_result_path: Path
+    run_state_path: Path
+    worker_state_path: Path
+    artifact_lineage_path: Path
+    recovery_decision_path: Path
+    replay_execution_trace_path: Path
 
 
 WorkerRunnerFactory = Callable[[SupervisorWorkerSpec], RealCodexWorkerValidationRunner]
@@ -87,6 +100,7 @@ class MultiWorkerSupervisorRunner:
         worker_runner_factory: WorkerRunnerFactory | None = None,
         reactor_digest_generator: Any | None = None,
         final_gate_generator: SupervisorDigestGateGenerator | None = None,
+        recovery_planner: RecoveryPlanner | None = None,
     ) -> None:
         self._worker_runner_factory = worker_runner_factory or (lambda _spec: RealCodexWorkerValidationRunner())
         self._dag_validator = DependencyDagValidator()
@@ -98,6 +112,7 @@ class MultiWorkerSupervisorRunner:
         else:
             self._reactor_digest_generator = reactor_digest_generator
         self._final_gate_generator = final_gate_generator or SupervisorDigestGateGenerator()
+        self._recovery_planner = recovery_planner or RecoveryPlanner()
 
     def run(self, request: MultiWorkerSupervisorRequest) -> MultiWorkerSupervisorResult:
         request.output_root.mkdir(parents=True, exist_ok=True)
@@ -105,33 +120,75 @@ class MultiWorkerSupervisorRunner:
         artifact_root = request.artifact_root or (request.repo_path / ".artifacts" / request.run_id)
         dag = self._dag_validator.validate(request.workers)
         workers_by_id = {worker.worker_id: worker for worker in request.workers}
+        recovery_state = RecoveryStateStore(
+            run_id=request.run_id,
+            base_branch=request.base_branch,
+            artifact_root=artifact_root,
+            output_root=request.output_root,
+            dag=dag,
+            workers=request.workers,
+            replay_source_run_id=request.replay_from_run_id,
+        )
+        recovery_paths = recovery_state.initialize()
+        replay_plan = self._resolve_replay_plan(
+            request=request,
+            dag=dag,
+            workers_by_id=workers_by_id,
+        )
+        if replay_plan is not None:
+            recovery_state.write_recovery_decision(replay_plan.payload)
 
         workers_root = request.output_root / "workers"
         workers_root.mkdir(parents=True, exist_ok=True)
         artifact_bus = ArtifactBus(repo_path=request.repo_path, root=artifact_root)
         artifact_bus.prepare_layout()
-        worker_summaries, dag_execution_trace_path = self._run_dag(
+        worker_summaries, dag_execution_trace_path, execution_order = self._run_dag(
             request=request,
             dag=dag,
             workers_by_id=workers_by_id,
             workers_root=workers_root,
             artifact_bus=artifact_bus,
+            recovery_state=recovery_state,
+            replay_plan=replay_plan,
         )
 
         cleanup = self._verify_cleanup(request.repo_path)
         reactor_digest_path = self._reactor_digest_generator.generate(run_id=request.run_id, artifact_root=artifact_root)
+        if replay_plan is None:
+            replay_plan = self._recovery_planner.plan_from_artifact_root(
+                run_id=request.run_id,
+                source_run_id=request.run_id,
+                source_artifact_root=artifact_root,
+                dag=dag,
+                workers_by_id=workers_by_id,
+            )
+            recovery_state.write_recovery_decision(replay_plan.payload)
+        replay_trace = self._replay_trace_payload(
+            request=request,
+            dag=dag,
+            replay_plan=replay_plan,
+            execution_order=execution_order,
+        )
+        recovery_state.write_replay_execution_trace(replay_trace)
         final_gate = self._final_gate_generator.generate(
             run_id=request.run_id,
             repo_path=request.repo_path,
             artifact_root=artifact_root,
             final_gate_path=request.final_gate_path,
             cleanup=cleanup,
+            recovery_decision_path=recovery_paths.recovery_decision_path,
+            replay_execution_trace_path=recovery_paths.replay_execution_trace_path,
         )
         passed = bool(final_gate["passed"])
         success_count = sum(1 for summary in worker_summaries.values() if summary.status == "success")
         failure_count = sum(1 for summary in worker_summaries.values() if summary.status == "failure")
         blocked_count = sum(1 for summary in worker_summaries.values() if summary.status == "blocked")
         status = "success" if passed else "failure"
+        recovery_state.finalize_run(
+            status="SUCCESS" if passed else "FAILED",
+            cleanup=asdict(cleanup),
+            final_gate_path=request.final_gate_path,
+        )
 
         supervisor_result_path = request.output_root / "supervisor-result.json"
         result = MultiWorkerSupervisorResult(
@@ -151,6 +208,11 @@ class MultiWorkerSupervisorRunner:
             blocking_failures=list(final_gate["blocking_failures"]),
             final_gate_path=request.final_gate_path,
             supervisor_result_path=supervisor_result_path,
+            run_state_path=recovery_paths.run_state_path,
+            worker_state_path=recovery_paths.worker_state_path,
+            artifact_lineage_path=recovery_paths.artifact_lineage_path,
+            recovery_decision_path=recovery_paths.recovery_decision_path,
+            replay_execution_trace_path=recovery_paths.replay_execution_trace_path,
         )
         supervisor_result_path.write_text(
             json.dumps(self._to_jsonable(result), indent=2, sort_keys=True) + "\n",
@@ -166,7 +228,9 @@ class MultiWorkerSupervisorRunner:
         workers_by_id: dict[str, SupervisorWorkerSpec],
         workers_root: Path,
         artifact_bus: ArtifactBus,
-    ) -> tuple[dict[str, WorkerSummary], Path]:
+        recovery_state: RecoveryStateStore,
+        replay_plan: ReplayPlan | None,
+    ) -> tuple[dict[str, WorkerSummary], Path, list[str]]:
         execution_order: list[str] = []
         trace_states: dict[str, dict[str, Any]] = {}
         worker_summaries: dict[str, WorkerSummary] = {}
@@ -193,9 +257,61 @@ class MultiWorkerSupervisorRunner:
                         "reason": RuntimeFailureCode.UPSTREAM_WORKER_FAILED.value,
                         "blocked_by": blocking_dependencies,
                     }
+                    recovery_state.record_blocked_worker(
+                        worker_id=worker_id,
+                        failure_code=RuntimeFailureCode.UPSTREAM_WORKER_FAILED.value,
+                        failure_reason=failure_reason,
+                    )
+                    continue
+
+                if replay_plan is not None and replay_plan.can_reuse(worker_id):
+                    try:
+                        worker_summary = self._reused_worker_summary(
+                            request=request,
+                            spec=spec,
+                            artifact_bus=artifact_bus,
+                            replay_plan=replay_plan,
+                        )
+                    except ArtifactBusError as exc:
+                        worker_summary = self._dependency_failure_summary(
+                            request=request,
+                            spec=spec,
+                            failure_code=self._artifact_bus_error_code(exc),
+                            failure_reason=exc.message,
+                        )
+                    worker_summaries[worker_id] = worker_summary
+                    recovery_state.record_worker_result(
+                        worker_id=worker_id,
+                        state=self._recovery_state_for_summary(worker_summary),
+                        artifact_path=worker_summary.artifact_path,
+                        validation_report_path=worker_summary.validation_report_path,
+                        worker_head_sha=worker_summary.worker_head_sha,
+                        failure_code=worker_summary.failure_code,
+                        failure_reason=worker_summary.failure_reason,
+                        dependency_input_dir=worker_summary.dependency_input_dir,
+                        collected_artifacts=worker_summary.collected_artifacts,
+                        consumes=spec.consumes,
+                        artifact_trust_state=self._artifact_trust_for_summary(worker_summary),
+                        replay_compatible=worker_summary.status == "success",
+                        source_run_id=request.replay_from_run_id,
+                        reused_from_run_id=request.replay_from_run_id,
+                    )
+                    trace_state: dict[str, Any] = {
+                        "state": worker_summary.status,
+                        "layer": layer_index,
+                        "reused": True,
+                        "source_run_id": request.replay_from_run_id,
+                    }
+                    if worker_summary.failure_code is not None:
+                        trace_state["reason"] = worker_summary.failure_code
+                    trace_states[worker_id] = trace_state
                     continue
 
                 execution_order.append(worker_id)
+                recovery_state.mark_worker_running(
+                    worker_id=worker_id,
+                    dependency_input_dir=None,
+                )
                 worker_summary = self._run_worker(
                     request=request,
                     spec=spec,
@@ -210,6 +326,20 @@ class MultiWorkerSupervisorRunner:
                 if worker_summary.failure_code is not None:
                     trace_state["reason"] = worker_summary.failure_code
                 trace_states[worker_id] = trace_state
+                recovery_state.record_worker_result(
+                    worker_id=worker_id,
+                    state=self._recovery_state_for_summary(worker_summary),
+                    artifact_path=worker_summary.artifact_path,
+                    validation_report_path=worker_summary.validation_report_path,
+                    worker_head_sha=worker_summary.worker_head_sha,
+                    failure_code=worker_summary.failure_code,
+                    failure_reason=worker_summary.failure_reason,
+                    dependency_input_dir=worker_summary.dependency_input_dir,
+                    collected_artifacts=worker_summary.collected_artifacts,
+                    consumes=spec.consumes,
+                    artifact_trust_state=self._artifact_trust_for_summary(worker_summary),
+                    replay_compatible=worker_summary.status == "success",
+                )
 
         trace_payload = {
             "run_id": request.run_id,
@@ -219,7 +349,7 @@ class MultiWorkerSupervisorRunner:
         }
         trace_path = artifact_bus.root / "supervisor" / "dag_execution_trace.yaml"
         trace_path.write_text(dump_yaml(trace_payload), encoding="utf-8")
-        return worker_summaries, trace_path
+        return worker_summaries, trace_path, execution_order
 
     def _run_worker(
         self,
@@ -248,6 +378,7 @@ class MultiWorkerSupervisorRunner:
                 spec=spec,
                 failure_code=self._artifact_bus_error_code(exc),
                 failure_reason=exc.message,
+                dependency_input_dir=dependency_input_dir,
             )
 
         worker_request = RealCodexWorkerRequest(
@@ -296,8 +427,14 @@ class MultiWorkerSupervisorRunner:
             validation_report_path=worker_result.validation_report_path,
             collected_artifacts=collected_artifacts,
             artifact_bus_dir=artifact_bus_dir,
+            worker_head_sha=worker_result.worker_head_sha,
             dependency_input_dir=dependency_input_dir,
             depends_on=spec.depends_on,
+            worker_state=(
+                WorkerTrustState.SUCCESS_TRUSTED.value if passed else WorkerTrustState.FAILED_UNTRUSTED.value
+            ),
+            artifact_trust_state=ArtifactTrustState.TRUSTED.value if passed else ArtifactTrustState.UNTRUSTED.value,
+            reused_from_run_id=None,
         )
 
     def _blocked_worker_summary(
@@ -321,8 +458,12 @@ class MultiWorkerSupervisorRunner:
             validation_report_path=worker_root / "worker-result.json",
             collected_artifacts={},
             artifact_bus_dir=None,
+            worker_head_sha=None,
             dependency_input_dir=None,
             depends_on=spec.depends_on,
+            worker_state=WorkerTrustState.BLOCKED_UPSTREAM.value,
+            artifact_trust_state=None,
+            reused_from_run_id=None,
         )
 
     def _dependency_failure_summary(
@@ -332,6 +473,7 @@ class MultiWorkerSupervisorRunner:
         spec: SupervisorWorkerSpec,
         failure_code: str,
         failure_reason: str,
+        dependency_input_dir: Path | None = None,
     ) -> WorkerSummary:
         worker_root = request.output_root / "workers" / spec.task_id
         return WorkerSummary(
@@ -347,9 +489,113 @@ class MultiWorkerSupervisorRunner:
             validation_report_path=worker_root / "worker-result.json",
             collected_artifacts={},
             artifact_bus_dir=None,
+            worker_head_sha=None,
+            dependency_input_dir=dependency_input_dir,
+            depends_on=spec.depends_on,
+            worker_state=WorkerTrustState.FAILED_UNTRUSTED.value,
+            artifact_trust_state=ArtifactTrustState.UNTRUSTED.value,
+            reused_from_run_id=None,
+        )
+
+    def _reused_worker_summary(
+        self,
+        *,
+        request: MultiWorkerSupervisorRequest,
+        spec: SupervisorWorkerSpec,
+        artifact_bus: ArtifactBus,
+        replay_plan: ReplayPlan,
+    ) -> WorkerSummary:
+        decision = replay_plan.decision_for(spec.worker_id)
+        source_dir = replay_plan.source_artifact_root / "workers" / spec.worker_id
+        collected = artifact_bus.import_worker_artifacts(worker_id=spec.worker_id, source_dir=source_dir)
+        artifact_path = collected.files.get(spec.expected_artifact, collected.artifact_dir / spec.expected_artifact)
+        validation_report_path = Path(
+            decision.validation_report_path
+            or (replay_plan.source_artifact_root / "workers" / spec.worker_id / "worker-result.json")
+        )
+        return WorkerSummary(
+            passed=True,
+            status="success",
+            artifact=spec.expected_artifact,
+            artifact_path=artifact_path,
+            codex_exit_code=None,
+            container_exit_code=None,
+            worker_branch=spec.branch,
+            failure_code=None,
+            failure_reason=None,
+            validation_report_path=validation_report_path,
+            collected_artifacts=collected.files,
+            artifact_bus_dir=collected.artifact_dir,
+            worker_head_sha=decision.producer_commit,
             dependency_input_dir=None,
             depends_on=spec.depends_on,
+            worker_state=WorkerTrustState.SUCCESS_TRUSTED.value,
+            artifact_trust_state=ArtifactTrustState.TRUSTED.value,
+            reused_from_run_id=replay_plan.source_run_id,
         )
+
+    def _resolve_replay_plan(
+        self,
+        *,
+        request: MultiWorkerSupervisorRequest,
+        dag: ValidatedDependencyDag,
+        workers_by_id: dict[str, SupervisorWorkerSpec],
+    ) -> ReplayPlan | None:
+        if request.replay_from_run_id is None:
+            return None
+        source_artifact_root = request.replay_artifact_root or (request.repo_path / ".artifacts" / request.replay_from_run_id)
+        return self._recovery_planner.plan_from_artifact_root(
+            run_id=request.run_id,
+            source_run_id=request.replay_from_run_id,
+            source_artifact_root=source_artifact_root,
+            dag=dag,
+            workers_by_id=workers_by_id,
+        )
+
+    def _recovery_state_for_summary(self, summary: WorkerSummary) -> WorkerTrustState:
+        if summary.worker_state is not None:
+            return WorkerTrustState(summary.worker_state)
+        if summary.status == "success":
+            return WorkerTrustState.SUCCESS_TRUSTED
+        if summary.status == "blocked":
+            return WorkerTrustState.BLOCKED_UPSTREAM
+        return WorkerTrustState.FAILED_UNTRUSTED
+
+    def _artifact_trust_for_summary(self, summary: WorkerSummary) -> ArtifactTrustState:
+        if summary.artifact_trust_state is not None:
+            return ArtifactTrustState(summary.artifact_trust_state)
+        if summary.status == "success":
+            return ArtifactTrustState.TRUSTED
+        return ArtifactTrustState.UNTRUSTED
+
+    def _replay_trace_payload(
+        self,
+        *,
+        request: MultiWorkerSupervisorRequest,
+        dag: ValidatedDependencyDag,
+        replay_plan: ReplayPlan,
+        execution_order: list[str],
+    ) -> dict[str, Any]:
+        artifact_reuse: list[dict[str, Any]] = []
+        for worker_id in replay_plan.reusable_workers:
+            decision = replay_plan.decision_for(worker_id)
+            artifact_reuse.append(
+                {
+                    "worker_id": worker_id,
+                    "artifact_ids": list(decision.artifact_ids),
+                    "source_run_id": replay_plan.source_run_id,
+                }
+            )
+        return {
+            "schema_version": "v1",
+            "run_id": request.run_id,
+            "source_run_id": replay_plan.source_run_id,
+            "execution_layers": [list(layer) for layer in dag.execution_layers],
+            "reused_workers": list(replay_plan.reusable_workers),
+            "rerun_workers": execution_order,
+            "blocked_workers": list(replay_plan.blocked_workers),
+            "artifact_reuse": artifact_reuse,
+        }
 
     def _verify_cleanup(self, repo_path: Path) -> SupervisorCleanupSummary:
         git_status = run_command(["git", "-C", repo_path, "status", "--short", "--untracked-files=all"])
