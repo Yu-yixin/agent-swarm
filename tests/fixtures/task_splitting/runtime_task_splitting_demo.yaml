@@ -1,0 +1,14 @@
+task:
+  id: runtime_task_splitting_demo
+  goal: Implement bounded validation script
+  constraints:
+    - Do not modify runtime worker code
+    - Validation must be deterministic
+  expected_outputs:
+    - scripts/run_demo_validation.sh
+    - reports/runtime/demo_validation_report.md
+    - tests/test_demo_validation.py
+  allowed_paths:
+    - scripts/
+    - reports/runtime/
+    - tests/
