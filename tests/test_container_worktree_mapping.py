@@ -3,12 +3,13 @@ from __future__ import annotations
 import tempfile
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from swarm_orchestrator.adapters.docker_preflight import DockerCodexRuntimePreflight
 from swarm_orchestrator.commands import CommandResult
 from swarm_orchestrator.runtime import RealCodexWorkerRequest
 
-from tests.runtime_test_support import DummyAuthRuntime, init_repo
+from tests.runtime_test_support import DummyAuthRuntime, init_repo, read_lifecycle_events
 
 
 class ContainerWorktreeMappingTests(unittest.TestCase):
@@ -78,6 +79,45 @@ class ContainerWorktreeMappingTests(unittest.TestCase):
             self.assertIn(f"-w {request.container_worktree_path}", command_text)
 
             runtime.cleanup(launch)
+
+    def test_cleanup_preserves_mount_sources_while_container_is_running(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            repo_path = root / "repo"
+            init_repo(repo_path)
+
+            runtime = DummyAuthRuntime()
+            request = RealCodexWorkerRequest(
+                repo_path=repo_path,
+                base_branch="main",
+                docker_image="agent-swarm-codex-runtime:local",
+                output_root=root / "runs",
+                prompt="OK",
+            )
+            launch = runtime.prepare(request)
+
+            def fake_run_command(parts: list[str] | tuple[str, ...], cwd: Path | None = None) -> CommandResult:
+                command = tuple(str(part) for part in parts)
+                if command[:3] == ("docker", "inspect", "--format"):
+                    return CommandResult(
+                        command="docker inspect",
+                        return_code=0,
+                        stdout="running\n",
+                        stderr="",
+                    )
+                return CommandResult(command=" ".join(command), return_code=0, stdout="", stderr="")
+
+            with patch("swarm_orchestrator.runtime.real_worker.run_command", side_effect=fake_run_command):
+                runtime.cleanup(launch)
+
+            self.assertTrue(launch.prompt_file_path.exists())
+            self.assertTrue(launch.request.host_worktree_path.exists())
+            self.assertTrue(launch.host_auth_home_path.exists())
+            self.assertTrue(launch.cleanup_skipped)
+            self.assertIsNotNone(launch.cleanup_guard_reason)
+            events = read_lifecycle_events(launch.lifecycle_path)
+            self.assertIn("cleanup_blocked_container_running", events)
+            runtime._cleanup_auth_home(launch.host_auth_home_path)
 
     def test_preflight_blocks_mismatched_container_workdir(self) -> None:
         def runner(parts: tuple[str | Path, ...], cwd: Path | None) -> CommandResult:
