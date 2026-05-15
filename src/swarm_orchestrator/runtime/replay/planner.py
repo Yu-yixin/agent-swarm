@@ -65,14 +65,16 @@ class RecoveryPlanner:
         source_artifact_root: Path,
         dag: ValidatedDependencyDag,
         workers_by_id: dict[str, SupervisorWorkerSpec],
+        current_frozen_base_ref: str | None = None,
     ) -> ReplayPlan:
-        _run_state, worker_state, artifact_lineage = load_recovery_state(artifact_root=source_artifact_root)
+        run_state, worker_state, artifact_lineage = load_recovery_state(artifact_root=source_artifact_root)
         workers_payload = worker_state.get("workers")
         if not isinstance(workers_payload, dict):
             workers_payload = {}
         artifacts_payload = artifact_lineage.get("artifacts")
         if not isinstance(artifacts_payload, list):
             artifacts_payload = []
+        source_frozen_base_ref = _maybe_string(run_state.get("frozen_base_ref"))
 
         artifacts_by_worker: dict[str, list[dict[str, Any]]] = {}
         for record in artifacts_payload:
@@ -95,23 +97,44 @@ class RecoveryPlanner:
             source_state = _state_name(state_payload.get("state"))
             upstream_reusable = all(reusable_by_worker.get(dependency_id, False) for dependency_id in spec.depends_on)
             worker_artifacts = artifacts_by_worker.get(worker_id, [])
-            artifacts_trusted = _artifacts_reusable(worker_artifacts)
+            artifacts_trusted = _artifacts_reusable(
+                worker_artifacts=worker_artifacts,
+                worker_id=worker_id,
+                spec=spec,
+                source_artifact_root=source_artifact_root,
+                source_run_id=source_run_id,
+            )
+            validation_report_trusted = _validation_report_reusable(
+                state_payload=state_payload,
+                run_state=run_state,
+            )
+            base_ref_matches = current_frozen_base_ref in {None, source_frozen_base_ref}
 
             effective_state = source_state
             can_reuse_artifact = (
-                source_state == WorkerTrustState.SUCCESS_TRUSTED.value and upstream_reusable and artifacts_trusted
+                source_state == WorkerTrustState.SUCCESS_TRUSTED.value
+                and upstream_reusable
+                and artifacts_trusted
+                and validation_report_trusted
+                and base_ref_matches
             )
             must_rerun_worker = not can_reuse_artifact
             must_block_downstream = not can_reuse_artifact
 
             if can_reuse_artifact:
                 reason = "worker state and artifact lineage are trusted for replay"
+            elif source_state == WorkerTrustState.SUCCESS_TRUSTED.value and not base_ref_matches:
+                effective_state = WorkerTrustState.INVALIDATED.value
+                reason = "trusted source worker invalidated because the frozen base ref changed"
             elif source_state == WorkerTrustState.SUCCESS_TRUSTED.value and not upstream_reusable:
                 effective_state = WorkerTrustState.INVALIDATED.value
                 reason = "trusted source worker invalidated because an upstream dependency must rerun"
             elif source_state == WorkerTrustState.SUCCESS_TRUSTED.value and not artifacts_trusted:
                 effective_state = WorkerTrustState.INVALIDATED.value
                 reason = "trusted source worker invalidated because artifact lineage is incomplete or untrusted"
+            elif source_state == WorkerTrustState.SUCCESS_TRUSTED.value and not validation_report_trusted:
+                effective_state = WorkerTrustState.INVALIDATED.value
+                reason = "trusted source worker invalidated because its validation report is missing"
             elif source_state == WorkerTrustState.BLOCKED_UPSTREAM.value:
                 reason = "worker was blocked by an upstream failure in the source run"
             elif source_state == WorkerTrustState.FAILED_UNTRUSTED.value:
@@ -155,6 +178,8 @@ class RecoveryPlanner:
             "run_id": run_id,
             "source_run_id": source_run_id,
             "generated_at": _timestamp(),
+            "source_frozen_base_ref": source_frozen_base_ref,
+            "current_frozen_base_ref": current_frozen_base_ref,
             "workers": worker_payload,
             "summary": {
                 "reusable_workers": [worker_id for worker_id, decision in decisions.items() if decision.can_reuse_artifact],
@@ -182,15 +207,48 @@ def _state_name(value: Any) -> str:
     return WorkerTrustState.NOT_STARTED.value
 
 
-def _artifacts_reusable(worker_artifacts: list[dict[str, Any]]) -> bool:
+def _artifacts_reusable(
+    *,
+    worker_artifacts: list[dict[str, Any]],
+    worker_id: str,
+    spec: SupervisorWorkerSpec,
+    source_artifact_root: Path,
+    source_run_id: str,
+) -> bool:
     if not worker_artifacts:
         return False
+    expected_artifacts = {
+        f"{worker_id}:{spec.expected_artifact}",
+        f"{worker_id}:verification.yaml",
+        f"{worker_id}:metrics.yaml",
+        *(f"{worker_id}:{artifact_name}" for artifact_name in spec.produces),
+    }
+    seen_artifacts: set[str] = set()
+    expected_dir = (source_artifact_root / "workers" / worker_id).resolve()
     for artifact in worker_artifacts:
+        artifact_id = artifact.get("artifact_id")
+        if not isinstance(artifact_id, str) or artifact_id == "":
+            return False
+        seen_artifacts.add(artifact_id)
         if artifact.get("trust_state") != ArtifactTrustState.TRUSTED.value:
             return False
         if artifact.get("replay_compatible") is not True:
             return False
-    return True
+        if artifact.get("source_run_id") != source_run_id:
+            return False
+        path_value = artifact.get("path")
+        if not isinstance(path_value, str) or path_value == "":
+            return False
+        artifact_path = Path(path_value)
+        try:
+            resolved = artifact_path.resolve(strict=True)
+        except FileNotFoundError:
+            return False
+        if not resolved.is_file():
+            return False
+        if expected_dir not in {resolved.parent, *resolved.parents}:
+            return False
+    return expected_artifacts.issubset(seen_artifacts)
 
 
 def _producer_commit(worker_artifacts: list[dict[str, Any]]) -> str | None:
@@ -208,6 +266,29 @@ def _maybe_string(value: Any) -> str | None:
     if isinstance(value, str) and value:
         return value
     return None
+
+
+def _validation_report_reusable(
+    *,
+    state_payload: dict[str, Any],
+    run_state: dict[str, Any],
+) -> bool:
+    path_value = _maybe_string(state_payload.get("validation_report_path"))
+    if path_value is None:
+        return False
+    path = Path(path_value)
+    try:
+        resolved = path.resolve(strict=True)
+    except FileNotFoundError:
+        return False
+    allowed_roots: list[Path] = []
+    output_root = _maybe_string(run_state.get("output_root"))
+    artifact_root = _maybe_string(run_state.get("artifact_root"))
+    for root_value in (output_root, artifact_root):
+        if root_value is None:
+            continue
+        allowed_roots.append(Path(root_value).resolve())
+    return resolved.is_file() and any(root == resolved.parent or root in resolved.parents for root in allowed_roots)
 
 
 def _timestamp() -> str:

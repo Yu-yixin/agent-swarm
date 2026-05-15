@@ -1,6 +1,7 @@
 from .artifact_bus import ArtifactBus, ArtifactBusError, CollectedWorkerArtifacts, DependencyInputSnapshot
 from ..contracts import ArtifactDependency, SupervisorWorkerSpec
 from .dependency_dag import DependencyDagValidationError, DependencyDagValidator, ValidatedDependencyDag
+from .merge_gate import MergeAutomationController, MergeCandidate, MergeGateEvaluation
 from .replay import RecoveryPlanner, ReplayPlan, WorkerReplayDecision
 from .multi_worker import (
     MultiWorkerSupervisorRequest,
@@ -31,6 +32,9 @@ __all__ = [
     "DependencyInputSnapshot",
     "DependencyDagValidationError",
     "DependencyDagValidator",
+    "MergeAutomationController",
+    "MergeCandidate",
+    "MergeGateEvaluation",
     "MultiWorkerSupervisorRequest",
     "MultiWorkerSupervisorResult",
     "MultiWorkerSupervisorRunner",

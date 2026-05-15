@@ -41,6 +41,7 @@ class RecoveryStateStore:
         *,
         run_id: str,
         base_branch: str,
+        frozen_base_ref: str | None,
         artifact_root: Path,
         output_root: Path,
         dag: ValidatedDependencyDag,
@@ -61,6 +62,7 @@ class RecoveryStateStore:
             "run_id": run_id,
             "status": "RUNNING",
             "base_branch": base_branch,
+            "frozen_base_ref": frozen_base_ref,
             "artifact_root": str(artifact_root),
             "output_root": str(output_root),
             "started_at": _timestamp(),
@@ -98,6 +100,7 @@ class RecoveryStateStore:
                     "artifact_path": None,
                     "validation_report_path": None,
                     "worker_head_sha": None,
+                    "worker_commit_count": None,
                     "failure_code": None,
                     "failure_reason": None,
                     "dependency_input_dir": None,
@@ -135,6 +138,7 @@ class RecoveryStateStore:
         artifact_path: Path,
         validation_report_path: Path,
         worker_head_sha: str | None,
+        worker_commit_count: int | None,
         failure_code: str | None,
         failure_reason: str | None,
         dependency_input_dir: Path | None,
@@ -161,6 +165,7 @@ class RecoveryStateStore:
         worker["artifact_path"] = str(artifact_path)
         worker["validation_report_path"] = str(validation_report_path)
         worker["worker_head_sha"] = worker_head_sha
+        worker["worker_commit_count"] = worker_commit_count
         worker["failure_code"] = failure_code
         worker["failure_reason"] = failure_reason
         worker["dependency_input_dir"] = str(dependency_input_dir) if dependency_input_dir is not None else None

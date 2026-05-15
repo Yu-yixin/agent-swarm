@@ -17,6 +17,9 @@ class SupervisorDigestGateGenerator:
         cleanup: Any,
         recovery_decision_path: Path | None = None,
         replay_execution_trace_path: Path | None = None,
+        merge_gate_path: Path | None = None,
+        merge_result_path: Path | None = None,
+        auto_merge_enabled: bool = False,
     ) -> dict[str, Any]:
         digest_path = artifact_root / "reactor" / "supervisor_digest.yaml"
         source_path = self._display_path(repo_path=repo_path, path=digest_path)
@@ -85,6 +88,21 @@ class SupervisorDigestGateGenerator:
             recovery_decision_path=recovery_decision_path,
             replay_execution_trace_path=replay_execution_trace_path,
         )
+        merge = self._merge_summary(
+            repo_path=repo_path,
+            artifact_root=artifact_root,
+            merge_gate_path=merge_gate_path,
+            merge_result_path=merge_result_path,
+            auto_merge_enabled=auto_merge_enabled,
+        )
+        if auto_merge_enabled and merge["applied"] is not True:
+            passed = False
+            blocking_failures.append(
+                {
+                    "code": "AUTO_MERGE_NOT_APPLIED",
+                    "message": "Restricted auto-merge was requested but did not complete successfully.",
+                }
+            )
         payload = {
             "schema_version": "v1",
             "run_id": run_id,
@@ -107,6 +125,7 @@ class SupervisorDigestGateGenerator:
                 "temp_prompt_files": cleanup.temp_prompt_files,
             },
             "recovery": recovery,
+            "merge": merge,
         }
         final_gate_path.parent.mkdir(parents=True, exist_ok=True)
         final_gate_path.write_text(dump_yaml(payload), encoding="utf-8")
@@ -238,6 +257,33 @@ class SupervisorDigestGateGenerator:
             "reusable_workers": summary.get("reusable_workers", []),
             "rerun_workers": summary.get("rerun_workers", []),
             "blocked_workers": summary.get("blocked_workers", []),
+        }
+
+    def _merge_summary(
+        self,
+        *,
+        repo_path: Path,
+        artifact_root: Path,
+        merge_gate_path: Path | None,
+        merge_result_path: Path | None,
+        auto_merge_enabled: bool,
+    ) -> dict[str, Any]:
+        gate_path = merge_gate_path or (artifact_root / "supervisor" / "merge_gate.yaml")
+        result_path = merge_result_path or (artifact_root / "supervisor" / "auto_merge_result.yaml")
+        gate = self._load_mapping(gate_path)
+        result = self._load_mapping(result_path)
+        return {
+            "gate_path": self._display_path(repo_path=repo_path, path=gate_path),
+            "result_path": self._display_path(repo_path=repo_path, path=result_path),
+            "ready": gate.get("ready"),
+            "auto_merge_enabled": auto_merge_enabled,
+            "auto_merge_safe": gate.get("auto_merge_safe"),
+            "mode": gate.get("mode"),
+            "committed_workers": gate.get("committed_workers", []),
+            "noop_workers": gate.get("noop_workers", []),
+            "applied": result.get("applied"),
+            "status": result.get("status"),
+            "blockers": result.get("blockers", gate.get("blockers", [])),
         }
 
     def _load_mapping(self, path: Path) -> dict[str, Any]:

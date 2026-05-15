@@ -9,6 +9,7 @@ from ..commands import run_command
 from ..contracts import SupervisorWorkerSpec
 from .artifact_bus import ArtifactBus, ArtifactBusError
 from .dependency_dag import DependencyDagValidator, ValidatedDependencyDag
+from .merge_gate import MergeAutomationController
 from .replay import RecoveryPlanner, ReplayPlan
 from .real_worker import RealCodexWorkerRequest
 from .result_validation import RealCodexWorkerValidationRunner, RuntimeFailureCode
@@ -31,6 +32,7 @@ class MultiWorkerSupervisorRequest:
     replay_artifact_root: Path | None = None
     required_worker_artifacts: tuple[str, ...] = ("agent_result.yaml", "verification.yaml", "metrics.yaml")
     timeout_seconds: int = 300
+    auto_merge_enabled: bool = False
 
 
 @dataclass(slots=True)
@@ -45,6 +47,7 @@ class WorkerSummary:
     failure_code: str | None
     failure_reason: str | None
     validation_report_path: Path
+    worker_commit_count: int | None
     collected_artifacts: dict[str, Path]
     artifact_bus_dir: Path | None
     worker_head_sha: str | None = None
@@ -70,6 +73,7 @@ class MultiWorkerSupervisorResult:
     run_id: str
     status: str
     passed: bool
+    frozen_base_ref: str | None
     worker_count: int
     success_count: int
     failure_count: int
@@ -88,6 +92,8 @@ class MultiWorkerSupervisorResult:
     artifact_lineage_path: Path
     recovery_decision_path: Path
     replay_execution_trace_path: Path
+    merge_gate_path: Path
+    merge_result_path: Path
 
 
 WorkerRunnerFactory = Callable[[SupervisorWorkerSpec], RealCodexWorkerValidationRunner]
@@ -113,6 +119,8 @@ class MultiWorkerSupervisorRunner:
             self._reactor_digest_generator = reactor_digest_generator
         self._final_gate_generator = final_gate_generator or SupervisorDigestGateGenerator()
         self._recovery_planner = recovery_planner or RecoveryPlanner()
+        self._merge_automation = MergeAutomationController()
+        self._frozen_base_ref: str | None = None
 
     def run(self, request: MultiWorkerSupervisorRequest) -> MultiWorkerSupervisorResult:
         request.output_root.mkdir(parents=True, exist_ok=True)
@@ -120,9 +128,12 @@ class MultiWorkerSupervisorRunner:
         artifact_root = request.artifact_root or (request.repo_path / ".artifacts" / request.run_id)
         dag = self._dag_validator.validate(request.workers)
         workers_by_id = {worker.worker_id: worker for worker in request.workers}
+        frozen_base_ref = self._resolve_frozen_base_ref(repo_path=request.repo_path, base_branch=request.base_branch)
+        self._frozen_base_ref = frozen_base_ref
         recovery_state = RecoveryStateStore(
             run_id=request.run_id,
             base_branch=request.base_branch,
+            frozen_base_ref=frozen_base_ref,
             artifact_root=artifact_root,
             output_root=request.output_root,
             dag=dag,
@@ -134,6 +145,7 @@ class MultiWorkerSupervisorRunner:
             request=request,
             dag=dag,
             workers_by_id=workers_by_id,
+            frozen_base_ref=frozen_base_ref,
         )
         if replay_plan is not None:
             recovery_state.write_recovery_decision(replay_plan.payload)
@@ -161,6 +173,7 @@ class MultiWorkerSupervisorRunner:
                 source_artifact_root=artifact_root,
                 dag=dag,
                 workers_by_id=workers_by_id,
+                current_frozen_base_ref=frozen_base_ref,
             )
             recovery_state.write_recovery_decision(replay_plan.payload)
         replay_trace = self._replay_trace_payload(
@@ -170,6 +183,23 @@ class MultiWorkerSupervisorRunner:
             execution_order=execution_order,
         )
         recovery_state.write_replay_execution_trace(replay_trace)
+        merge_gate = self._merge_automation.generate_merge_gate(
+            run_id=request.run_id,
+            repo_path=request.repo_path,
+            artifact_root=artifact_root,
+            base_branch=request.base_branch,
+            frozen_base_ref=frozen_base_ref,
+            worker_order=dag.topological_order,
+            worker_summaries=worker_summaries,
+            replay_source_run_id=request.replay_from_run_id,
+            auto_merge_enabled=request.auto_merge_enabled,
+        )
+        merge_result = self._merge_automation.execute_auto_merge(
+            repo_path=request.repo_path,
+            base_branch=request.base_branch,
+            evaluation=merge_gate,
+            auto_merge_enabled=request.auto_merge_enabled,
+        )
         final_gate = self._final_gate_generator.generate(
             run_id=request.run_id,
             repo_path=request.repo_path,
@@ -178,6 +208,9 @@ class MultiWorkerSupervisorRunner:
             cleanup=cleanup,
             recovery_decision_path=recovery_paths.recovery_decision_path,
             replay_execution_trace_path=recovery_paths.replay_execution_trace_path,
+            merge_gate_path=merge_gate.gate_path,
+            merge_result_path=merge_gate.result_path,
+            auto_merge_enabled=request.auto_merge_enabled,
         )
         passed = bool(final_gate["passed"])
         success_count = sum(1 for summary in worker_summaries.values() if summary.status == "success")
@@ -195,6 +228,7 @@ class MultiWorkerSupervisorRunner:
             run_id=request.run_id,
             status=status,
             passed=passed,
+            frozen_base_ref=frozen_base_ref,
             worker_count=len(worker_summaries),
             success_count=success_count,
             failure_count=failure_count,
@@ -213,6 +247,8 @@ class MultiWorkerSupervisorRunner:
             artifact_lineage_path=recovery_paths.artifact_lineage_path,
             recovery_decision_path=recovery_paths.recovery_decision_path,
             replay_execution_trace_path=recovery_paths.replay_execution_trace_path,
+            merge_gate_path=merge_gate.gate_path,
+            merge_result_path=merge_result["result_path"],
         )
         supervisor_result_path.write_text(
             json.dumps(self._to_jsonable(result), indent=2, sort_keys=True) + "\n",
@@ -286,6 +322,7 @@ class MultiWorkerSupervisorRunner:
                         artifact_path=worker_summary.artifact_path,
                         validation_report_path=worker_summary.validation_report_path,
                         worker_head_sha=worker_summary.worker_head_sha,
+                        worker_commit_count=worker_summary.worker_commit_count,
                         failure_code=worker_summary.failure_code,
                         failure_reason=worker_summary.failure_reason,
                         dependency_input_dir=worker_summary.dependency_input_dir,
@@ -332,6 +369,7 @@ class MultiWorkerSupervisorRunner:
                     artifact_path=worker_summary.artifact_path,
                     validation_report_path=worker_summary.validation_report_path,
                     worker_head_sha=worker_summary.worker_head_sha,
+                    worker_commit_count=worker_summary.worker_commit_count,
                     failure_code=worker_summary.failure_code,
                     failure_reason=worker_summary.failure_reason,
                     dependency_input_dir=worker_summary.dependency_input_dir,
@@ -383,7 +421,7 @@ class MultiWorkerSupervisorRunner:
 
         worker_request = RealCodexWorkerRequest(
             repo_path=request.repo_path,
-            base_branch=request.base_branch,
+            base_branch=self._frozen_base_ref or request.base_branch,
             docker_image=request.docker_image,
             output_root=workers_root,
             prompt=spec.prompt,
@@ -425,6 +463,7 @@ class MultiWorkerSupervisorRunner:
             failure_code=failure_code,
             failure_reason=failure_reason,
             validation_report_path=worker_result.validation_report_path,
+            worker_commit_count=worker_result.worker_commit_count,
             collected_artifacts=collected_artifacts,
             artifact_bus_dir=artifact_bus_dir,
             worker_head_sha=worker_result.worker_head_sha,
@@ -456,6 +495,7 @@ class MultiWorkerSupervisorRunner:
             failure_code=RuntimeFailureCode.UPSTREAM_WORKER_FAILED.value,
             failure_reason=failure_reason,
             validation_report_path=worker_root / "worker-result.json",
+            worker_commit_count=None,
             collected_artifacts={},
             artifact_bus_dir=None,
             worker_head_sha=None,
@@ -487,6 +527,7 @@ class MultiWorkerSupervisorRunner:
             failure_code=failure_code,
             failure_reason=failure_reason,
             validation_report_path=worker_root / "worker-result.json",
+            worker_commit_count=None,
             collected_artifacts={},
             artifact_bus_dir=None,
             worker_head_sha=None,
@@ -524,6 +565,7 @@ class MultiWorkerSupervisorRunner:
             failure_code=None,
             failure_reason=None,
             validation_report_path=validation_report_path,
+            worker_commit_count=self._load_worker_commit_count(validation_report_path),
             collected_artifacts=collected.files,
             artifact_bus_dir=collected.artifact_dir,
             worker_head_sha=decision.producer_commit,
@@ -540,6 +582,7 @@ class MultiWorkerSupervisorRunner:
         request: MultiWorkerSupervisorRequest,
         dag: ValidatedDependencyDag,
         workers_by_id: dict[str, SupervisorWorkerSpec],
+        frozen_base_ref: str | None,
     ) -> ReplayPlan | None:
         if request.replay_from_run_id is None:
             return None
@@ -550,6 +593,7 @@ class MultiWorkerSupervisorRunner:
             source_artifact_root=source_artifact_root,
             dag=dag,
             workers_by_id=workers_by_id,
+            current_frozen_base_ref=frozen_base_ref,
         )
 
     def _recovery_state_for_summary(self, summary: WorkerSummary) -> WorkerTrustState:
@@ -636,6 +680,24 @@ class MultiWorkerSupervisorRunner:
             if artifact not in files:
                 files.append(artifact)
         return tuple(files)
+
+    def _resolve_frozen_base_ref(self, *, repo_path: Path, base_branch: str) -> str | None:
+        result = run_command(["git", "-C", repo_path, "rev-parse", base_branch])
+        if result.return_code != 0:
+            return None
+        return result.stdout.strip() or None
+
+    def _load_worker_commit_count(self, validation_report_path: Path) -> int | None:
+        if not validation_report_path.exists():
+            return None
+        try:
+            payload = json.loads(validation_report_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            return None
+        value = payload.get("worker_commit_count")
+        if isinstance(value, int):
+            return value
+        return None
 
     def _to_jsonable(self, result: MultiWorkerSupervisorResult) -> dict[str, Any]:
         return self._convert(asdict(result))
