@@ -30,7 +30,7 @@
 ## Required Outputs
 
 - `artifact_lineage.yaml`: `.swarm-runs/failure-recovery-v1-validation/scenario-repo/repo/.artifacts/replay_run/supervisor/artifact_lineage.yaml`
-- `final_gate.yaml`: `reports/runtime/final_gate.yaml`
+- `final_gate.yaml`: `.swarm-runs/failure-recovery-v1-validation/final_gate.yaml`
 - `recovery_decision.yaml`: `.swarm-runs/failure-recovery-v1-validation/scenario-repo/repo/.artifacts/replay_run/supervisor/recovery_decision.yaml`
 - `replay_execution_trace.yaml`: `.swarm-runs/failure-recovery-v1-validation/scenario-repo/repo/.artifacts/replay_run/supervisor/replay_execution_trace.yaml`
 
