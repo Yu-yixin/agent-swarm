@@ -123,7 +123,7 @@ class ArtifactBusTests(unittest.TestCase):
 
             runner = MultiWorkerSupervisorRunner(
                 worker_runner_factory=lambda _spec: RealCodexWorkerValidationRunner(
-                    runtime=SimulatedRuntime()
+                    runtime=SimulatedRuntime(scenario="missing_artifact")
                 )
             )
             result = runner.run(

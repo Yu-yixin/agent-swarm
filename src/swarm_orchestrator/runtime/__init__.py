@@ -13,7 +13,10 @@ from .result_validation import (
     RealCodexWorkerRunResult,
     RealCodexWorkerValidationRunner,
     RuntimeFailureCode,
+    WorkerExecutionMetrics,
+    WorkerSupplementalArtifactWriter,
 )
+from .yamlish import YamlParseError, dump_yaml, parse_yaml, parse_yaml_mapping
 
 __all__ = [
     "ArtifactBus",
@@ -31,5 +34,11 @@ __all__ = [
     "RuntimeFailureCode",
     "SupervisorCleanupSummary",
     "SupervisorWorkerSpec",
+    "WorkerExecutionMetrics",
+    "WorkerSupplementalArtifactWriter",
     "WorkerSummary",
+    "YamlParseError",
+    "dump_yaml",
+    "parse_yaml",
+    "parse_yaml_mapping",
 ]

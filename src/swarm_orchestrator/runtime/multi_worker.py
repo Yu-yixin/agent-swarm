@@ -37,7 +37,7 @@ class MultiWorkerSupervisorRequest:
     run_id: str
     workers: list[SupervisorWorkerSpec]
     artifact_root: Path | None = None
-    required_worker_artifacts: tuple[str, ...] = ("agent_result.yaml",)
+    required_worker_artifacts: tuple[str, ...] = ("agent_result.yaml", "verification.yaml", "metrics.yaml")
     timeout_seconds: int = 300
 
 

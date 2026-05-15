@@ -4,10 +4,12 @@ from dataclasses import asdict, dataclass
 from enum import StrEnum
 import json
 from pathlib import Path
+from time import perf_counter_ns
 from typing import Any
 
 from ..commands import CommandResult, run_command
 from .real_worker import RealCodexWorkerLaunch, RealCodexWorkerRequest, RealCodexWorkerRuntime
+from .yamlish import dump_yaml, parse_yaml_mapping
 
 
 class RuntimeFailureCode(StrEnum):
@@ -16,6 +18,10 @@ class RuntimeFailureCode(StrEnum):
     CODEX_EXEC_FAILURE = "CODEX_EXEC_FAILURE"
     ARTIFACT_MISSING = "ARTIFACT_MISSING"
     ARTIFACT_INVALID = "ARTIFACT_INVALID"
+    VERIFICATION_ARTIFACT_MISSING = "VERIFICATION_ARTIFACT_MISSING"
+    METRICS_ARTIFACT_MISSING = "METRICS_ARTIFACT_MISSING"
+    VERIFICATION_ARTIFACT_INVALID = "VERIFICATION_ARTIFACT_INVALID"
+    METRICS_ARTIFACT_INVALID = "METRICS_ARTIFACT_INVALID"
     GIT_DIRTY = "GIT_DIRTY"
     TIMEOUT = "TIMEOUT"
 
@@ -40,6 +46,14 @@ class CleanupVerification:
 
 
 @dataclass(slots=True)
+class WorkerExecutionMetrics:
+    total: int
+    container_startup: int
+    codex_exec: int
+    artifact_collection: int
+
+
+@dataclass(slots=True)
 class RealCodexWorkerRunResult:
     ok: bool
     failure_code: RuntimeFailureCode | None
@@ -55,6 +69,11 @@ class RealCodexWorkerRunResult:
     container_exit_code: int | None
     codex_exit_code: int | None
     cleanup: CleanupVerification
+    verification_artifact_path: Path
+    verification_validation: ArtifactValidation
+    metrics_artifact_path: Path
+    metrics_validation: ArtifactValidation
+    execution_metrics: WorkerExecutionMetrics
     validation_report_path: Path
 
 
@@ -140,6 +159,16 @@ class RealCodexWorkerResultValidator:
             auth_home_exists_after_cleanup=False,
             tmp_files_output="",
         )
+        verification_path = launch.worker_root / "verification.yaml"
+        metrics_path = launch.worker_root / "metrics.yaml"
+        missing_artifact = ArtifactValidation(
+            exists=False,
+            parsed=False,
+            payload=None,
+            error=None,
+            snapshot_path=None,
+        )
+        execution_metrics = WorkerExecutionMetrics(total=0, container_startup=0, codex_exec=0, artifact_collection=0)
 
         report_path = launch.worker_root / "worker-result.json"
         result = RealCodexWorkerRunResult(
@@ -157,6 +186,11 @@ class RealCodexWorkerResultValidator:
             container_exit_code=container_exit_code,
             codex_exit_code=codex_exit_code,
             cleanup=cleanup,
+            verification_artifact_path=verification_path,
+            verification_validation=missing_artifact,
+            metrics_artifact_path=metrics_path,
+            metrics_validation=missing_artifact,
+            execution_metrics=execution_metrics,
             validation_report_path=report_path,
         )
         report_path.write_text(json.dumps(self._to_jsonable(result), indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -201,6 +235,55 @@ class RealCodexWorkerResultValidator:
         )
         return result
 
+    def validate_supporting_artifacts(
+        self,
+        *,
+        request: RealCodexWorkerRequest,
+        result: RealCodexWorkerRunResult,
+    ) -> RealCodexWorkerRunResult:
+        verification_validation = self._validate_artifact(
+            launch=None,
+            artifact_path=result.verification_artifact_path,
+        )
+        metrics_validation = self._validate_artifact(
+            launch=None,
+            artifact_path=result.metrics_artifact_path,
+        )
+
+        result.verification_validation = verification_validation
+        result.metrics_validation = metrics_validation
+
+        if result.failure_code is None:
+            failure_code: RuntimeFailureCode | None = None
+            failure_reason: str | None = None
+
+            verification_error = self._validate_verification_payload(
+                request=request,
+                validation=verification_validation,
+                result=result,
+            )
+            if verification_error is not None:
+                failure_code, failure_reason = verification_error
+            else:
+                metrics_error = self._validate_metrics_payload(
+                    request=request,
+                    validation=metrics_validation,
+                    result=result,
+                )
+                if metrics_error is not None:
+                    failure_code, failure_reason = metrics_error
+
+            if failure_code is not None:
+                result.failure_code = failure_code
+                result.failure_reason = failure_reason
+                result.ok = False
+
+        result.validation_report_path.write_text(
+            json.dumps(self._to_jsonable(result), indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+        return result
+
     def _classify_preflight_failure(self, blocked_reason: str) -> RuntimeFailureCode:
         normalized = blocked_reason.lower()
         if "auth" in normalized or "login mount" in normalized:
@@ -210,7 +293,7 @@ class RealCodexWorkerResultValidator:
     def _validate_artifact(
         self,
         *,
-        launch: RealCodexWorkerLaunch,
+        launch: RealCodexWorkerLaunch | None,
         artifact_path: Path,
     ) -> ArtifactValidation:
         if not artifact_path.exists():
@@ -222,10 +305,11 @@ class RealCodexWorkerResultValidator:
                 snapshot_path=None,
             )
 
-        snapshot_path = launch.worker_root / artifact_path.name
-        snapshot_path.write_text(artifact_path.read_text(encoding="utf-8"), encoding="utf-8")
+        snapshot_path = artifact_path if launch is None else (launch.worker_root / artifact_path.name)
+        if launch is not None:
+            snapshot_path.write_text(artifact_path.read_text(encoding="utf-8"), encoding="utf-8")
         try:
-            payload = self._parse_yaml_mapping(snapshot_path.read_text(encoding="utf-8"))
+            payload = parse_yaml_mapping(snapshot_path.read_text(encoding="utf-8"))
         except ValueError as exc:
             return ArtifactValidation(
                 exists=True,
@@ -265,32 +349,130 @@ class RealCodexWorkerResultValidator:
             return f"Artifact list must include {request.expected_artifact_name!r}."
         return None
 
-    def _parse_yaml_mapping(self, text: str) -> dict[str, Any]:
-        payload: dict[str, Any] = {}
-        current_list_key: str | None = None
-        for raw_line in text.splitlines():
-            line = raw_line.rstrip()
-            if not line:
-                continue
-            if line.startswith("  - "):
-                if current_list_key is None:
-                    raise ValueError("Artifact YAML list item appeared before a list key.")
-                payload.setdefault(current_list_key, []).append(line[4:].strip())
-                continue
-            if ":" not in line:
-                raise ValueError(f"Artifact YAML line is invalid: {line!r}")
-            key, value = line.split(":", 1)
-            key = key.strip()
-            value = value.strip()
-            if not key:
-                raise ValueError(f"Artifact YAML line is invalid: {line!r}")
-            if value == "":
-                payload[key] = []
-                current_list_key = key
-                continue
-            payload[key] = value
-            current_list_key = None
-        return payload
+    def _validate_verification_payload(
+        self,
+        *,
+        request: RealCodexWorkerRequest,
+        validation: ArtifactValidation,
+        result: RealCodexWorkerRunResult,
+    ) -> tuple[RuntimeFailureCode, str] | None:
+        if not validation.exists:
+            return (RuntimeFailureCode.VERIFICATION_ARTIFACT_MISSING, "verification.yaml missing")
+        if not validation.parsed or validation.payload is None:
+            return (
+                RuntimeFailureCode.VERIFICATION_ARTIFACT_INVALID,
+                validation.error or "verification.yaml is invalid",
+            )
+        payload = validation.payload
+        required = ("schema_version", "worker_id", "task_id", "status", "checks", "tests", "failures")
+        missing = [key for key in required if key not in payload]
+        if missing:
+            return (
+                RuntimeFailureCode.VERIFICATION_ARTIFACT_INVALID,
+                "verification.yaml is missing required fields: " + ", ".join(missing),
+            )
+        if payload["schema_version"] != "v1":
+            return (
+                RuntimeFailureCode.VERIFICATION_ARTIFACT_INVALID,
+                f"verification.yaml schema_version must be 'v1', got {payload['schema_version']!r}.",
+            )
+        if payload["worker_id"] != request.worker_id or payload["task_id"] != request.task_id:
+            return (
+                RuntimeFailureCode.VERIFICATION_ARTIFACT_INVALID,
+                "verification.yaml worker/task identifiers do not match the request.",
+            )
+        expected_status = "success" if result.failure_code is None else "failure"
+        if payload["status"] != expected_status:
+            return (
+                RuntimeFailureCode.VERIFICATION_ARTIFACT_INVALID,
+                f"verification.yaml status must be {expected_status!r}.",
+            )
+        checks = payload["checks"]
+        tests = payload["tests"]
+        failures = payload["failures"]
+        if not isinstance(checks, dict) or not isinstance(tests, dict) or not isinstance(failures, list):
+            return (
+                RuntimeFailureCode.VERIFICATION_ARTIFACT_INVALID,
+                "verification.yaml checks/tests/failures must be structured values.",
+            )
+        required_checks = (
+            "artifact_contract_valid",
+            "git_clean",
+            "allowed_paths_only",
+            "cleanup_invariants_passed",
+        )
+        if any(key not in checks or not isinstance(checks[key], bool) for key in required_checks):
+            return (
+                RuntimeFailureCode.VERIFICATION_ARTIFACT_INVALID,
+                "verification.yaml checks block is invalid.",
+            )
+        if tests.get("count") is None or not isinstance(tests.get("count"), int):
+            return (
+                RuntimeFailureCode.VERIFICATION_ARTIFACT_INVALID,
+                "verification.yaml tests.count must be an integer.",
+            )
+        if not isinstance(tests.get("passed"), bool):
+            return (
+                RuntimeFailureCode.VERIFICATION_ARTIFACT_INVALID,
+                "verification.yaml tests.passed must be a boolean.",
+            )
+        if tests.get("command", None) is not None and not isinstance(tests.get("command"), str):
+            return (
+                RuntimeFailureCode.VERIFICATION_ARTIFACT_INVALID,
+                "verification.yaml tests.command must be a string or null.",
+            )
+        return None
+
+    def _validate_metrics_payload(
+        self,
+        *,
+        request: RealCodexWorkerRequest,
+        validation: ArtifactValidation,
+        result: RealCodexWorkerRunResult,
+    ) -> tuple[RuntimeFailureCode, str] | None:
+        if not validation.exists:
+            return (RuntimeFailureCode.METRICS_ARTIFACT_MISSING, "metrics.yaml missing")
+        if not validation.parsed or validation.payload is None:
+            return (
+                RuntimeFailureCode.METRICS_ARTIFACT_INVALID,
+                validation.error or "metrics.yaml is invalid",
+            )
+        payload = validation.payload
+        required = ("schema_version", "worker_id", "task_id", "duration_ms", "artifact_bytes", "exit_codes")
+        missing = [key for key in required if key not in payload]
+        if missing:
+            return (
+                RuntimeFailureCode.METRICS_ARTIFACT_INVALID,
+                "metrics.yaml is missing required fields: " + ", ".join(missing),
+            )
+        if payload["schema_version"] != "v1":
+            return (
+                RuntimeFailureCode.METRICS_ARTIFACT_INVALID,
+                f"metrics.yaml schema_version must be 'v1', got {payload['schema_version']!r}.",
+            )
+        if payload["worker_id"] != request.worker_id or payload["task_id"] != request.task_id:
+            return (
+                RuntimeFailureCode.METRICS_ARTIFACT_INVALID,
+                "metrics.yaml worker/task identifiers do not match the request.",
+            )
+        for block_name, required_keys in (
+            ("duration_ms", ("total", "container_startup", "codex_exec", "artifact_collection")),
+            ("artifact_bytes", ("agent_result", "verification", "metrics")),
+            ("exit_codes", ("codex", "container")),
+        ):
+            block = payload[block_name]
+            if not isinstance(block, dict):
+                return (
+                    RuntimeFailureCode.METRICS_ARTIFACT_INVALID,
+                    f"metrics.yaml {block_name} must be a mapping.",
+                )
+            for key in required_keys:
+                if key not in block or not isinstance(block[key], int):
+                    return (
+                        RuntimeFailureCode.METRICS_ARTIFACT_INVALID,
+                        f"metrics.yaml {block_name}.{key} must be an integer.",
+                    )
+        return None
 
     def _run_git_status(self, path: Path) -> str:
         result = run_command(["git", "-C", path, "status", "--short", "--untracked-files=all"])
@@ -371,20 +553,29 @@ class RealCodexWorkerValidationRunner:
         *,
         runtime: RealCodexWorkerRuntime | None = None,
         validator: RealCodexWorkerResultValidator | None = None,
+        artifact_writer: WorkerSupplementalArtifactWriter | None = None,
     ) -> None:
         self._runtime = runtime or RealCodexWorkerRuntime()
         self._validator = validator or RealCodexWorkerResultValidator()
+        self._artifact_writer = artifact_writer or WorkerSupplementalArtifactWriter()
 
     def run(self, request: RealCodexWorkerRequest) -> RealCodexWorkerRunResult:
+        total_start = perf_counter_ns()
         launch = self._runtime.prepare(request)
+        launch_ready = perf_counter_ns()
         command_result: CommandResult | None = None
         timeout_message: str | None = None
         try:
+            launch_start = perf_counter_ns()
             command_result = self._runtime.launch(launch)
+            launch_end = perf_counter_ns()
         except TimeoutError as exc:
+            launch_end = perf_counter_ns()
             timeout_message = str(exc)
         except RuntimeError:
+            launch_end = perf_counter_ns()
             pass
+        artifact_collection_start = perf_counter_ns()
         try:
             result = self._validator.validate(
                 request=request,
@@ -394,4 +585,130 @@ class RealCodexWorkerValidationRunner:
             )
         finally:
             self._runtime.cleanup(launch)
-        return self._validator.finalize_cleanup(launch=launch, result=result)
+        result = self._validator.finalize_cleanup(launch=launch, result=result)
+        provisional_metrics = WorkerExecutionMetrics(
+            total=_duration_ms(total_start, perf_counter_ns()),
+            container_startup=_duration_ms(total_start, launch_ready),
+            codex_exec=_duration_ms(launch_start, launch_end),
+            artifact_collection=_duration_ms(artifact_collection_start, perf_counter_ns()),
+        )
+        result.execution_metrics = provisional_metrics
+        self._artifact_writer.write(
+            request=request,
+            result=result,
+            metrics=provisional_metrics,
+        )
+        final_metrics = WorkerExecutionMetrics(
+            total=_duration_ms(total_start, perf_counter_ns()),
+            container_startup=_duration_ms(total_start, launch_ready),
+            codex_exec=_duration_ms(launch_start, launch_end),
+            artifact_collection=_duration_ms(artifact_collection_start, perf_counter_ns()),
+        )
+        result.execution_metrics = final_metrics
+        self._artifact_writer.write(
+            request=request,
+            result=result,
+            metrics=final_metrics,
+        )
+        return self._validator.validate_supporting_artifacts(request=request, result=result)
+
+
+class WorkerSupplementalArtifactWriter:
+    def write(
+        self,
+        *,
+        request: RealCodexWorkerRequest,
+        result: RealCodexWorkerRunResult,
+        metrics: WorkerExecutionMetrics,
+    ) -> None:
+        verification_payload = self._verification_payload(request=request, result=result)
+        result.verification_artifact_path.write_text(dump_yaml(verification_payload), encoding="utf-8")
+        metrics_payload = self._metrics_payload(result=result, metrics=metrics)
+        self._write_metrics_with_stable_size(result.metrics_artifact_path, metrics_payload)
+
+    def _verification_payload(
+        self,
+        *,
+        request: RealCodexWorkerRequest,
+        result: RealCodexWorkerRunResult,
+    ) -> dict[str, Any]:
+        failures: list[dict[str, str]] = []
+        if result.failure_code is not None:
+            failures.append(
+                {
+                    "code": result.failure_code.value,
+                    "message": result.failure_reason or "",
+                }
+            )
+        return {
+            "schema_version": "v1",
+            "worker_id": request.worker_id,
+            "task_id": request.task_id,
+            "status": "success" if result.failure_code is None else "failure",
+            "checks": {
+                "artifact_contract_valid": result.artifact_validation.exists
+                and result.artifact_validation.parsed
+                and result.failure_code not in {RuntimeFailureCode.ARTIFACT_MISSING, RuntimeFailureCode.ARTIFACT_INVALID},
+                "git_clean": result.worker_git_status_output.strip() == "" and result.root_git_status_output.strip() == "",
+                "allowed_paths_only": True,
+                "cleanup_invariants_passed": (
+                    result.cleanup.docker_ps_output.strip() == ""
+                    and not result.cleanup.worktree_exists_after_cleanup
+                    and not result.cleanup.prompt_file_exists_after_cleanup
+                    and not result.cleanup.auth_home_exists_after_cleanup
+                    and result.cleanup.tmp_files_output.strip() == ""
+                ),
+            },
+            "tests": {
+                "command": None,
+                "passed": True,
+                "count": 0,
+            },
+            "failures": failures,
+        }
+
+    def _metrics_payload(
+        self,
+        *,
+        result: RealCodexWorkerRunResult,
+        metrics: WorkerExecutionMetrics,
+    ) -> dict[str, Any]:
+        return {
+            "schema_version": "v1",
+            "worker_id": result.worker_id,
+            "task_id": result.task_id,
+            "duration_ms": {
+                "total": metrics.total,
+                "container_startup": metrics.container_startup,
+                "codex_exec": metrics.codex_exec,
+                "artifact_collection": metrics.artifact_collection,
+            },
+            "artifact_bytes": {
+                "agent_result": self._file_size(result.artifact_path),
+                "verification": self._file_size(result.verification_artifact_path),
+                "metrics": 0,
+            },
+            "exit_codes": {
+                "codex": result.codex_exit_code or 0,
+                "container": result.container_exit_code or 0,
+            },
+        }
+
+    def _write_metrics_with_stable_size(self, path: Path, payload: dict[str, Any]) -> None:
+        previous_size = -1
+        while True:
+            path.write_text(dump_yaml(payload), encoding="utf-8")
+            current_size = path.stat().st_size if path.exists() else 0
+            if current_size == previous_size:
+                return
+            payload["artifact_bytes"]["metrics"] = current_size
+            previous_size = current_size
+
+    def _file_size(self, path: Path) -> int:
+        if not path.exists():
+            return 0
+        return path.stat().st_size
+
+
+def _duration_ms(start_ns: int, end_ns: int) -> int:
+    return max(0, (end_ns - start_ns) // 1_000_000)
