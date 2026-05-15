@@ -1,0 +1,19 @@
+validation_cases:
+  - id: accept_branch_applies
+    expected: true
+    observed: true
+  - id: reject_branch_not_merged
+    expected: true
+    observed: true
+  - id: needs_review_branch_not_merged
+    expected: true
+    observed: true
+  - id: dirty_repo_blocks_merge
+    expected: true
+    observed: true
+  - id: conflict_blocks_merge
+    expected: true
+    observed: true
+  - id: missing_validation_artifact_blocks_merge
+    expected: true
+    observed: true
