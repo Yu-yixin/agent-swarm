@@ -7,6 +7,7 @@ cd "$repo_root"
 current_branch="$(git branch --show-current)"
 output_root="$repo_root/.swarm-runs/failure-recovery-v1-validation"
 final_gate_path="$repo_root/reports/runtime/final_gate.yaml"
+scenario_final_gate_path="$output_root/final_gate.yaml"
 matrix_path="$repo_root/reports/runtime/recovery_validation_matrix.yaml"
 report_path="$repo_root/reports/runtime/failure_recovery_v1_report.md"
 summary_path="$output_root/failure_recovery_summary.json"
@@ -23,7 +24,7 @@ echo "== unit tests =="
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 echo "== failure recovery scenarios =="
-PYTHONPATH=src python3 - <<'PY' "$repo_root" "$output_root" "$final_gate_path" "$summary_path"
+PYTHONPATH=src python3 - <<'PY' "$repo_root" "$output_root" "$scenario_final_gate_path" "$summary_path"
 from __future__ import annotations
 
 import json
@@ -299,6 +300,8 @@ else
 fi
 printf 'real_worker_validation=%s\n' "$real_worker_ok"
 printf 'real_worker_log=%s\n' "$real_worker_log"
+
+cp "$scenario_final_gate_path" "$final_gate_path"
 
 python3 - <<'PY' "$summary_path" "$matrix_path" "$report_path" "$repo_root" "$current_branch" "$real_worker_log" "$real_worker_ok"
 from __future__ import annotations
