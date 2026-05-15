@@ -27,6 +27,15 @@ from .planner_executor import (
     PlannerExecutorResult,
     PlannerExecutorRunner,
 )
+from .parallel_subtask_execution import (
+    ParallelResourceLimits,
+    ParallelSubtaskExecutionError,
+    ParallelSubtaskExecutionPlanner,
+    ParallelSubtaskExecutionRequest,
+    ParallelSubtaskExecutionResult,
+    ParallelSubtaskExecutionRunner,
+    ResolvedParallelExecutionPlan,
+)
 from .real_worker import RealCodexWorkerLaunch, RealCodexWorkerRequest, RealCodexWorkerRuntime
 from .result_validation import (
     RealCodexWorkerResultValidator,
@@ -95,10 +104,17 @@ __all__ = [
     "IsolationTraceRecord",
     "OwnershipCheckResult",
     "PLANNER_EXECUTOR_PHASE_NAME",
+    "ParallelResourceLimits",
+    "ParallelSubtaskExecutionError",
+    "ParallelSubtaskExecutionPlanner",
+    "ParallelSubtaskExecutionRequest",
+    "ParallelSubtaskExecutionResult",
+    "ParallelSubtaskExecutionRunner",
     "PlannerExecutorIntegrationError",
     "PlannerExecutorRequest",
     "PlannerExecutorResult",
     "PlannerExecutorRunner",
+    "ResolvedParallelExecutionPlan",
     "ResolvedSubtaskExecutionPlan",
     "SubtaskAdapterRequest",
     "SubtaskAdapterResult",
