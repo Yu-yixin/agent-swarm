@@ -216,7 +216,7 @@ class RealCodexWorkerResultValidator:
         )
         if cleanup.docker_ps_output.strip() and result.failure_code is None:
             result.failure_code = RuntimeFailureCode.CONTAINER_FAILURE
-            result.failure_reason = "Docker container still exists after cleanup."
+            result.failure_reason = launch.cleanup_guard_reason or "Docker container still exists after cleanup."
             result.ok = False
         if cleanup.root_git_status_output.strip() and result.failure_code is None:
             result.failure_code = RuntimeFailureCode.GIT_DIRTY
@@ -229,7 +229,9 @@ class RealCodexWorkerResultValidator:
             or cleanup.tmp_files_output.strip()
         ) and result.failure_code is None:
             result.failure_code = RuntimeFailureCode.CONTAINER_FAILURE
-            result.failure_reason = "Runtime cleanup left temporary worker artifacts behind."
+            result.failure_reason = (
+                launch.cleanup_guard_reason or "Runtime cleanup left temporary worker artifacts behind."
+            )
             result.ok = False
         result.cleanup = cleanup
         result.root_git_status_output = cleanup.root_git_status_output

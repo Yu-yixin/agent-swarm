@@ -14,6 +14,7 @@ from ..commands import CommandResult, run_command, shell_join
 
 
 AUTH_SOURCE_FILES = ("auth.json", "config.toml")
+LIVE_CONTAINER_STATES = frozenset({"created", "running", "restarting", "paused"})
 
 
 @dataclass(slots=True)
@@ -47,6 +48,13 @@ class RealCodexWorkerRequest:
 
 
 @dataclass(slots=True)
+class RuntimeMount:
+    source: Path
+    destination: str
+    read_only: bool = False
+
+
+@dataclass(slots=True)
 class RealCodexWorkerLaunch:
     request: RealCodexWorkerRequest
     worker_root: Path
@@ -65,6 +73,9 @@ class RealCodexWorkerLaunch:
     preflight_result_path: Path
     create_worktree_command: str
     cleanup_worktree_commands: tuple[str, ...]
+    mounts: tuple[RuntimeMount, ...] = ()
+    cleanup_guard_reason: str | None = None
+    cleanup_skipped: bool = False
 
 
 class RealCodexWorkerRuntime:
@@ -141,6 +152,7 @@ class RealCodexWorkerRuntime:
                 codex_exit_code_path,
                 container_name,
             )
+            mounts = self._build_mounts(request, worker_root, host_auth_home_path)
         except Exception:
             self._cleanup_auth_home(host_auth_home_path)
             self._remove_worktree(request)
@@ -189,35 +201,40 @@ class RealCodexWorkerRuntime:
                 ),
                 shell_join(["git", "-C", request.repo_path, "branch", "-D", request.worker_branch]),
             ),
+            mounts=mounts,
         )
 
     def launch(self, launch: RealCodexWorkerLaunch) -> CommandResult:
-        preflight_result = self._preflight.verify(launch.command)
-        launch.preflight_result_path.write_text(
-            json.dumps(
-                {
-                    "docker_available": preflight_result.docker_available,
-                    "image_configured": preflight_result.image_configured,
-                    "mount_verified": preflight_result.mount_verified,
-                    "git_in_container": preflight_result.git_in_container,
-                    "codex_in_container": preflight_result.codex_in_container,
-                    "auth_env_in_container": preflight_result.auth_env_in_container,
-                    "chatgpt_login_mount_visible": preflight_result.chatgpt_login_mount_visible,
-                    "chatgpt_login_mount_writable": preflight_result.chatgpt_login_mount_writable,
-                    "chatgpt_login_exec_usable": preflight_result.chatgpt_login_exec_usable,
-                    "direct_host_fallback_disabled": preflight_result.direct_host_fallback_disabled,
-                    "blocked_reason": preflight_result.blocked_reason,
-                    "docker_image": preflight_result.docker_image,
-                    "container_workdir": preflight_result.container_workdir,
-                    "probe_command": preflight_result.probe_command,
-                    "probe_stdout": preflight_result.probe_stdout,
-                    "probe_stderr": preflight_result.probe_stderr,
-                },
-                indent=2,
-                sort_keys=True,
+        missing_mounts = self._missing_mounts(launch.mounts)
+        if missing_mounts:
+            reason = self._format_missing_mount_reason(
+                task_id=launch.request.task_id,
+                container_name=launch.container_name,
+                mounts=launch.mounts,
+                missing_mounts=missing_mounts,
             )
-            + "\n",
-            encoding="utf-8",
+            self._write_preflight_result(
+                launch,
+                blocked_reason=reason,
+                missing_mounts=missing_mounts,
+            )
+            self._record_lifecycle(
+                launch.lifecycle_path,
+                event="mount_source_missing",
+                message="Docker mount source is missing before worker launch.",
+                data={
+                    "task_id": launch.request.task_id,
+                    "container_name": launch.container_name,
+                    "missing_paths": [str(mount.source) for mount in missing_mounts],
+                    "mounts": self._serialize_mounts(launch.mounts),
+                },
+            )
+            raise RuntimeError(reason)
+
+        preflight_result = self._preflight.verify(launch.command)
+        self._write_preflight_result(
+            launch,
+            preflight_result=preflight_result,
         )
         if preflight_result.blocked:
             self._record_lifecycle(
@@ -281,6 +298,31 @@ class RealCodexWorkerRuntime:
         return command_result
 
     def cleanup(self, launch: RealCodexWorkerLaunch) -> None:
+        container_status = self._container_status(launch.container_name)
+        if container_status in LIVE_CONTAINER_STATES:
+            missing_mounts = self._missing_mounts(launch.mounts)
+            launch.cleanup_skipped = True
+            launch.cleanup_guard_reason = self._format_cleanup_blocked_reason(
+                task_id=launch.request.task_id,
+                container_name=launch.container_name,
+                container_status=container_status,
+                mounts=launch.mounts,
+                missing_mounts=missing_mounts,
+            )
+            self._record_lifecycle(
+                launch.lifecycle_path,
+                event="cleanup_blocked_container_running",
+                message="Skipped cleanup because the Docker worker container is still running.",
+                data={
+                    "task_id": launch.request.task_id,
+                    "container_name": launch.container_name,
+                    "container_status": container_status,
+                    "missing_paths": [str(mount.source) for mount in missing_mounts],
+                    "mounts": self._serialize_mounts(launch.mounts),
+                },
+            )
+            return
+
         if launch.prompt_file_path.exists():
             launch.prompt_file_path.unlink()
             self._record_lifecycle(
@@ -403,6 +445,28 @@ class RealCodexWorkerRuntime:
         )
         return tuple(command)
 
+    def _build_mounts(
+        self,
+        request: RealCodexWorkerRequest,
+        worker_root: Path,
+        auth_home_path: Path,
+    ) -> tuple[RuntimeMount, ...]:
+        mounts = [
+            RuntimeMount(source=request.repo_path / ".git", destination=f"{request.workspace_path}/.git", read_only=True),
+            RuntimeMount(source=request.host_worktree_path, destination=request.container_worktree_path),
+            RuntimeMount(source=worker_root, destination=request.runtime_path),
+            RuntimeMount(source=auth_home_path, destination=request.codex_home_path),
+        ]
+        if request.dependency_input_host_path is not None:
+            mounts.append(
+                RuntimeMount(
+                    source=request.dependency_input_host_path,
+                    destination=request.dependency_input_path,
+                    read_only=True,
+                )
+            )
+        return tuple(mounts)
+
     def _copy_auth_home(self, destination: Path) -> None:
         source_root = Path.home() / ".codex"
         for name in AUTH_SOURCE_FILES:
@@ -414,6 +478,118 @@ class RealCodexWorkerRuntime:
     def _cleanup_auth_home(self, path: Path) -> None:
         if path.exists():
             shutil.rmtree(path, ignore_errors=True)
+
+    def _write_preflight_result(
+        self,
+        launch: RealCodexWorkerLaunch,
+        *,
+        preflight_result: object | None = None,
+        blocked_reason: str | None = None,
+        missing_mounts: tuple[RuntimeMount, ...] = (),
+    ) -> None:
+        if preflight_result is None:
+            payload = {
+                "docker_available": False,
+                "image_configured": True,
+                "mount_verified": False,
+                "git_in_container": False,
+                "codex_in_container": False,
+                "auth_env_in_container": False,
+                "chatgpt_login_mount_visible": False,
+                "chatgpt_login_mount_writable": False,
+                "chatgpt_login_exec_usable": False,
+                "direct_host_fallback_disabled": True,
+                "blocked_reason": blocked_reason,
+                "docker_image": launch.request.docker_image,
+                "container_workdir": launch.request.container_worktree_path,
+                "probe_command": "",
+                "probe_stdout": "",
+                "probe_stderr": "",
+            }
+        else:
+            payload = {
+                "docker_available": preflight_result.docker_available,
+                "image_configured": preflight_result.image_configured,
+                "mount_verified": preflight_result.mount_verified,
+                "git_in_container": preflight_result.git_in_container,
+                "codex_in_container": preflight_result.codex_in_container,
+                "auth_env_in_container": preflight_result.auth_env_in_container,
+                "chatgpt_login_mount_visible": preflight_result.chatgpt_login_mount_visible,
+                "chatgpt_login_mount_writable": preflight_result.chatgpt_login_mount_writable,
+                "chatgpt_login_exec_usable": preflight_result.chatgpt_login_exec_usable,
+                "direct_host_fallback_disabled": preflight_result.direct_host_fallback_disabled,
+                "blocked_reason": preflight_result.blocked_reason,
+                "docker_image": preflight_result.docker_image,
+                "container_workdir": preflight_result.container_workdir,
+                "probe_command": preflight_result.probe_command,
+                "probe_stdout": preflight_result.probe_stdout,
+                "probe_stderr": preflight_result.probe_stderr,
+            }
+
+        payload["missing_mount_sources"] = [str(mount.source) for mount in missing_mounts]
+        payload["mounts"] = self._serialize_mounts(launch.mounts)
+        launch.preflight_result_path.write_text(
+            json.dumps(payload, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+        )
+
+    def _missing_mounts(self, mounts: tuple[RuntimeMount, ...]) -> tuple[RuntimeMount, ...]:
+        return tuple(mount for mount in mounts if not mount.source.exists())
+
+    def _serialize_mounts(self, mounts: tuple[RuntimeMount, ...]) -> list[dict[str, object]]:
+        return [
+            {
+                "source": str(mount.source),
+                "destination": mount.destination,
+                "read_only": mount.read_only,
+            }
+            for mount in mounts
+        ]
+
+    def _format_mounts(self, mounts: tuple[RuntimeMount, ...]) -> str:
+        formatted: list[str] = []
+        for mount in mounts:
+            suffix = ":ro" if mount.read_only else ""
+            formatted.append(f"{mount.source}->{mount.destination}{suffix}")
+        return "[" + ", ".join(formatted) + "]"
+
+    def _format_missing_mount_reason(
+        self,
+        *,
+        task_id: str,
+        container_name: str,
+        mounts: tuple[RuntimeMount, ...],
+        missing_mounts: tuple[RuntimeMount, ...],
+    ) -> str:
+        missing_paths = ", ".join(str(mount.source) for mount in missing_mounts)
+        return (
+            "Docker worker mount source is missing before launch: "
+            f"task_id={task_id} container_name={container_name} missing_path={missing_paths} "
+            f"mounts={self._format_mounts(mounts)}"
+        )
+
+    def _format_cleanup_blocked_reason(
+        self,
+        *,
+        task_id: str,
+        container_name: str,
+        container_status: str,
+        mounts: tuple[RuntimeMount, ...],
+        missing_mounts: tuple[RuntimeMount, ...],
+    ) -> str:
+        missing_paths = ", ".join(str(mount.source) for mount in missing_mounts) or "<none>"
+        return (
+            "Skipped cleanup because the Docker worker container is still running: "
+            f"task_id={task_id} container_name={container_name} container_status={container_status} "
+            f"missing_path={missing_paths} mounts={self._format_mounts(mounts)}"
+        )
+
+    def _container_status(self, container_name: str) -> str | None:
+        result = run_command(["docker", "inspect", "--format", "{{.State.Status}}", container_name])
+        if result.return_code != 0:
+            return None
+        status = result.stdout.strip()
+        return status or None
 
     def _create_worktree(self, request: RealCodexWorkerRequest, lifecycle_path: Path) -> None:
         if request.host_worktree_path.exists():
