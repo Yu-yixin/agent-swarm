@@ -1,0 +1,11 @@
+scenarios:
+  success_3_workers:
+    passed: true
+  missing_verification_artifact:
+    expected_failure: VERIFICATION_ARTIFACT_MISSING
+  invalid_metrics_artifact:
+    expected_failure: METRICS_ARTIFACT_INVALID
+  missing_reactor_digest:
+    expected_failure: REACTOR_DIGEST_MISSING
+  invalid_reactor_digest:
+    expected_failure: REACTOR_DIGEST_INVALID
