@@ -32,7 +32,13 @@ from pathlib import Path
 import sys
 
 from swarm_orchestrator.contracts import AcceptanceCheck, DeclaredPath, TaskSplitPlan, TaskSplitSubtask
-from swarm_orchestrator.runtime import TaskSplitPlanner, TaskSplitValidationError, TaskSplitValidator, dump_yaml
+from swarm_orchestrator.runtime import (
+    TaskSplitPlanner,
+    TaskSplitValidationError,
+    TaskSplitValidator,
+    dump_yaml,
+    load_task_split_input,
+)
 from tests.runtime_test_support import init_repo
 
 
@@ -108,7 +114,7 @@ with tempfile.TemporaryDirectory() as temp_dir:
     if first_bytes != second_bytes:
         raise SystemExit("deterministic split output mismatch")
 
-    task_input = planner.plan_from_file(fixture_path)
+    task_input = load_task_split_input(fixture_path)
     plan = planner.plan(task_input)
     validated = validator.validate(task_input=task_input, plan=plan)
 
