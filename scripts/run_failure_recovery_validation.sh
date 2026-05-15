@@ -3,6 +3,7 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
+export PYTHONPATH="$repo_root/src"
 
 current_branch="$(git branch --show-current)"
 output_root="$repo_root/.swarm-runs/failure-recovery-v1-validation"
@@ -28,10 +29,10 @@ if [[ -n "$status_before" ]]; then
 fi
 
 echo "== unit tests =="
-PYTHONPATH=src python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v
 
 echo "== failure recovery scenarios =="
-PYTHONPATH=src python3 - <<'PY' "$repo_root" "$output_root" "$final_gate_path" "$summary_path"
+python3 - <<'PY' "$repo_root" "$output_root" "$final_gate_path" "$summary_path"
 from __future__ import annotations
 
 import json

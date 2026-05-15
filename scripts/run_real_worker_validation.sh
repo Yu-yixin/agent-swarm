@@ -3,6 +3,7 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
+export PYTHONPATH="$repo_root/src"
 
 current_branch="$(git branch --show-current)"
 output_root="$repo_root/.swarm-runs/real-worker-validation"
@@ -15,7 +16,7 @@ echo "output_root=$output_root"
 
 if [[ "$skip_unit_tests" != "1" ]]; then
   echo "== focused unit tests =="
-  PYTHONPATH=src python3 -m unittest \
+  python3 -m unittest \
     tests.test_runtime_validation \
     tests.test_runtime_contract \
     tests.test_container_worktree_mapping \
@@ -28,7 +29,7 @@ fi
 
 echo "== real worker validation =="
 result_path="$(
-  PYTHONPATH=src python3 - <<'PY' "$worker_timeout_seconds"
+  python3 - <<'PY' "$worker_timeout_seconds"
 from pathlib import Path
 import subprocess
 import sys

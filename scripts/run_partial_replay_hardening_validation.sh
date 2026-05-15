@@ -3,6 +3,7 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
+export PYTHONPATH="$repo_root/src"
 
 current_branch="$(git branch --show-current)"
 output_root="$repo_root/.swarm-runs/partial-replay-hardening-validation"
@@ -25,7 +26,7 @@ if [[ -n "$status_before" ]]; then
 fi
 
 echo "== focused unit tests =="
-PYTHONPATH=src python3 -m unittest \
+python3 -m unittest \
   tests.runtime.recovery.test_failure_recovery \
   tests.runtime.replay.test_recovery_planner \
   tests.runtime.replay.test_replay_hardening \
@@ -33,7 +34,7 @@ PYTHONPATH=src python3 -m unittest \
   -v
 
 echo "== partial replay hardening scenarios =="
-PYTHONPATH=src python3 - <<'PY' "$output_root" "$summary_path"
+python3 - <<'PY' "$output_root" "$summary_path"
 from __future__ import annotations
 
 import json

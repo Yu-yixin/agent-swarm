@@ -3,6 +3,7 @@ set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
+export PYTHONPATH="$repo_root/src"
 
 current_branch="$(git branch --show-current)"
 run_id="dependency_dag_validation"
@@ -27,11 +28,11 @@ fi
 rm -rf "$output_root" "$artifact_root"
 
 echo "== unit tests =="
-PYTHONPATH=src python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests -v
 
 echo "== dependency dag replay =="
 supervisor_result_path="$(
-  PYTHONPATH=src python3 - <<'PY'
+  python3 - <<'PY'
 from pathlib import Path
 import subprocess
 import sys
@@ -158,7 +159,7 @@ echo "reactor_digest_yaml=$digest_path"
 echo "final_gate_yaml=$final_gate_path"
 
 echo "== invariant summary =="
-PYTHONPATH=src python3 - "$supervisor_result_path" "$dependency_input_path" "$trace_path" "$digest_path" "$final_gate_path" <<'PY'
+python3 - "$supervisor_result_path" "$dependency_input_path" "$trace_path" "$digest_path" "$final_gate_path" <<'PY'
 from pathlib import Path
 import json
 import sys
