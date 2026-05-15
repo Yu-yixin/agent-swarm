@@ -6,7 +6,7 @@ import sys
 
 from .config import load_spec_file
 from .orchestrator import SwarmOrchestrator
-from .runtime import TaskSplitPlanner, write_task_split_plan
+from .runtime import PlannerExecutorRunner, TaskSplitPlanner, write_task_split_plan
 from .runtime.yamlish import dump_yaml
 
 
@@ -29,6 +29,22 @@ def build_parser() -> argparse.ArgumentParser:
     task_split_parser = subparsers.add_parser("task-split-plan", help="Generate a deterministic task split plan.")
     task_split_parser.add_argument("--input", required=True, type=Path, help="Path to YAML task split input.")
     task_split_parser.add_argument("--output", type=Path, help="Path to YAML task split output.")
+
+    planner_executor_parser = subparsers.add_parser(
+        "planner-executor-run",
+        help="Generate a validated split plan and execute it with the serial subtask executor.",
+    )
+    planner_executor_parser.add_argument("--input", required=True, type=Path, help="Path to YAML task split input.")
+    planner_executor_parser.add_argument("--repo", required=True, type=Path, help="Target git repo for execution.")
+    planner_executor_parser.add_argument("--base-branch", required=True, help="Base branch used for worktree execution.")
+    planner_executor_parser.add_argument("--run-id", required=True, help="Deterministic run identifier.")
+    planner_executor_parser.add_argument("--output-root", required=True, type=Path, help="Run output root directory.")
+    planner_executor_parser.add_argument(
+        "--artifact-root",
+        required=True,
+        type=Path,
+        help="Supervisor artifact root directory.",
+    )
     return parser
 
 
@@ -64,6 +80,24 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(dump_yaml(plan.as_mapping()), end="")
         return 0
+
+    if args.command == "planner-executor-run":
+        runner = PlannerExecutorRunner()
+        result = runner.run_from_file(
+            input_path=args.input.resolve(),
+            repo_path=args.repo.resolve(),
+            base_branch=args.base_branch,
+            run_id=args.run_id,
+            output_root=args.output_root.resolve(),
+            artifact_root=args.artifact_root.resolve(),
+        )
+        print(f"status={result.status}")
+        print(f"task_id={result.task_id}")
+        print(f"high_level_task={result.high_level_task_path}")
+        print(f"split_plan={result.split_plan_path}")
+        print(f"trace={result.trace_path}")
+        print(f"final_gate={result.final_gate_path}")
+        return 0 if result.status == "ACCEPT" else 1
 
     parser.print_help()
     return 1
