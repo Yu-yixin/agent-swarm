@@ -1,0 +1,19 @@
+validation_cases:
+  - id: stale_artifact_rejected
+    expected: true
+    observed: true
+  - id: untrusted_artifact_not_reused
+    expected: true
+    observed: true
+  - id: trusted_artifact_reused_only_when_lineage_matches
+    expected: true
+    observed: true
+  - id: repeated_replay_trace_stable
+    expected: true
+    observed: true
+  - id: old_run_artifacts_not_mutated
+    expected: true
+    observed: true
+  - id: final_git_status_clean
+    expected: true
+    observed: true
