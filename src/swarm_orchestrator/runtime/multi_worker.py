@@ -43,6 +43,7 @@ class WorkerSummary:
     validation_report_path: Path
     collected_artifacts: dict[str, Path]
     artifact_bus_dir: Path | None
+    dependency_input_dir: Path | None = None
     depends_on: tuple[str, ...] = ()
 
 
@@ -89,6 +90,7 @@ class MultiWorkerSupervisorRunner:
     ) -> None:
         self._worker_runner_factory = worker_runner_factory or (lambda _spec: RealCodexWorkerValidationRunner())
         self._dag_validator = DependencyDagValidator()
+        self._completed_worker_summaries: dict[str, WorkerSummary] = {}
         if reactor_digest_generator is None:
             from ..reactor import ReactorDigestGenerator
 
@@ -168,6 +170,7 @@ class MultiWorkerSupervisorRunner:
         execution_order: list[str] = []
         trace_states: dict[str, dict[str, Any]] = {}
         worker_summaries: dict[str, WorkerSummary] = {}
+        self._completed_worker_summaries = worker_summaries
 
         for layer_index, layer in enumerate(dag.execution_layers):
             for worker_id in layer:
@@ -226,6 +229,27 @@ class MultiWorkerSupervisorRunner:
         workers_root: Path,
         artifact_bus: ArtifactBus,
     ) -> WorkerSummary:
+        dependency_input_dir: Path | None = None
+        try:
+            dependency_snapshot = artifact_bus.stage_dependency_inputs(
+                worker_id=spec.worker_id,
+                consumes=spec.consumes,
+                completed_workers=frozenset(
+                    worker_id
+                    for worker_id, summary in self._completed_worker_summaries.items()
+                    if summary.status == "success"
+                ),
+            )
+            if dependency_snapshot is not None:
+                dependency_input_dir = dependency_snapshot.input_dir
+        except ArtifactBusError as exc:
+            return self._dependency_failure_summary(
+                request=request,
+                spec=spec,
+                failure_code=self._artifact_bus_error_code(exc),
+                failure_reason=exc.message,
+            )
+
         worker_request = RealCodexWorkerRequest(
             repo_path=request.repo_path,
             base_branch=request.base_branch,
@@ -236,6 +260,7 @@ class MultiWorkerSupervisorRunner:
             task_id=spec.task_id,
             worker_dirname=spec.resolved_worker_dirname(),
             worker_branch=spec.branch,
+            dependency_input_host_path=dependency_input_dir,
             expected_artifact_name=spec.expected_artifact,
             timeout_seconds=request.timeout_seconds,
         )
@@ -271,6 +296,7 @@ class MultiWorkerSupervisorRunner:
             validation_report_path=worker_result.validation_report_path,
             collected_artifacts=collected_artifacts,
             artifact_bus_dir=artifact_bus_dir,
+            dependency_input_dir=dependency_input_dir,
             depends_on=spec.depends_on,
         )
 
@@ -295,6 +321,33 @@ class MultiWorkerSupervisorRunner:
             validation_report_path=worker_root / "worker-result.json",
             collected_artifacts={},
             artifact_bus_dir=None,
+            dependency_input_dir=None,
+            depends_on=spec.depends_on,
+        )
+
+    def _dependency_failure_summary(
+        self,
+        *,
+        request: MultiWorkerSupervisorRequest,
+        spec: SupervisorWorkerSpec,
+        failure_code: str,
+        failure_reason: str,
+    ) -> WorkerSummary:
+        worker_root = request.output_root / "workers" / spec.task_id
+        return WorkerSummary(
+            passed=False,
+            status="failure",
+            artifact=spec.expected_artifact,
+            artifact_path=worker_root / spec.expected_artifact,
+            codex_exit_code=None,
+            container_exit_code=None,
+            worker_branch=spec.branch,
+            failure_code=failure_code,
+            failure_reason=failure_reason,
+            validation_report_path=worker_root / "worker-result.json",
+            collected_artifacts={},
+            artifact_bus_dir=None,
+            dependency_input_dir=None,
             depends_on=spec.depends_on,
         )
 
@@ -316,6 +369,10 @@ class MultiWorkerSupervisorRunner:
         )
 
     def _artifact_bus_error_code(self, error: ArtifactBusError) -> str:
+        if error.code == "DECLARED_ARTIFACT_MISSING":
+            return RuntimeFailureCode.DECLARED_ARTIFACT_MISSING.value
+        if error.code == "DEPENDENCY_NOT_READY":
+            return RuntimeFailureCode.DEPENDENCY_NOT_READY.value
         if error.code == "ARTIFACT_MISSING":
             return RuntimeFailureCode.ARTIFACT_MISSING.value
         return RuntimeFailureCode.ARTIFACT_INVALID.value
@@ -329,6 +386,9 @@ class MultiWorkerSupervisorRunner:
         files = list(request.required_worker_artifacts)
         if spec.expected_artifact not in files:
             files.insert(0, spec.expected_artifact)
+        for artifact in spec.produces:
+            if artifact not in files:
+                files.append(artifact)
         return tuple(files)
 
     def _to_jsonable(self, result: MultiWorkerSupervisorResult) -> dict[str, Any]:

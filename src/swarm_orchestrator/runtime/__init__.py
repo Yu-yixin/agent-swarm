@@ -1,4 +1,4 @@
-from .artifact_bus import ArtifactBus, ArtifactBusError, CollectedWorkerArtifacts
+from .artifact_bus import ArtifactBus, ArtifactBusError, CollectedWorkerArtifacts, DependencyInputSnapshot
 from ..contracts import ArtifactDependency, SupervisorWorkerSpec
 from .dependency_dag import DependencyDagValidationError, DependencyDagValidator, ValidatedDependencyDag
 from .multi_worker import (
@@ -25,6 +25,7 @@ __all__ = [
     "ArtifactBusError",
     "ArtifactDependency",
     "CollectedWorkerArtifacts",
+    "DependencyInputSnapshot",
     "DependencyDagValidationError",
     "DependencyDagValidator",
     "MultiWorkerSupervisorRequest",

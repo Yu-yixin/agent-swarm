@@ -31,6 +31,8 @@ class RealCodexWorkerRequest:
     desktop_path: str = "/desktop"
     runtime_path: str = "/runtime"
     codex_home_path: str = "/codex-home"
+    dependency_input_host_path: Path | None = None
+    dependency_input_path: str = "/dependency-inputs"
     prompt_file_name: str = "prompt.txt"
     expected_artifact_name: str = "agent_result.yaml"
     timeout_seconds: int = 300
@@ -122,6 +124,7 @@ class RealCodexWorkerRuntime:
                 "task_id": request.task_id,
                 "workspace_path": request.workspace_path,
                 "worktree_path": request.container_worktree_path,
+                "dependency_input_path": request.dependency_input_path if request.dependency_input_host_path else None,
                 "prompt_file": request.prompt_file_name,
                 "expected_artifact": request.expected_artifact_name,
             }
@@ -331,6 +334,9 @@ class RealCodexWorkerRuntime:
         container_name: str,
     ) -> tuple[str, ...]:
         uid_gid = f"{os.getuid()}:{os.getgid()}"
+        dependency_add_dir = ""
+        if request.dependency_input_host_path is not None:
+            dependency_add_dir = f" --add-dir {request.dependency_input_path}"
         runtime_script = (
             f"cd {request.container_worktree_path} && "
             "head_sha=$(git rev-parse HEAD) && "
@@ -342,6 +348,7 @@ class RealCodexWorkerRuntime:
             "--json "
             f"-C {request.container_worktree_path} "
             f"--add-dir {request.runtime_path} "
+            f"{dependency_add_dir}"
             f"-o {request.runtime_path}/{codex_last_message_path.name} "
             "\"$prompt\"; status=$?; "
             f"if [ \"$status\" -eq 0 ] && [ ! -f {request.runtime_path}/{request.expected_artifact_name} ]; then "
@@ -358,7 +365,7 @@ class RealCodexWorkerRuntime:
             "printf '%s\\n' \"$status\" > "
             f"{request.runtime_path}/{codex_exit_code_path.name}; exit \"$status\""
         )
-        return (
+        command = [
             "docker",
             "run",
             "--rm",
@@ -373,20 +380,32 @@ class RealCodexWorkerRuntime:
             "-e",
             f"{CHATGPT_LOGIN_ALLOW_ENV}=1",
             "-v",
-            f"{request.repo_path}:{request.workspace_path}:ro",
+            f"{request.repo_path / '.git'}:{request.workspace_path}/.git:ro",
             "-v",
-            f"{request.repo_path.parent}:{request.desktop_path}",
+            f"{request.host_worktree_path}:{request.container_worktree_path}",
             "-v",
             f"{worker_root}:{request.runtime_path}",
             "-v",
             f"{auth_home_path}:{request.codex_home_path}",
-            "-w",
-            request.container_worktree_path,
-            request.docker_image,
-            "bash",
-            "-lc",
-            runtime_script,
+        ]
+        if request.dependency_input_host_path is not None:
+            command.extend(
+                [
+                    "-v",
+                    f"{request.dependency_input_host_path}:{request.dependency_input_path}:ro",
+                ]
+            )
+        command.extend(
+            [
+                "-w",
+                request.container_worktree_path,
+                request.docker_image,
+                "bash",
+                "-lc",
+                runtime_script,
+            ]
         )
+        return tuple(command)
 
     def _copy_auth_home(self, destination: Path) -> None:
         source_root = Path.home() / ".codex"

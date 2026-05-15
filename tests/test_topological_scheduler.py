@@ -13,7 +13,7 @@ from swarm_orchestrator.runtime import (
     parse_yaml_mapping,
 )
 
-from tests.runtime_test_support import SimulatedRuntime, init_repo
+from tests.runtime_test_support import DependencyArtifactRuntime, init_repo
 
 
 def build_dependency_workers() -> list[SupervisorWorkerSpec]:
@@ -59,7 +59,7 @@ def build_dependency_workers() -> list[SupervisorWorkerSpec]:
     ]
 
 
-class RecordingRuntime(SimulatedRuntime):
+class RecordingRuntime(DependencyArtifactRuntime):
     def __init__(self, *, launch_log: list[str], scenario: str = "success") -> None:
         super().__init__(scenario=scenario)
         self._launch_log = launch_log

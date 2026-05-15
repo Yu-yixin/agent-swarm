@@ -236,3 +236,27 @@ class SimulatedRuntime(DummyAuthRuntime):
             ),
             encoding="utf-8",
         )
+
+
+class DependencyArtifactRuntime(SimulatedRuntime):
+    def _write_success_artifact(self, launch: RealCodexWorkerLaunch) -> None:
+        super()._write_success_artifact(launch)
+        for artifact_name, contents in dependency_artifact_outputs(launch.request.worker_id).items():
+            (launch.worker_root / artifact_name).write_text(contents, encoding="utf-8")
+
+
+def dependency_artifact_outputs(worker_id: str) -> dict[str, str]:
+    return {
+        "W01": {
+            "base_summary.yaml": "base: W01\n",
+        },
+        "W02": {
+            "analysis_a.yaml": "analysis: A\n",
+        },
+        "W03": {
+            "analysis_b.yaml": "analysis: B\n",
+        },
+        "W04": {
+            "final_summary.yaml": "final: W04\n",
+        },
+    }.get(worker_id, {})

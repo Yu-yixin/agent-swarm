@@ -71,8 +71,8 @@ class ContainerWorktreeMappingTests(unittest.TestCase):
             launch = runtime.prepare(request)
 
             command_text = " ".join(launch.command)
-            self.assertIn(f"-v {repo_path}:/workspace:ro", command_text)
-            self.assertIn(f"-v {repo_path.parent}:/desktop", command_text)
+            self.assertIn(f"-v {repo_path / '.git'}:/workspace/.git:ro", command_text)
+            self.assertIn(f"-v {request.host_worktree_path}:{request.container_worktree_path}", command_text)
             self.assertIn(f"-v {launch.worker_root}:/runtime", command_text)
             self.assertIn(f"-v {launch.host_auth_home_path}:/codex-home", command_text)
             self.assertIn(f"-w {request.container_worktree_path}", command_text)

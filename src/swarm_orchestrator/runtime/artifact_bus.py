@@ -3,6 +3,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 import shutil
+import stat
+
+from ..contracts import ArtifactDependency
 
 
 class ArtifactBusError(ValueError):
@@ -20,6 +23,13 @@ class CollectedWorkerArtifacts:
     files: dict[str, Path]
 
 
+@dataclass(slots=True)
+class DependencyInputSnapshot:
+    worker_id: str
+    input_dir: Path
+    files: dict[tuple[str, str], Path]
+
+
 class ArtifactBus:
     def __init__(self, *, repo_path: Path, root: Path) -> None:
         self._repo_path = repo_path
@@ -32,6 +42,7 @@ class ArtifactBus:
     def prepare_layout(self) -> None:
         self._ensure_git_exclude_rule(".artifacts/")
         self._mkdir_checked(self._root)
+        self._mkdir_checked(self._root / "dependency_inputs")
         self._mkdir_checked(self._root / "workers")
         self._mkdir_checked(self._root / "reactor")
         self._mkdir_checked(self._root / "supervisor")
@@ -71,6 +82,70 @@ class ArtifactBus:
             worker_root=source_root,
             artifact_dir=artifact_dir,
             files=collected,
+        )
+
+    def stage_dependency_inputs(
+        self,
+        *,
+        worker_id: str,
+        consumes: tuple[ArtifactDependency, ...],
+        completed_workers: frozenset[str],
+    ) -> DependencyInputSnapshot | None:
+        if not consumes:
+            return None
+        self.prepare_layout()
+        input_dir = self._secure_child(self._root / "dependency_inputs", worker_id)
+        if input_dir.exists():
+            existing = sorted(path.name for path in input_dir.iterdir())
+            if existing:
+                raise ArtifactBusError(
+                    "ARTIFACT_TARGET_CONFLICT",
+                    f"Dependency input directory already contains files for worker {worker_id}: {', '.join(existing)}",
+                )
+        self._mkdir_checked(input_dir)
+
+        staged_files: dict[tuple[str, str], Path] = {}
+        for dependency in sorted(consumes, key=lambda item: (item.worker_id, item.artifact)):
+            if dependency.worker_id not in completed_workers:
+                raise ArtifactBusError(
+                    "DEPENDENCY_NOT_READY",
+                    (
+                        f"Dependency artifact is not ready for {worker_id}: "
+                        f"{dependency.worker_id}/{dependency.artifact}"
+                    ),
+                )
+            source_dir = self._secure_child(self._root / "workers", dependency.worker_id)
+            try:
+                source_path = self._secure_source_file(source_root=source_dir, filename=dependency.artifact)
+            except ArtifactBusError as exc:
+                if exc.code == "ARTIFACT_MISSING":
+                    raise ArtifactBusError(
+                        "DECLARED_ARTIFACT_MISSING",
+                        (
+                            f"Declared dependency artifact is missing for {worker_id}: "
+                            f"{dependency.worker_id}/{dependency.artifact}"
+                        ),
+                    ) from exc
+                raise
+            target_parent = self._secure_child(input_dir, dependency.worker_id)
+            self._mkdir_checked(target_parent)
+            target_path = self._secure_child(target_parent, dependency.artifact)
+            if target_path.exists():
+                raise ArtifactBusError(
+                    "ARTIFACT_TARGET_CONFLICT",
+                    f"Dependency artifact target already exists and cannot be overwritten: {target_path}",
+                )
+            shutil.copy2(source_path, target_path)
+            self._set_read_only_file(target_path)
+            staged_files[(dependency.worker_id, dependency.artifact)] = target_path
+
+        self._set_read_only_dir(input_dir)
+        for upstream_worker_id in {dependency.worker_id for dependency in consumes}:
+            self._set_read_only_dir(input_dir / upstream_worker_id)
+        return DependencyInputSnapshot(
+            worker_id=worker_id,
+            input_dir=input_dir,
+            files=staged_files,
         )
 
     def _secure_source_file(self, *, source_root: Path, filename: str) -> Path:
@@ -135,3 +210,9 @@ class ArtifactBus:
         if rule not in lines:
             content = "\n".join(lines + [rule]).lstrip("\n")
             exclude_path.write_text(content + "\n", encoding="utf-8")
+
+    def _set_read_only_file(self, path: Path) -> None:
+        path.chmod(stat.S_IRUSR | stat.S_IRGRP | stat.S_IROTH)
+
+    def _set_read_only_dir(self, path: Path) -> None:
+        path.chmod(stat.S_IRUSR | stat.S_IXUSR | stat.S_IRGRP | stat.S_IXGRP | stat.S_IROTH | stat.S_IXOTH)
