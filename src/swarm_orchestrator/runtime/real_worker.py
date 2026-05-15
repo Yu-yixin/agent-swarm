@@ -334,9 +334,6 @@ class RealCodexWorkerRuntime:
         container_name: str,
     ) -> tuple[str, ...]:
         uid_gid = f"{os.getuid()}:{os.getgid()}"
-        dependency_add_dir = ""
-        if request.dependency_input_host_path is not None:
-            dependency_add_dir = f" --add-dir {request.dependency_input_path}"
         runtime_script = (
             f"cd {request.container_worktree_path} && "
             "head_sha=$(git rev-parse HEAD) && "
@@ -348,7 +345,6 @@ class RealCodexWorkerRuntime:
             "--json "
             f"-C {request.container_worktree_path} "
             f"--add-dir {request.runtime_path} "
-            f"{dependency_add_dir}"
             f"-o {request.runtime_path}/{codex_last_message_path.name} "
             "\"$prompt\"; status=$?; "
             f"if [ \"$status\" -eq 0 ] && [ ! -f {request.runtime_path}/{request.expected_artifact_name} ]; then "
