@@ -1,0 +1,85 @@
+task_splitting_v1_validation:
+  fixture: tests/fixtures/task_splitting/runtime_task_splitting_demo.yaml
+  passed: true
+  deterministic_output_verified: true
+  conflict_detection_verified: true
+  dependency_cycle_detection_verified: true
+  artifact_ownership_verified: true
+  subtasks:
+    -
+      id: write_scripts_run_demo_validation
+      role: worker
+      goal: Create executable artifact at scripts/run_demo_validation.sh
+      owned_paths:
+        - scripts/run_demo_validation.sh
+      read_paths:
+        - reports/runtime/
+        - src/
+        - tests/
+      dependencies: []
+      expected_artifacts:
+        - scripts/run_demo_validation.sh
+      acceptance:
+        - scripts/run_demo_validation.sh exists
+        - scripts/run_demo_validation.sh is reproducible from the declared task input
+        - task does not write outside declared owned_paths
+    -
+      id: write_tests_test_demo_validation
+      role: worker
+      goal: Add deterministic validation coverage in tests/test_demo_validation.py
+      owned_paths:
+        - tests/test_demo_validation.py
+      read_paths:
+        - reports/runtime/
+        - scripts/
+        - src/
+      dependencies:
+        - write_scripts_run_demo_validation
+      expected_artifacts:
+        - tests/test_demo_validation.py
+      acceptance:
+        - tests/test_demo_validation.py exists
+        - tests/test_demo_validation.py is reproducible from the declared task input
+        - task does not write outside declared owned_paths
+    -
+      id: write_reports_runtime_demo_validation_report
+      role: worker
+      goal: Document deterministic validation evidence in reports/runtime/demo_validation_report.md
+      owned_paths:
+        - reports/runtime/demo_validation_report.md
+      read_paths:
+        - scripts/
+        - src/
+        - tests/
+      dependencies:
+        - write_scripts_run_demo_validation
+        - write_tests_test_demo_validation
+      expected_artifacts:
+        - reports/runtime/demo_validation_report.md
+      acceptance:
+        - reports/runtime/demo_validation_report.md exists
+        - reports/runtime/demo_validation_report.md summarizes deterministic validation evidence
+        - task does not write outside declared owned_paths
+  topological_order:
+    - write_scripts_run_demo_validation
+    - write_tests_test_demo_validation
+    - write_reports_runtime_demo_validation_report
+  conflict_results:
+    duplicate_owned_file:
+      accepted: false
+      code: OWNERSHIP_CONFLICT
+    parent_child_ownership_conflict:
+      accepted: false
+      code: OWNERSHIP_CONFLICT
+    missing_dependency:
+      accepted: false
+      code: MISSING_DEPENDENCY
+    dependency_cycle:
+      accepted: false
+      code: DEPENDENCY_CYCLE_DETECTED
+    artifact_outside_owned_paths:
+      accepted: false
+      code: ARTIFACT_OUTSIDE_OWNED_PATHS
+    owned_path_outside_allowed_paths:
+      accepted: false
+      code: OWNED_PATH_OUTSIDE_ALLOWED_PATHS
