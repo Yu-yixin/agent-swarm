@@ -10,9 +10,17 @@ class ReactorDigestGenerator:
     def generate(self, *, run_id: str, artifact_root: Path) -> Path:
         workers_root = artifact_root / "workers"
         reactor_root = artifact_root / "reactor"
+        trace_path = artifact_root / "supervisor" / "dag_execution_trace.yaml"
         reactor_root.mkdir(parents=True, exist_ok=True)
 
-        worker_dirs = sorted(path for path in workers_root.iterdir() if path.is_dir()) if workers_root.exists() else []
+        trace_payload = self._read_trace(trace_path)
+        worker_states = self._worker_states_from_trace(trace_payload, workers_root)
+        execution_layers = self._execution_layers_from_trace(trace_payload, worker_states)
+        worker_dirs = [
+            workers_root / worker_id
+            for worker_id, state in worker_states.items()
+            if state["state"] in {"success", "failure"} and (workers_root / worker_id).is_dir()
+        ]
         failures: list[dict[str, str]] = []
         findings: list[dict[str, str]] = []
         success_count = 0
@@ -23,6 +31,9 @@ class ReactorDigestGenerator:
         all_artifacts_schema_valid = True
         all_workers_git_clean = True
         all_allowed_paths_only = True
+        completed_workers: list[str] = []
+        failed_workers: list[dict[str, str]] = []
+        blocked_workers: list[dict[str, str]] = []
 
         for worker_dir in worker_dirs:
             worker_id = worker_dir.name
@@ -74,25 +85,75 @@ class ReactorDigestGenerator:
 
             if not worker_failures and verification_payload is not None and verification_payload["status"] == "success":
                 success_count += 1
+                completed_workers.append(worker_id)
                 findings.append({"worker_id": worker_id, "finding": "worker completed successfully"})
             elif worker_failures:
                 findings.append({"worker_id": worker_id, "finding": worker_failures[0]["message"]})
             else:
                 findings.append({"worker_id": worker_id, "finding": "worker reported failure"})
 
+        for worker_id, state in worker_states.items():
+            state_name = str(state["state"])
+            reason = self._trace_reason(state)
+            if state_name == "failure":
+                failed_workers.append(
+                    {
+                        "worker_id": worker_id,
+                        "reason": reason,
+                    }
+                )
+                failures.append(
+                    {
+                        "worker_id": worker_id,
+                        "code": reason,
+                        "message": f"{worker_id} failed with {reason}",
+                    }
+                )
+                findings.append({"worker_id": worker_id, "finding": f"worker failed: {reason}"})
+            elif state_name == "blocked":
+                blocked_workers.append(
+                    {
+                        "worker_id": worker_id,
+                        "reason": reason,
+                    }
+                )
+                failures.append(
+                    {
+                        "worker_id": worker_id,
+                        "code": reason,
+                        "message": f"{worker_id} blocked with {reason}",
+                    }
+                )
+                findings.append({"worker_id": worker_id, "finding": f"worker blocked: {reason}"})
+
+        total_workers = len(worker_states)
+        worker_failure_count = len(failed_workers) + len(blocked_workers)
+
         digest = {
             "digest_version": "v1",
             "run_id": run_id,
             "workers": {
-                "total": len(worker_dirs),
+                "total": total_workers,
                 "success": success_count,
-                "failed": len(worker_dirs) - success_count,
+                "failed": worker_failure_count,
             },
             "validation": {
                 "all_artifacts_present": all_artifacts_present,
                 "all_artifacts_schema_valid": all_artifacts_schema_valid,
                 "all_workers_git_clean": all_workers_git_clean,
                 "all_allowed_paths_only": all_allowed_paths_only,
+            },
+            "dag": {
+                "total_workers": total_workers,
+                "completed": completed_workers,
+                "blocked": blocked_workers,
+                "failed": failed_workers,
+                "execution_layers": execution_layers,
+            },
+            "dag_metrics": {
+                "max_parallelism": max((len(layer) for layer in execution_layers), default=0),
+                "critical_path_length": len(execution_layers),
+                "blocked_worker_count": len(blocked_workers),
             },
             "metrics": {
                 "total_duration_ms": total_duration_ms,
@@ -114,6 +175,42 @@ class ReactorDigestGenerator:
         digest_path = reactor_root / "supervisor_digest.yaml"
         digest_path.write_text(dump_yaml(digest), encoding="utf-8")
         return digest_path
+
+    def _read_trace(self, path: Path) -> dict[str, Any]:
+        if not path.exists():
+            return {}
+        try:
+            return parse_yaml_mapping(path.read_text(encoding="utf-8"))
+        except ValueError:
+            return {}
+
+    def _worker_states_from_trace(self, trace: dict[str, Any], workers_root: Path) -> dict[str, dict[str, Any]]:
+        payload = trace.get("worker_states")
+        if isinstance(payload, dict):
+            return {str(worker_id): value for worker_id, value in payload.items() if isinstance(value, dict)}
+        worker_ids = sorted(path.name for path in workers_root.iterdir() if path.is_dir()) if workers_root.exists() else []
+        return {worker_id: {"state": "success"} for worker_id in worker_ids}
+
+    def _execution_layers_from_trace(
+        self,
+        trace: dict[str, Any],
+        worker_states: dict[str, dict[str, Any]],
+    ) -> list[list[str]]:
+        payload = trace.get("execution_layers")
+        if isinstance(payload, list):
+            layers: list[list[str]] = []
+            for item in payload:
+                if isinstance(item, list):
+                    layers.append([str(worker_id) for worker_id in item])
+            if layers:
+                return layers
+        return [list(worker_states)] if worker_states else []
+
+    def _trace_reason(self, state: dict[str, Any]) -> str:
+        reason = state.get("reason")
+        if isinstance(reason, str) and reason:
+            return reason
+        return "UNKNOWN"
 
     def _read_required_artifact(
         self,
