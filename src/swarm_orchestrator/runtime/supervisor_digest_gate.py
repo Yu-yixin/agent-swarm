@@ -22,6 +22,14 @@ class SupervisorDigestGateGenerator:
         worker_count = 0
         success_count = 0
         failure_count = 0
+        dag_summary = {
+            "passed": False,
+            "total_workers": 0,
+            "completed_workers": 0,
+            "blocked_workers": 0,
+            "failed_workers": 0,
+            "execution_layers": [],
+        }
 
         if not digest_path.exists():
             blocking_failures.append(
@@ -53,6 +61,7 @@ class SupervisorDigestGateGenerator:
                     worker_count = digest["workers"]["total"]
                     success_count = digest["workers"]["success"]
                     failure_count = digest["workers"]["failed"]
+                    dag_summary = self._dag_summary(digest)
                     for failure in digest["failures"]:
                         blocking_failures.append(
                             {
@@ -60,6 +69,7 @@ class SupervisorDigestGateGenerator:
                                 "message": failure["message"],
                             }
                         )
+                    blocking_failures.extend(self._dag_blocking_failures(dag_summary))
 
         passed = (
             not blocking_failures
@@ -78,6 +88,10 @@ class SupervisorDigestGateGenerator:
             "worker_count": worker_count,
             "success_count": success_count,
             "failure_count": failure_count,
+            "dag": {
+                **dag_summary,
+                "passed": not self._dag_blocking_failures(dag_summary),
+            },
             "blocking_failures": blocking_failures,
             "cleanup": {
                 "git_status_clean": cleanup.git_status_clean,
@@ -95,6 +109,8 @@ class SupervisorDigestGateGenerator:
             "run_id",
             "workers",
             "validation",
+            "dag",
+            "dag_metrics",
             "metrics",
             "risk_summary",
             "failures",
@@ -125,9 +141,68 @@ class SupervisorDigestGateGenerator:
         ):
             if key not in validation or not isinstance(validation[key], bool):
                 return f"supervisor_digest.yaml validation.{key} must be a boolean."
+        dag = digest["dag"]
+        if not isinstance(dag, dict):
+            return "supervisor_digest.yaml dag must be a mapping."
+        if "total_workers" not in dag or not isinstance(dag["total_workers"], int):
+            return "supervisor_digest.yaml dag.total_workers must be an integer."
+        for key in ("completed", "blocked", "failed", "execution_layers"):
+            if key not in dag or not isinstance(dag[key], list):
+                return f"supervisor_digest.yaml dag.{key} must be a list."
+        dag_metrics = digest["dag_metrics"]
+        if not isinstance(dag_metrics, dict):
+            return "supervisor_digest.yaml dag_metrics must be a mapping."
+        for key in ("max_parallelism", "critical_path_length", "blocked_worker_count"):
+            if key not in dag_metrics or not isinstance(dag_metrics[key], int):
+                return f"supervisor_digest.yaml dag_metrics.{key} must be an integer."
         if not isinstance(digest["failures"], list):
             return "supervisor_digest.yaml failures must be a list."
         return None
+
+    def _dag_summary(self, digest: dict[str, Any]) -> dict[str, Any]:
+        dag = digest["dag"]
+        return {
+            "total_workers": dag["total_workers"],
+            "completed_workers": len(dag["completed"]),
+            "blocked_workers": len(dag["blocked"]),
+            "failed_workers": len(dag["failed"]),
+            "execution_layers": dag["execution_layers"],
+        }
+
+    def _dag_blocking_failures(self, dag_summary: dict[str, Any]) -> list[dict[str, str]]:
+        failures: list[dict[str, str]] = []
+        if dag_summary["blocked_workers"] > 0:
+            failures.append(
+                {
+                    "code": "DAG_BLOCKED_WORKERS_PRESENT",
+                    "message": f"Blocked DAG workers present: {dag_summary['blocked_workers']}",
+                }
+            )
+        if dag_summary["failed_workers"] > 0:
+            failures.append(
+                {
+                    "code": "DAG_FAILED_WORKERS_PRESENT",
+                    "message": f"Failed DAG workers present: {dag_summary['failed_workers']}",
+                }
+            )
+        if dag_summary["completed_workers"] != dag_summary["total_workers"]:
+            failures.append(
+                {
+                    "code": "DAG_EXECUTION_INCOMPLETE",
+                    "message": (
+                        "DAG execution incomplete: "
+                        f"{dag_summary['completed_workers']} of {dag_summary['total_workers']} completed"
+                    ),
+                }
+            )
+        if dag_summary["total_workers"] > 0 and not dag_summary["execution_layers"]:
+            failures.append(
+                {
+                    "code": "DAG_EXECUTION_INCOMPLETE",
+                    "message": "DAG execution layers are missing.",
+                }
+            )
+        return failures
 
     def _display_path(self, *, repo_path: Path, path: Path) -> str:
         try:
