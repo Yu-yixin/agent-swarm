@@ -1,10 +1,11 @@
 from .artifact_bus import ArtifactBus, ArtifactBusError, CollectedWorkerArtifacts
+from ..contracts import ArtifactDependency, SupervisorWorkerSpec
+from .dependency_dag import DependencyDagValidationError, DependencyDagValidator, ValidatedDependencyDag
 from .multi_worker import (
     MultiWorkerSupervisorRequest,
     MultiWorkerSupervisorResult,
     MultiWorkerSupervisorRunner,
     SupervisorCleanupSummary,
-    SupervisorWorkerSpec,
     WorkerSummary,
 )
 from .real_worker import RealCodexWorkerLaunch, RealCodexWorkerRequest, RealCodexWorkerRuntime
@@ -22,7 +23,10 @@ from .yamlish import YamlParseError, dump_yaml, parse_yaml, parse_yaml_mapping
 __all__ = [
     "ArtifactBus",
     "ArtifactBusError",
+    "ArtifactDependency",
     "CollectedWorkerArtifacts",
+    "DependencyDagValidationError",
+    "DependencyDagValidator",
     "MultiWorkerSupervisorRequest",
     "MultiWorkerSupervisorResult",
     "MultiWorkerSupervisorRunner",
@@ -36,6 +40,7 @@ __all__ = [
     "SupervisorCleanupSummary",
     "SupervisorDigestGateGenerator",
     "SupervisorWorkerSpec",
+    "ValidatedDependencyDag",
     "WorkerExecutionMetrics",
     "WorkerSupplementalArtifactWriter",
     "WorkerSummary",

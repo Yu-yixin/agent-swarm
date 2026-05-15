@@ -6,26 +6,12 @@ from pathlib import Path
 from typing import Any, Callable
 
 from ..commands import run_command
+from ..contracts import SupervisorWorkerSpec
 from .artifact_bus import ArtifactBus, ArtifactBusError
+from .dependency_dag import DependencyDagValidator
 from .real_worker import RealCodexWorkerRequest
 from .result_validation import RealCodexWorkerValidationRunner, RuntimeFailureCode
 from .supervisor_digest_gate import SupervisorDigestGateGenerator
-
-
-@dataclass(slots=True)
-class SupervisorWorkerSpec:
-    worker_id: str
-    task_id: str
-    branch: str
-    prompt: str
-    expected_artifact: str = "agent_result.yaml"
-    worker_dirname: str | None = None
-
-    def resolved_worker_dirname(self) -> str:
-        if self.worker_dirname is not None:
-            return self.worker_dirname
-        normalized = self.task_id.replace("_", "-").replace("/", "-")
-        return f"{self.worker_id.lower()}-{normalized}"
 
 
 @dataclass(slots=True)
@@ -97,6 +83,7 @@ class MultiWorkerSupervisorRunner:
         final_gate_generator: SupervisorDigestGateGenerator | None = None,
     ) -> None:
         self._worker_runner_factory = worker_runner_factory or (lambda _spec: RealCodexWorkerValidationRunner())
+        self._dag_validator = DependencyDagValidator()
         if reactor_digest_generator is None:
             from ..reactor import ReactorDigestGenerator
 
@@ -109,6 +96,8 @@ class MultiWorkerSupervisorRunner:
         request.output_root.mkdir(parents=True, exist_ok=True)
         request.final_gate_path.parent.mkdir(parents=True, exist_ok=True)
         artifact_root = request.artifact_root or (request.repo_path / ".artifacts" / request.run_id)
+        dag = self._dag_validator.validate(request.workers)
+        workers_by_id = {worker.worker_id: worker for worker in request.workers}
 
         workers_root = request.output_root / "workers"
         workers_root.mkdir(parents=True, exist_ok=True)
@@ -116,7 +105,8 @@ class MultiWorkerSupervisorRunner:
         artifact_bus.prepare_layout()
         worker_summaries: dict[str, WorkerSummary] = {}
 
-        for spec in request.workers:
+        for worker_id in dag.topological_order:
+            spec = workers_by_id[worker_id]
             worker_request = RealCodexWorkerRequest(
                 repo_path=request.repo_path,
                 base_branch=request.base_branch,
