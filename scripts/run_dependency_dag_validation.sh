@@ -158,7 +158,7 @@ echo "reactor_digest_yaml=$digest_path"
 echo "final_gate_yaml=$final_gate_path"
 
 echo "== invariant summary =="
-PYTHONPATH=src python3 - <<'PY' "$supervisor_result_path" "$dependency_input_path" "$trace_path" "$digest_path" "$final_gate_path"
+PYTHONPATH=src python3 - "$supervisor_result_path" "$dependency_input_path" "$trace_path" "$digest_path" "$final_gate_path" <<'PY'
 from pathlib import Path
 import json
 import sys
