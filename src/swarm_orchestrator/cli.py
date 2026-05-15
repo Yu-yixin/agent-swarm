@@ -6,6 +6,8 @@ import sys
 
 from .config import load_spec_file
 from .orchestrator import SwarmOrchestrator
+from .runtime import TaskSplitPlanner, write_task_split_plan
+from .runtime.yamlish import dump_yaml
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -23,6 +25,10 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         help="Override the spec's worker concurrency.",
     )
+
+    task_split_parser = subparsers.add_parser("task-split-plan", help="Generate a deterministic task split plan.")
+    task_split_parser.add_argument("--input", required=True, type=Path, help="Path to YAML task split input.")
+    task_split_parser.add_argument("--output", type=Path, help="Path to YAML task split output.")
     return parser
 
 
@@ -48,6 +54,16 @@ def main(argv: list[str] | None = None) -> int:
         for worker_id, worker in sorted(result.workers.items()):
             print(f"{worker_id}: {worker.state.value}")
         return 0 if result.succeeded else 1
+
+    if args.command == "task-split-plan":
+        planner = TaskSplitPlanner()
+        plan = planner.plan_from_file(args.input.resolve())
+        if args.output:
+            write_task_split_plan(args.output.resolve(), plan)
+            print(f"plan={args.output.resolve()}")
+        else:
+            print(dump_yaml(plan.as_mapping()), end="")
+        return 0
 
     parser.print_help()
     return 1
