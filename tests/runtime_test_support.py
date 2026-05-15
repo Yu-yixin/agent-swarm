@@ -245,6 +245,53 @@ class DependencyArtifactRuntime(SimulatedRuntime):
             (launch.worker_root / artifact_name).write_text(contents, encoding="utf-8")
 
 
+class MainBranchAdvanceRuntime(SimulatedRuntime):
+    def __init__(self) -> None:
+        super().__init__(scenario="success")
+        self._advanced = False
+
+    def launch(self, launch: RealCodexWorkerLaunch) -> CommandResult:
+        result = super().launch(launch)
+        if not self._advanced:
+            self._advanced = True
+            target = launch.request.repo_path / "README.md"
+            target.write_text(target.read_text(encoding="utf-8") + "advanced\n", encoding="utf-8")
+            subprocess.run(["git", "-C", launch.request.repo_path, "add", "README.md"], check=True)
+            subprocess.run(
+                ["git", "-C", launch.request.repo_path, "commit", "-m", "advance main during runtime"],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+        return result
+
+
+class CommittingRuntime(SimulatedRuntime):
+    def __init__(self, *, commits_per_worker: int = 1) -> None:
+        super().__init__(scenario="success")
+        self._commits_per_worker = commits_per_worker
+
+    def launch(self, launch: RealCodexWorkerLaunch) -> CommandResult:
+        worktree_path = launch.request.host_worktree_path
+        git_dir = launch.request.repo_path / ".git" / "worktrees" / launch.request.worker_dirname
+        for index in range(self._commits_per_worker):
+            target = worktree_path / f"{launch.request.worker_id.lower()}-{index + 1}.txt"
+            target.write_text(f"{launch.request.worker_id} commit {index + 1}\n", encoding="utf-8")
+            git_command = [
+                "git",
+                f"--git-dir={git_dir}",
+                f"--work-tree={worktree_path}",
+            ]
+            subprocess.run([*git_command, "add", target.name], check=True)
+            subprocess.run(
+                [*git_command, "commit", "-m", f"{launch.request.worker_id} commit {index + 1}"],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+        return super().launch(launch)
+
+
 def dependency_artifact_outputs(worker_id: str) -> dict[str, str]:
     return {
         "W01": {
