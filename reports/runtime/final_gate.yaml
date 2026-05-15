@@ -1,43 +1,40 @@
-run_id: multi_worker_validation
-status: success
+schema_version: v1
+run_id: replay_run
 passed: true
-worker_count: 3
-success_count: 3
+source:
+  type: reactor_digest
+  path: .artifacts/replay_run/reactor/supervisor_digest.yaml
+worker_count: 4
+success_count: 4
 failure_count: 0
-workers:
-  W01:
-    passed: true
-    status: success
-    artifact: agent_result.yaml
-    artifact_path: /mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/multi-worker-validation/workers/hello_a/agent_result.yaml
-    codex_exit_code: 0
-    container_exit_code: 0
-    worker_branch: worker/W01-hello-a
-    failure_code: null
-    failure_reason: null
-  W02:
-    passed: true
-    status: success
-    artifact: agent_result.yaml
-    artifact_path: /mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/multi-worker-validation/workers/hello_b/agent_result.yaml
-    codex_exit_code: 0
-    container_exit_code: 0
-    worker_branch: worker/W02-hello-b
-    failure_code: null
-    failure_reason: null
-  W03:
-    passed: true
-    status: success
-    artifact: agent_result.yaml
-    artifact_path: /mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/multi-worker-validation/workers/hello_c/agent_result.yaml
-    codex_exit_code: 0
-    container_exit_code: 0
-    worker_branch: worker/W03-hello-c
-    failure_code: null
-    failure_reason: null
-final_gate:
+dag:
+  total_workers: 4
+  completed_workers: 4
+  blocked_workers: 0
+  failed_workers: 0
+  execution_layers:
+    -
+      - W01
+    -
+      - W02
+      - W03
+    -
+      - W04
   passed: true
+blocking_failures: []
 cleanup:
   git_status_clean: true
   orphan_worktrees: false
   temp_prompt_files: false
+recovery:
+  decision_path: .artifacts/replay_run/supervisor/recovery_decision.yaml
+  execution_trace_path: .artifacts/replay_run/supervisor/replay_execution_trace.yaml
+  source_run_id: failed_source_run
+  reusable_workers:
+    - W01
+    - W03
+  rerun_workers:
+    - W02
+    - W04
+  blocked_workers:
+    - W04

@@ -1,0 +1,22 @@
+validation_cases:
+  - id: single_worker_failure
+    expected: true
+    observed: true
+  - id: upstream_failure_blocking
+    expected: true
+    observed: true
+  - id: interrupted_run_resume
+    expected: true
+    observed: true
+  - id: trusted_partial_replay
+    expected: true
+    observed: true
+  - id: invalidated_artifact_rejection
+    expected: true
+    observed: true
+  - id: clean_replay_after_failure
+    expected: true
+    observed: true
+  - id: real_docker_validation
+    expected: true
+    observed: true
