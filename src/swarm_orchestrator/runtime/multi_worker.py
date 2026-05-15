@@ -6,8 +6,9 @@ from pathlib import Path
 from typing import Any, Callable
 
 from ..commands import run_command
+from .artifact_bus import ArtifactBus, ArtifactBusError
 from .real_worker import RealCodexWorkerRequest
-from .result_validation import RealCodexWorkerValidationRunner
+from .result_validation import RealCodexWorkerValidationRunner, RuntimeFailureCode
 
 
 @dataclass(slots=True)
@@ -35,6 +36,8 @@ class MultiWorkerSupervisorRequest:
     final_gate_path: Path
     run_id: str
     workers: list[SupervisorWorkerSpec]
+    artifact_root: Path | None = None
+    required_worker_artifacts: tuple[str, ...] = ("agent_result.yaml",)
     timeout_seconds: int = 300
 
 
@@ -50,6 +53,8 @@ class WorkerSummary:
     failure_code: str | None
     failure_reason: str | None
     validation_report_path: Path
+    collected_artifacts: dict[str, Path]
+    artifact_bus_dir: Path | None
 
 
 @dataclass(slots=True)
@@ -72,6 +77,7 @@ class MultiWorkerSupervisorResult:
     failure_count: int
     workers: dict[str, WorkerSummary]
     cleanup: SupervisorCleanupSummary
+    artifact_root: Path
     final_gate_path: Path
     supervisor_result_path: Path
 
@@ -86,9 +92,12 @@ class MultiWorkerSupervisorRunner:
     def run(self, request: MultiWorkerSupervisorRequest) -> MultiWorkerSupervisorResult:
         request.output_root.mkdir(parents=True, exist_ok=True)
         request.final_gate_path.parent.mkdir(parents=True, exist_ok=True)
+        artifact_root = request.artifact_root or (request.repo_path / ".artifacts" / request.run_id)
 
         workers_root = request.output_root / "workers"
         workers_root.mkdir(parents=True, exist_ok=True)
+        artifact_bus = ArtifactBus(repo_path=request.repo_path, root=artifact_root)
+        artifact_bus.prepare_layout()
         worker_summaries: dict[str, WorkerSummary] = {}
 
         for spec in request.workers:
@@ -106,17 +115,37 @@ class MultiWorkerSupervisorRunner:
                 timeout_seconds=request.timeout_seconds,
             )
             worker_result = self._worker_runner_factory(spec).run(worker_request)
+            collected_artifacts: dict[str, Path] = {}
+            artifact_bus_dir: Path | None = None
+            passed = worker_result.ok
+            failure_code = worker_result.failure_code.value if worker_result.failure_code is not None else None
+            failure_reason = worker_result.failure_reason
+            try:
+                collected = artifact_bus.collect_worker_artifacts(
+                    worker_id=spec.worker_id,
+                    worker_root=worker_result.artifact_path.parent,
+                    required_files=request.required_worker_artifacts,
+                )
+                collected_artifacts = collected.files
+                artifact_bus_dir = collected.artifact_dir
+            except ArtifactBusError as exc:
+                passed = False
+                if failure_code is None:
+                    failure_code = self._artifact_bus_error_code(exc)
+                    failure_reason = exc.message
             worker_summaries[spec.worker_id] = WorkerSummary(
-                passed=worker_result.ok,
-                status="success" if worker_result.ok else "failure",
+                passed=passed,
+                status="success" if passed else "failure",
                 artifact=spec.expected_artifact,
                 artifact_path=worker_result.artifact_path,
                 codex_exit_code=worker_result.codex_exit_code,
                 container_exit_code=worker_result.container_exit_code,
                 worker_branch=spec.branch,
-                failure_code=worker_result.failure_code.value if worker_result.failure_code is not None else None,
-                failure_reason=worker_result.failure_reason,
+                failure_code=failure_code,
+                failure_reason=failure_reason,
                 validation_report_path=worker_result.validation_report_path,
+                collected_artifacts=collected_artifacts,
+                artifact_bus_dir=artifact_bus_dir,
             )
 
         cleanup = self._verify_cleanup(request.repo_path)
@@ -135,6 +164,7 @@ class MultiWorkerSupervisorRunner:
             failure_count=failure_count,
             workers=worker_summaries,
             cleanup=cleanup,
+            artifact_root=artifact_root,
             final_gate_path=request.final_gate_path,
             supervisor_result_path=supervisor_result_path,
         )
@@ -183,6 +213,7 @@ class MultiWorkerSupervisorRunner:
             "run_id": result.run_id,
             "status": result.status,
             "passed": result.passed,
+            "artifact_root": str(result.artifact_root),
             "worker_count": result.worker_count,
             "success_count": result.success_count,
             "failure_count": result.failure_count,
@@ -197,6 +228,10 @@ class MultiWorkerSupervisorRunner:
                     "worker_branch": summary.worker_branch,
                     "failure_code": summary.failure_code,
                     "failure_reason": summary.failure_reason,
+                    "artifact_bus_dir": str(summary.artifact_bus_dir) if summary.artifact_bus_dir is not None else None,
+                    "collected_artifacts": {
+                        name: str(path) for name, path in summary.collected_artifacts.items()
+                    },
                 }
                 for worker_id, summary in result.workers.items()
             },
@@ -208,6 +243,11 @@ class MultiWorkerSupervisorRunner:
             },
         }
         return self._dump_yaml(payload)
+
+    def _artifact_bus_error_code(self, error: ArtifactBusError) -> str:
+        if error.code == "ARTIFACT_MISSING":
+            return RuntimeFailureCode.ARTIFACT_MISSING.value
+        return RuntimeFailureCode.ARTIFACT_INVALID.value
 
     def _dump_yaml(self, value: Any, indent: int = 0) -> str:
         if not isinstance(value, dict):

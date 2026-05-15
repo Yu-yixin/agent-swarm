@@ -1,3 +1,4 @@
+from .artifact_bus import ArtifactBus, ArtifactBusError, CollectedWorkerArtifacts
 from .multi_worker import (
     MultiWorkerSupervisorRequest,
     MultiWorkerSupervisorResult,
@@ -15,6 +16,9 @@ from .result_validation import (
 )
 
 __all__ = [
+    "ArtifactBus",
+    "ArtifactBusError",
+    "CollectedWorkerArtifacts",
     "MultiWorkerSupervisorRequest",
     "MultiWorkerSupervisorResult",
     "MultiWorkerSupervisorRunner",
