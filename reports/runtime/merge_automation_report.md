@@ -26,8 +26,8 @@
 
 ## Evidence
 
-- `accept_before_sha=4ae573bf552c4bc998e56bbdc7e2d3ef44b3b6f1`
-- `accept_after_sha=ac978c1ed2db3495dde7faece25ce59986cf92cd`
-- `reject_after_sha=499490658109fd3da27285fc81c92f6d2399d35a`
-- `needs_review_after_sha=ceaf393cb76eea4f6fc6d0d09aa38225373c32d0`
-- `conflict_after_sha=2210941c3528964f63974aec6c649adc5357e293`
+- `accept_branch_applies`: base branch fast-forwarded only for ACCEPT.
+- `reject_branch_not_merged`: missing validation artifact keeps REJECT branch out of base.
+- `needs_review_branch_not_merged`: multi-commit worker requires manual review and is not auto-merged.
+- `dirty_repo_blocks_merge`: dirty worktree blocks restricted auto-merge.
+- `conflict_blocks_merge`: conflict path fails loudly and preserves the original base ref.

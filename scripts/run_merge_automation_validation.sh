@@ -473,11 +473,11 @@ report_lines = [
     "",
     "## Evidence",
     "",
-    f"- `accept_before_sha={summary['evidence']['accept_before_sha']}`",
-    f"- `accept_after_sha={summary['evidence']['accept_after_sha']}`",
-    f"- `reject_after_sha={summary['evidence']['reject_after_sha']}`",
-    f"- `needs_review_after_sha={summary['evidence']['needs_review_after_sha']}`",
-    f"- `conflict_after_sha={summary['evidence']['conflict_after_sha']}`",
+    "- `accept_branch_applies`: base branch fast-forwarded only for ACCEPT.",
+    "- `reject_branch_not_merged`: missing validation artifact keeps REJECT branch out of base.",
+    "- `needs_review_branch_not_merged`: multi-commit worker requires manual review and is not auto-merged.",
+    "- `dirty_repo_blocks_merge`: dirty worktree blocks restricted auto-merge.",
+    "- `conflict_blocks_merge`: conflict path fails loudly and preserves the original base ref.",
     "",
 ]
 report_path.write_text("\n".join(report_lines), encoding="utf-8")
