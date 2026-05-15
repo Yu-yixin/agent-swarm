@@ -38,6 +38,8 @@ from .result_validation import (
 )
 from .state import ArtifactTrustState, RecoveryPaths, RecoveryStateStore, WorkerTrustState, load_recovery_state
 from .subtask_execution import (
+    ArtifactCollectionRecord,
+    IsolationTraceRecord,
     OwnershipCheckResult,
     ResolvedSubtaskExecutionPlan,
     SubtaskAdapterRequest,
@@ -64,6 +66,7 @@ from .yamlish import YamlParseError, dump_yaml, parse_yaml, parse_yaml_mapping
 __all__ = [
     "ArtifactBus",
     "ArtifactBusError",
+    "ArtifactCollectionRecord",
     "AcceptanceCheck",
     "ArtifactDependency",
     "ArtifactTrustState",
@@ -89,6 +92,7 @@ __all__ = [
     "RecoveryStateStore",
     "ReplayPlan",
     "RuntimeFailureCode",
+    "IsolationTraceRecord",
     "OwnershipCheckResult",
     "PLANNER_EXECUTOR_PHASE_NAME",
     "PlannerExecutorIntegrationError",

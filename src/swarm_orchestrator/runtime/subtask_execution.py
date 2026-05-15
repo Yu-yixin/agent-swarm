@@ -64,6 +64,71 @@ class OwnershipCheckResult:
 
 
 @dataclass(frozen=True, slots=True)
+class ArtifactCollectionRecord:
+    subtask_id: str
+    artifact_path: str
+    source_path: str
+    destination_path: str
+    collected: bool
+
+    def as_mapping(self) -> dict[str, Any]:
+        return {
+            "subtask_id": self.subtask_id,
+            "artifact_path": self.artifact_path,
+            "source_path": self.source_path,
+            "destination_path": self.destination_path,
+            "collected": self.collected,
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class IsolationTraceRecord:
+    subtask_id: str
+    workspace_path: str | None
+    dependency_input_path: str | None
+    decision_reason: str
+    failure_reason: str | None
+    artifact_paths: tuple[str, ...]
+    preflight_supervisor_repo_clean: bool
+    preflight_isolated_workspace_created: bool
+    preflight_read_paths_available: bool
+    missing_read_paths: tuple[str, ...]
+    postflight_expected_artifacts_exist: bool
+    postflight_changed_files_within_owned_paths: bool
+    postflight_artifacts_collected_to_supervisor: bool
+    postflight_workspace_cleaned_or_recorded: bool
+    postflight_supervisor_workspace_not_polluted: bool
+
+    def as_mapping(self, *, run_id: str, task_id: str, final_gate_status: str) -> dict[str, Any]:
+        return {
+            "schema_version": 1,
+            "run_id": run_id,
+            "phase": "subtask_isolation_v1",
+            "task_id": task_id,
+            "subtask_id": self.subtask_id,
+            "decision_reason": self.decision_reason,
+            "failure_reason": self.failure_reason,
+            "artifact_paths": [path for path in self.artifact_paths],
+            "final_gate_status": final_gate_status,
+            "workspace_path": self.workspace_path,
+            "dependency_input_path": self.dependency_input_path,
+            "preflight": {
+                "supervisor_repo_clean": self.preflight_supervisor_repo_clean,
+                "isolated_workspace_created": self.preflight_isolated_workspace_created,
+                "read_paths_available": self.preflight_read_paths_available,
+                "missing_read_paths": [path for path in self.missing_read_paths],
+            },
+            "postflight": {
+                "expected_artifacts_exist": self.postflight_expected_artifacts_exist,
+                "changed_files_within_owned_paths": self.postflight_changed_files_within_owned_paths,
+                "artifacts_collected_to_supervisor": self.postflight_artifacts_collected_to_supervisor,
+                "workspace_cleaned_or_recorded": self.postflight_workspace_cleaned_or_recorded,
+                "supervisor_workspace_not_polluted": self.postflight_supervisor_workspace_not_polluted,
+            },
+        }
+
+
+@dataclass(frozen=True, slots=True)
 class SubtaskExecutionRecord:
     subtask_id: str
     status: str
@@ -120,8 +185,16 @@ class SubtaskExecutionResult:
     git_status_clean: bool
     trace_path: Path
     results_path: Path
+    isolation_trace_path: Path
+    artifact_collection_path: Path
     final_gate_path: Path
+    isolated_workspaces_verified: bool
+    artifacts_collected_to_supervisor: bool
+    workspace_cleanup_verified: bool
+    supervisor_workspace_not_polluted: bool
     records: tuple[SubtaskExecutionRecord, ...]
+    isolation_records: tuple[IsolationTraceRecord, ...]
+    artifact_collection_records: tuple[ArtifactCollectionRecord, ...]
 
 
 class SubtaskExecutionAdapter(Protocol):
@@ -248,15 +321,22 @@ class SubtaskExecutionRunner:
         resolved = self._planner.resolve(request.plan)
         run_root = request.output_root / request.run_id
         supervisor_root = request.artifact_root / "supervisor"
+        self._prepare_execution_paths(run_root=run_root, artifact_root=request.artifact_root, supervisor_root=supervisor_root)
         run_root.mkdir(parents=True, exist_ok=True)
         supervisor_root.mkdir(parents=True, exist_ok=True)
 
         records: list[SubtaskExecutionRecord] = []
+        isolation_records: list[IsolationTraceRecord] = []
+        artifact_collection_records: list[ArtifactCollectionRecord] = []
         passed_subtasks: list[str] = []
         failed_subtasks: list[str] = []
         skipped_subtasks: list[str] = []
         ownership_clean = True
         expected_artifacts_complete = True
+        isolated_workspaces_verified = True
+        artifacts_collected_to_supervisor = True
+        workspace_cleanup_verified = True
+        supervisor_workspace_not_polluted = True
         failed_subtask_id: str | None = None
         step = 0
 
@@ -276,17 +356,50 @@ class SubtaskExecutionRunner:
                     reason=f"skipped_after_failure:{failed_subtask_id}",
                 )
                 records.append(record)
+                isolation_records.append(
+                    IsolationTraceRecord(
+                        subtask_id=subtask_id,
+                        workspace_path=None,
+                        dependency_input_path=None,
+                        decision_reason="blocked_by_failed_dependency",
+                        failure_reason="dependency_failed",
+                        artifact_paths=tuple(artifact.render() for artifact in subtask.expected_artifacts),
+                        preflight_supervisor_repo_clean=True,
+                        preflight_isolated_workspace_created=False,
+                        preflight_read_paths_available=False,
+                        missing_read_paths=(),
+                        postflight_expected_artifacts_exist=False,
+                        postflight_changed_files_within_owned_paths=True,
+                        postflight_artifacts_collected_to_supervisor=False,
+                        postflight_workspace_cleaned_or_recorded=True,
+                        postflight_supervisor_workspace_not_polluted=True,
+                    )
+                )
                 skipped_subtasks.append(subtask_id)
                 continue
 
             step += 1
             started_step = step
+            preflight_supervisor_repo_clean = self._git_status(request.repo_path).strip() == ""
+            workspace_path: str | None = None
+            dependency_input_path: Path | None = None
+            preflight_isolated_workspace_created = False
+            preflight_read_paths_available = False
+            missing_read_paths: tuple[str, ...] = ()
+            postflight_expected_artifacts_exist = False
+            postflight_changed_files_within_owned_paths = True
+            postflight_artifacts_collected_to_supervisor = False
+            postflight_workspace_cleaned_or_recorded = True
+            postflight_supervisor_workspace_not_polluted = True
+            worktree_plan = None
+            spec = None
             try:
-                dependency_input_path = self._stage_dependency_inputs(
-                    request=request,
-                    subtask=subtask,
-                    resolved=resolved,
-                )
+                if not preflight_supervisor_repo_clean:
+                    raise SubtaskExecutionError(
+                        code="SUPERVISOR_WORKSPACE_POLLUTED",
+                        message="Supervisor workspace must stay clean before each subtask.",
+                    )
+                dependency_input_path = self._stage_dependency_inputs(request=request, subtask=subtask, resolved=resolved)
             except SubtaskExecutionError as error:
                 step += 1
                 record = SubtaskExecutionRecord(
@@ -301,8 +414,34 @@ class SubtaskExecutionRunner:
                     reason=error.code.lower(),
                 )
                 records.append(record)
+                isolation_records.append(
+                    IsolationTraceRecord(
+                        subtask_id=subtask_id,
+                        workspace_path=workspace_path,
+                        dependency_input_path=(
+                            self._relative_dependency_input_path(subtask_id=subtask.subtask_id)
+                            if dependency_input_path is not None
+                            else None
+                        ),
+                        decision_reason="preflight_failed",
+                        failure_reason=error.code.lower(),
+                        artifact_paths=tuple(artifact.render() for artifact in subtask.expected_artifacts),
+                        preflight_supervisor_repo_clean=preflight_supervisor_repo_clean,
+                        preflight_isolated_workspace_created=preflight_isolated_workspace_created,
+                        preflight_read_paths_available=preflight_read_paths_available,
+                        missing_read_paths=missing_read_paths,
+                        postflight_expected_artifacts_exist=postflight_expected_artifacts_exist,
+                        postflight_changed_files_within_owned_paths=postflight_changed_files_within_owned_paths,
+                        postflight_artifacts_collected_to_supervisor=postflight_artifacts_collected_to_supervisor,
+                        postflight_workspace_cleaned_or_recorded=postflight_workspace_cleaned_or_recorded,
+                        postflight_supervisor_workspace_not_polluted=postflight_supervisor_workspace_not_polluted,
+                    )
+                )
                 failed_subtasks.append(subtask_id)
                 expected_artifacts_complete = False
+                artifacts_collected_to_supervisor = False
+                if error.code.lower() == "supervisor_workspace_polluted":
+                    supervisor_workspace_not_polluted = False
                 failed_subtask_id = subtask_id
                 continue
             worker_task = self._build_worker_task(request=request, subtask=subtask, dependency_input_path=dependency_input_path)
@@ -316,63 +455,88 @@ class SubtaskExecutionRunner:
                 output_root=request.output_root,
                 allow_dirty_repo=True,
             )
-            worktree_plan = self._worktree_manager.prepare_worktree(spec, worker_task)
-            worker_root = run_root / "workers" / subtask.subtask_id
-            context = WorkerRuntimeContext(
-                run_root=run_root,
-                worker_root=worker_root,
-                worktree_path=worktree_plan.worktree_path,
-                dry_run=False,
-            )
-
             adapter_result = SubtaskAdapterResult(ok=False, failure_reason="subtask_not_executed")
             before_status = ""
             after_status = ""
             produced_artifacts: tuple[str, ...] = ()
+            collection_records: tuple[ArtifactCollectionRecord, ...] = ()
             ownership_check = OwnershipCheckResult(passed=True, changed_paths=(), violations=())
             failure_reason: str | None = None
 
             try:
-                before_status = self._git_status(context.worktree_path)
-                if before_status.strip():
-                    failure_reason = "workspace_dirty_before_execution"
+                worktree_plan = self._worktree_manager.prepare_worktree(spec, worker_task)
+                workspace_path = self._relative_workspace_path(run_id=request.run_id, subtask_id=subtask.subtask_id)
+                preflight_isolated_workspace_created = worktree_plan.worktree_path.exists()
+                worker_root = run_root / "workers" / subtask.subtask_id
+                context = WorkerRuntimeContext(
+                    run_root=run_root,
+                    worker_root=worker_root,
+                    worktree_path=worktree_plan.worktree_path,
+                    dry_run=False,
+                )
+                preflight_read_paths_available, missing_read_paths = self._read_paths_available(
+                    worktree_path=context.worktree_path,
+                    read_paths=subtask.read_paths,
+                )
+                if not preflight_read_paths_available:
+                    failure_reason = "read_path_missing"
                 else:
-                    try:
-                        adapter_result = self._adapter.execute(
-                            SubtaskAdapterRequest(
-                                task_id=request.plan.task_id,
-                                subtask=subtask,
-                                prompt=worker_task.prompt,
-                                worker_task=worker_task,
-                                context=context,
-                                dependency_input_path=dependency_input_path,
+                    before_status = self._git_status(context.worktree_path)
+                    if before_status.strip():
+                        failure_reason = "workspace_dirty_before_execution"
+                    else:
+                        try:
+                            adapter_result = self._adapter.execute(
+                                SubtaskAdapterRequest(
+                                    task_id=request.plan.task_id,
+                                    subtask=subtask,
+                                    prompt=worker_task.prompt,
+                                    worker_task=worker_task,
+                                    context=context,
+                                    dependency_input_path=dependency_input_path,
+                                )
                             )
+                        except Exception as exc:
+                            adapter_result = SubtaskAdapterResult(
+                                ok=False,
+                                failure_reason=str(exc) or "subtask_adapter_failed",
+                            )
+                        after_status = self._git_status(context.worktree_path)
+                        ownership_check = self._ownership_check(after_status=after_status, owned_paths=subtask.owned_paths)
+                        postflight_changed_files_within_owned_paths = ownership_check.passed
+                        produced_artifacts, collection_records = self._collect_expected_artifacts(
+                            request=request,
+                            subtask=subtask,
+                            worktree_path=context.worktree_path,
                         )
-                    except Exception as exc:
-                        adapter_result = SubtaskAdapterResult(ok=False, failure_reason=str(exc) or "subtask_adapter_failed")
-                    after_status = self._git_status(context.worktree_path)
-                    ownership_check = self._ownership_check(after_status=after_status, owned_paths=subtask.owned_paths)
-                    produced_artifacts = self._collect_expected_artifacts(
-                        request=request,
-                        subtask=subtask,
-                        worktree_path=context.worktree_path,
-                    )
-                    missing_artifacts = sorted(
-                        artifact.render()
-                        for artifact in subtask.expected_artifacts
-                        if artifact.render() not in produced_artifacts
-                    )
-                    if not adapter_result.ok:
-                        failure_reason = adapter_result.failure_reason or "subtask_adapter_failed"
-                    elif not ownership_check.passed:
-                        failure_reason = "ownership_violation"
-                    elif missing_artifacts:
-                        failure_reason = "missing_expected_artifact"
+                        artifact_collection_records.extend(collection_records)
+                        postflight_expected_artifacts_exist = len(produced_artifacts) == len(subtask.expected_artifacts)
+                        postflight_artifacts_collected_to_supervisor = (
+                            postflight_expected_artifacts_exist
+                            and all(record.collected for record in collection_records)
+                        )
+                        if not adapter_result.ok:
+                            failure_reason = adapter_result.failure_reason or "subtask_adapter_failed"
+                        elif not ownership_check.passed:
+                            failure_reason = "ownership_violation"
+                        elif not postflight_expected_artifacts_exist:
+                            failure_reason = "missing_expected_artifact"
             finally:
-                self._worktree_manager.cleanup_worktree(spec, worktree_plan)
+                if spec is not None and worktree_plan is not None:
+                    self._worktree_manager.cleanup_worktree(spec, worktree_plan)
+                    postflight_workspace_cleaned_or_recorded = self._workspace_cleaned(
+                        repo_path=request.repo_path,
+                        worktree_path=worktree_plan.worktree_path,
+                        branch_name=worktree_plan.branch_name,
+                    )
+                    postflight_supervisor_workspace_not_polluted = self._git_status(request.repo_path).strip() == ""
 
             step += 1
             finished_step = step
+            if failure_reason is None and not postflight_workspace_cleaned_or_recorded:
+                failure_reason = "workspace_cleanup_failed"
+            if failure_reason is None and not postflight_supervisor_workspace_not_polluted:
+                failure_reason = "supervisor_workspace_polluted"
             status = "PASS" if failure_reason is None else "FAIL"
             record = SubtaskExecutionRecord(
                 subtask_id=subtask_id,
@@ -386,21 +550,58 @@ class SubtaskExecutionRunner:
                 reason=failure_reason,
             )
             records.append(record)
+            isolation_records.append(
+                IsolationTraceRecord(
+                    subtask_id=subtask_id,
+                    workspace_path=workspace_path,
+                    dependency_input_path=(
+                        self._relative_dependency_input_path(subtask_id=subtask.subtask_id)
+                        if dependency_input_path is not None
+                        else None
+                    ),
+                    decision_reason=self._isolation_decision_reason(status=status, failure_reason=failure_reason),
+                    failure_reason=failure_reason,
+                    artifact_paths=tuple(record.produced_artifacts),
+                    preflight_supervisor_repo_clean=preflight_supervisor_repo_clean,
+                    preflight_isolated_workspace_created=preflight_isolated_workspace_created,
+                    preflight_read_paths_available=preflight_read_paths_available,
+                    missing_read_paths=missing_read_paths,
+                    postflight_expected_artifacts_exist=postflight_expected_artifacts_exist,
+                    postflight_changed_files_within_owned_paths=postflight_changed_files_within_owned_paths,
+                    postflight_artifacts_collected_to_supervisor=postflight_artifacts_collected_to_supervisor,
+                    postflight_workspace_cleaned_or_recorded=postflight_workspace_cleaned_or_recorded,
+                    postflight_supervisor_workspace_not_polluted=postflight_supervisor_workspace_not_polluted,
+                )
+            )
 
             if status == "PASS":
                 passed_subtasks.append(subtask_id)
             else:
                 failed_subtasks.append(subtask_id)
                 ownership_clean = ownership_clean and ownership_check.passed
-                expected_artifacts_complete = expected_artifacts_complete and (
-                    len(produced_artifacts) == len(subtask.expected_artifacts)
+                expected_artifacts_complete = expected_artifacts_complete and postflight_expected_artifacts_exist
+                isolated_workspaces_verified = isolated_workspaces_verified and preflight_isolated_workspace_created
+                artifacts_collected_to_supervisor = (
+                    artifacts_collected_to_supervisor and postflight_artifacts_collected_to_supervisor
+                )
+                workspace_cleanup_verified = (
+                    workspace_cleanup_verified and postflight_workspace_cleaned_or_recorded
+                )
+                supervisor_workspace_not_polluted = (
+                    supervisor_workspace_not_polluted and postflight_supervisor_workspace_not_polluted
                 )
                 failed_subtask_id = subtask_id
                 continue
 
             ownership_clean = ownership_clean and ownership_check.passed
-            expected_artifacts_complete = expected_artifacts_complete and (
-                len(produced_artifacts) == len(subtask.expected_artifacts)
+            expected_artifacts_complete = expected_artifacts_complete and postflight_expected_artifacts_exist
+            isolated_workspaces_verified = isolated_workspaces_verified and preflight_isolated_workspace_created
+            artifacts_collected_to_supervisor = (
+                artifacts_collected_to_supervisor and postflight_artifacts_collected_to_supervisor
+            )
+            workspace_cleanup_verified = workspace_cleanup_verified and postflight_workspace_cleaned_or_recorded
+            supervisor_workspace_not_polluted = (
+                supervisor_workspace_not_polluted and postflight_supervisor_workspace_not_polluted
             )
 
         trace_payload = {
@@ -417,18 +618,59 @@ class SubtaskExecutionRunner:
                 "subtasks": [record.as_results_mapping() for record in records],
             }
         }
+        isolation_trace_payload = {
+            "isolation_trace": {
+                "schema_version": 1,
+                "run_id": request.run_id,
+                "phase": "subtask_isolation_v1",
+                "task_id": request.plan.task_id,
+                "entries": [],
+            }
+        }
+        artifact_collection_payload = {
+            "artifact_collection": {
+                "schema_version": 1,
+                "run_id": request.run_id,
+                "phase": "subtask_isolation_v1",
+                "task_id": request.plan.task_id,
+                "entries": [],
+            }
+        }
         git_status_output = self._git_status(request.repo_path)
         git_status_clean = git_status_output.strip() == ""
         final_status = (
             "ACCEPT"
-            if not failed_subtasks and ownership_clean and expected_artifacts_complete and git_status_clean
+            if (
+                not failed_subtasks
+                and ownership_clean
+                and expected_artifacts_complete
+                and git_status_clean
+                and isolated_workspaces_verified
+                and artifacts_collected_to_supervisor
+                and workspace_cleanup_verified
+                and supervisor_workspace_not_polluted
+            )
             else "REJECT"
         )
+        isolation_trace_payload["isolation_trace"]["entries"] = [
+            record.as_mapping(
+                run_id=request.run_id,
+                task_id=request.plan.task_id,
+                final_gate_status=final_status,
+            )
+            for record in isolation_records
+        ]
+        artifact_collection_payload["artifact_collection"]["entries"] = [
+            record.as_mapping() for record in artifact_collection_records
+        ]
         skipped_subtasks.extend(
             record.subtask_id for record in records if record.status == "SKIPPED" and record.subtask_id not in skipped_subtasks
         )
         final_gate_payload = {
             "final_gate": {
+                "schema_version": 1,
+                "run_id": request.run_id,
+                "phase": "subtask_isolation_v1",
                 "status": final_status,
                 "task_id": request.plan.task_id,
                 "passed_subtasks": [item for item in passed_subtasks],
@@ -437,14 +679,22 @@ class SubtaskExecutionRunner:
                 "ownership_clean": ownership_clean,
                 "expected_artifacts_complete": expected_artifacts_complete,
                 "git_status_clean": git_status_clean,
+                "isolated_workspaces_verified": isolated_workspaces_verified,
+                "artifacts_collected_to_supervisor": artifacts_collected_to_supervisor,
+                "workspace_cleanup_verified": workspace_cleanup_verified,
+                "supervisor_workspace_not_polluted": supervisor_workspace_not_polluted,
             }
         }
 
         trace_path = supervisor_root / "subtask_execution_trace.yaml"
         results_path = supervisor_root / "subtask_results.yaml"
+        isolation_trace_path = supervisor_root / "isolation_trace.yaml"
+        artifact_collection_path = supervisor_root / "artifact_collection.yaml"
         final_gate_path = supervisor_root / "final_gate.yaml"
         trace_path.write_text(dump_yaml(trace_payload), encoding="utf-8")
         results_path.write_text(dump_yaml(results_payload), encoding="utf-8")
+        isolation_trace_path.write_text(dump_yaml(isolation_trace_payload), encoding="utf-8")
+        artifact_collection_path.write_text(dump_yaml(artifact_collection_payload), encoding="utf-8")
         final_gate_path.write_text(dump_yaml(final_gate_payload), encoding="utf-8")
 
         return SubtaskExecutionResult(
@@ -459,8 +709,16 @@ class SubtaskExecutionRunner:
             git_status_clean=git_status_clean,
             trace_path=trace_path,
             results_path=results_path,
+            isolation_trace_path=isolation_trace_path,
+            artifact_collection_path=artifact_collection_path,
             final_gate_path=final_gate_path,
+            isolated_workspaces_verified=isolated_workspaces_verified,
+            artifacts_collected_to_supervisor=artifacts_collected_to_supervisor,
+            workspace_cleanup_verified=workspace_cleanup_verified,
+            supervisor_workspace_not_polluted=supervisor_workspace_not_polluted,
             records=tuple(records),
+            isolation_records=tuple(isolation_records),
+            artifact_collection_records=tuple(artifact_collection_records),
         )
 
     def _stage_dependency_inputs(
@@ -559,17 +817,50 @@ class SubtaskExecutionRunner:
         request: SubtaskExecutionRequest,
         subtask: TaskSplitSubtask,
         worktree_path: Path,
-    ) -> tuple[str, ...]:
+    ) -> tuple[tuple[str, ...], tuple[ArtifactCollectionRecord, ...]]:
         produced: list[str] = []
+        collection_records: list[ArtifactCollectionRecord] = []
         for artifact in subtask.expected_artifacts:
             source = worktree_path / artifact.normalized
-            if not source.exists():
-                continue
             destination = self._stored_artifact_path(request.artifact_root, subtask.subtask_id, artifact)
+            if not source.exists():
+                collection_records.append(
+                    ArtifactCollectionRecord(
+                        subtask_id=subtask.subtask_id,
+                        artifact_path=artifact.render(),
+                        source_path=self._relative_artifact_source_path(
+                            run_id=request.run_id,
+                            subtask_id=subtask.subtask_id,
+                            artifact=artifact,
+                        ),
+                        destination_path=self._relative_artifact_destination_path(
+                            subtask_id=subtask.subtask_id,
+                            artifact=artifact,
+                        ),
+                        collected=False,
+                    )
+                )
+                continue
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, destination)
             produced.append(artifact.render())
-        return tuple(produced)
+            collection_records.append(
+                ArtifactCollectionRecord(
+                    subtask_id=subtask.subtask_id,
+                    artifact_path=artifact.render(),
+                    source_path=self._relative_artifact_source_path(
+                        run_id=request.run_id,
+                        subtask_id=subtask.subtask_id,
+                        artifact=artifact,
+                    ),
+                    destination_path=self._relative_artifact_destination_path(
+                        subtask_id=subtask.subtask_id,
+                        artifact=artifact,
+                    ),
+                    collected=True,
+                )
+            )
+        return tuple(produced), tuple(collection_records)
 
     def _ownership_check(
         self,
@@ -612,6 +903,88 @@ class SubtaskExecutionRunner:
 
     def _stored_artifact_path(self, artifact_root: Path, subtask_id: str, artifact: DeclaredPath) -> Path:
         return artifact_root / "subtasks" / subtask_id / artifact.normalized
+
+    def _prepare_execution_paths(self, *, run_root: Path, artifact_root: Path, supervisor_root: Path) -> None:
+        if run_root.exists():
+            shutil.rmtree(run_root)
+        for path in (
+            artifact_root / "subtasks",
+            artifact_root / "dependency-inputs",
+        ):
+            if path.exists():
+                shutil.rmtree(path)
+        for filename in (
+            "subtask_execution_trace.yaml",
+            "subtask_results.yaml",
+            "isolation_trace.yaml",
+            "artifact_collection.yaml",
+            "final_gate.yaml",
+        ):
+            target = supervisor_root / filename
+            if target.exists():
+                target.unlink()
+
+    def _read_paths_available(
+        self,
+        *,
+        worktree_path: Path,
+        read_paths: tuple[DeclaredPath, ...],
+    ) -> tuple[bool, tuple[str, ...]]:
+        if not worktree_path.exists():
+            return False, tuple(path.render() for path in read_paths)
+        return True, ()
+
+    def _workspace_cleaned(self, *, repo_path: Path, worktree_path: Path, branch_name: str) -> bool:
+        return (
+            not worktree_path.exists()
+            and not self._branch_exists(repo_path=repo_path, branch_name=branch_name)
+            and not self._worktree_registered(repo_path=repo_path, worktree_path=worktree_path)
+        )
+
+    def _branch_exists(self, *, repo_path: Path, branch_name: str) -> bool:
+        result = run_command(["git", "-C", repo_path, "show-ref", "--verify", f"refs/heads/{branch_name}"])
+        return result.return_code == 0
+
+    def _worktree_registered(self, *, repo_path: Path, worktree_path: Path) -> bool:
+        result = run_command(["git", "-C", repo_path, "worktree", "list", "--porcelain"])
+        if result.return_code != 0:
+            raise SubtaskExecutionError(
+                code="GIT_WORKTREE_LIST_FAILED",
+                message=result.stderr.strip() or f"Unable to inspect worktree list for {repo_path}.",
+            )
+        expected = str(worktree_path.resolve())
+        for line in result.stdout.splitlines():
+            if line.startswith("worktree "):
+                if line.split(" ", 1)[1].strip() == expected:
+                    return True
+        return False
+
+    def _isolation_decision_reason(self, *, status: str, failure_reason: str | None) -> str:
+        if status == "PASS":
+            return "isolated_workspace_completed"
+        if failure_reason == "ownership_violation":
+            return "ownership_violation_detected_inside_isolated_workspace"
+        if failure_reason == "missing_expected_artifact":
+            return "artifact_missing_during_collection"
+        if failure_reason == "workspace_cleanup_failed":
+            return "isolated_workspace_cleanup_failed"
+        if failure_reason == "supervisor_workspace_polluted":
+            return "supervisor_workspace_polluted"
+        if failure_reason == "read_path_missing":
+            return "isolated_workspace_missing_read_paths"
+        return "isolated_workspace_failed"
+
+    def _relative_workspace_path(self, *, run_id: str, subtask_id: str) -> str:
+        return f"{run_id}/worktrees/{subtask_id}"
+
+    def _relative_dependency_input_path(self, *, subtask_id: str) -> str:
+        return f"dependency-inputs/{subtask_id}"
+
+    def _relative_artifact_source_path(self, *, run_id: str, subtask_id: str, artifact: DeclaredPath) -> str:
+        return f"{run_id}/worktrees/{subtask_id}/{artifact.normalized}"
+
+    def _relative_artifact_destination_path(self, *, subtask_id: str, artifact: DeclaredPath) -> str:
+        return f"subtasks/{subtask_id}/{artifact.normalized}"
 
 
 def load_task_split_plan(path: Path) -> TaskSplitPlan:
