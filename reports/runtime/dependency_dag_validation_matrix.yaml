@@ -1,0 +1,14 @@
+success_dag:
+  passed: true
+
+cycle_detected:
+  expected_failure: DAG_CYCLE_DETECTED
+
+undeclared_artifact_access:
+  expected_failure: UNDECLARED_ARTIFACT_ACCESS
+
+upstream_failure:
+  expected_failure: UPSTREAM_WORKER_FAILED
+
+blocked_downstream:
+  expected_failure: DAG_BLOCKED_WORKERS_PRESENT
