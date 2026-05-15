@@ -55,6 +55,12 @@ class AcceptanceCheck:
         if not self.text.strip():
             raise ValueError("Acceptance check text must not be empty.")
 
+    @classmethod
+    def from_raw(cls, value: str) -> AcceptanceCheck:
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("Acceptance check text must not be empty.")
+        return cls(text=value.strip())
+
 
 @dataclass(frozen=True, slots=True)
 class TaskSplitDependency:
@@ -160,6 +166,21 @@ class TaskSplitSubtask:
             "acceptance": [item.text for item in self.acceptance],
         }
 
+    @classmethod
+    def from_mapping(cls, payload: dict[str, Any]) -> TaskSplitSubtask:
+        if not isinstance(payload, dict):
+            raise ValueError("Task split subtask must be a mapping.")
+        return cls(
+            subtask_id=_read_string(payload, "id"),
+            role=_read_string(payload, "role"),
+            goal=_read_string(payload, "goal"),
+            owned_paths=tuple(_read_path_list(payload, "owned_paths")),
+            read_paths=tuple(_read_path_list(payload, "read_paths")),
+            dependencies=tuple(_read_string_list(payload, "dependencies")),
+            expected_artifacts=tuple(_read_path_list(payload, "expected_artifacts")),
+            acceptance=tuple(AcceptanceCheck.from_raw(item) for item in _read_string_list(payload, "acceptance")),
+        )
+
 
 @dataclass(frozen=True, slots=True)
 class TaskSplitPlan:
@@ -186,6 +207,27 @@ class TaskSplitPlan:
                 "subtasks": [item.as_mapping() for item in self.subtasks],
             }
         }
+
+    @classmethod
+    def from_mapping(cls, payload: dict[str, Any]) -> TaskSplitPlan:
+        if "split_plan" in payload:
+            payload = payload["split_plan"]
+        if not isinstance(payload, dict):
+            raise ValueError("Task split plan must be a mapping.")
+
+        schema_version = payload.get("schema_version")
+        if not isinstance(schema_version, int):
+            raise ValueError("Task split field 'schema_version' must be an integer.")
+
+        subtasks_payload = payload.get("subtasks")
+        if not isinstance(subtasks_payload, list):
+            raise ValueError("Task split field 'subtasks' must be a list.")
+
+        return cls(
+            schema_version=schema_version,
+            task_id=_read_string(payload, "task_id"),
+            subtasks=tuple(TaskSplitSubtask.from_mapping(item) for item in subtasks_payload),
+        )
 
 
 def _read_string(payload: dict[str, Any], key: str) -> str:
