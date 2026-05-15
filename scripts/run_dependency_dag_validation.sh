@@ -24,6 +24,8 @@ if [[ -n "$status_before" ]]; then
   exit 1
 fi
 
+rm -rf "$output_root" "$artifact_root"
+
 echo "== unit tests =="
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 
