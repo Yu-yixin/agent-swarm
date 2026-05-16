@@ -30,10 +30,19 @@ logs/
 
 # Environment and secrets
 .env
+.env.local
 .env.*
 *.pem
 *.key
 *.token
+
+# Node and frontend build artifacts
+node_modules/
+.next/
+coverage/
+*.tsbuildinfo
+apps/daily-planner-v1/data/backups/
+*.tmp
 
 # OS/editor clutter
 .DS_Store
