@@ -1,0 +1,102 @@
+{
+  "updated_state": {
+    "version": "0.1.0",
+    "date": "2026-05-16",
+    "day_status": "active",
+    "energy_template": {
+      "high": [
+        { "start": "09:00", "end": "11:20" },
+        { "start": "15:00", "end": "18:00" }
+      ],
+      "low": [
+        { "start": "12:00", "end": "14:00" }
+      ],
+      "normal": [
+        { "start": "08:00", "end": "09:00" },
+        { "start": "11:20", "end": "12:00" },
+        { "start": "14:00", "end": "15:00" },
+        { "start": "18:00", "end": "22:00" }
+      ]
+    },
+    "current_user_state": {
+      "energy": 3,
+      "anxiety": 2,
+      "last_updated": "2026-05-16T11:04:29+01:00"
+    },
+    "tasks": [
+      {
+        "id": "task_001_write_planner_schema_60m",
+        "title": "Write planner schema 60m",
+        "description": "Parsed from natural language input: Write planner schema 60m",
+        "type": "coding",
+        "tags": ["coding", "high_energy"],
+        "importance": 4,
+        "urgency": 3,
+        "estimated_minutes": 60,
+        "energy_required": "high",
+        "status": "done",
+        "planned_start": "09:00",
+        "planned_end": "10:00",
+        "actual_minutes": 50,
+        "feedback_history": [
+          {
+            "created_at": "2026-05-16T11:04:29+01:00",
+            "new_status": "done",
+            "actual_minutes": 50,
+            "energy": 3,
+            "anxiety": 2,
+            "note": "Schema finalized."
+          }
+        ],
+        "ai_reason_hidden": "Placed into a focus-heavy slot because the task wording suggests deep work."
+      },
+      {
+        "id": "task_002_debug_event_route_90m",
+        "title": "Debug event route 90m",
+        "description": "Parsed from natural language input: Debug event route 90m",
+        "type": "coding",
+        "tags": ["coding", "high_energy"],
+        "importance": 4,
+        "urgency": 3,
+        "estimated_minutes": 90,
+        "energy_required": "high",
+        "status": "pending",
+        "planned_start": "15:00",
+        "planned_end": "16:30",
+        "actual_minutes": null,
+        "feedback_history": [],
+        "ai_reason_hidden": "Placed into a focus-heavy slot because the task wording suggests deep work."
+      }
+    ],
+    "current_task_id": "task_002_debug_event_route_90m",
+    "events": [
+      {
+        "id": "event_mp86j0ar",
+        "type": "create_day",
+        "created_at": "2026-05-16T11:04:22+01:00",
+        "task_id": null,
+        "payload": {
+          "note": "Create a new day from natural language input."
+        }
+      },
+      {
+        "id": "event_mp86j5p9",
+        "type": "task_feedback",
+        "created_at": "2026-05-16T11:04:29+01:00",
+        "task_id": "task_001_write_planner_schema_60m",
+        "payload": {
+          "new_status": "done",
+          "actual_minutes": 50,
+          "energy": 3,
+          "anxiety": 2,
+          "note": "Schema finalized."
+        }
+      }
+    ]
+  },
+  "summary": {
+    "changed_tasks": ["task_001_write_planner_schema_60m"],
+    "current_task_id": "task_002_debug_event_route_90m",
+    "reason": "Feedback updated the schedule and selected the best remaining next task."
+  }
+}
