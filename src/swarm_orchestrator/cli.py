@@ -6,6 +6,7 @@ import sys
 
 from .config import load_spec_file
 from .orchestrator import SwarmOrchestrator
+from .review_gate import run_dry_run_planner
 from .runtime import PlannerExecutorRunner, TaskSplitPlanner, write_task_split_plan
 from .runtime.yamlish import dump_yaml
 
@@ -15,11 +16,18 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     run_parser = subparsers.add_parser("run", help="Execute an orchestration spec.")
-    run_parser.add_argument("--spec", required=True, type=Path, help="Path to JSON orchestration spec.")
+    run_parser.add_argument("--spec", type=Path, help="Path to JSON orchestration spec.")
+    run_parser.add_argument("--request", type=Path, help="Path to YAML product request for planner dry runs.")
     run_parser.add_argument("--dry-run", action="store_true", help="Plan the run without mutating the target repo.")
+    run_parser.add_argument(
+        "--dry-run-planner",
+        action="store_true",
+        help="Generate planner artifacts and stop at the human review gate.",
+    )
     run_parser.add_argument("--allow-dirty-repo", action="store_true", help="Skip clean working tree enforcement.")
     run_parser.add_argument("--skip-repo-checks", action="store_true", help="Skip git repo validation entirely.")
     run_parser.add_argument("--output-root", type=Path, help="Artifact root override.")
+    run_parser.add_argument("--run-id", help="Optional run id override for dry-run planner mode.")
     run_parser.add_argument(
         "--max-parallel-workers",
         type=int,
@@ -53,6 +61,28 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "run":
+        if args.dry_run_planner:
+            if args.spec:
+                parser.error("--spec cannot be combined with --dry-run-planner.")
+            if not args.request:
+                parser.error("--request is required when --dry-run-planner is set.")
+            result = run_dry_run_planner(
+                request_path=args.request.resolve(),
+                repo_path=Path.cwd().resolve(),
+                output_root=args.output_root.resolve() if args.output_root else (Path.cwd() / ".swarm-runs").resolve(),
+                run_id=args.run_id,
+            )
+            print(f"run_id={result.run_id}")
+            print(f"planner_plan={result.planner_plan_path}")
+            print(f"planner_score={result.planner_score_path}")
+            print(f"review_required={result.review_required_path}")
+            print(f"verdict={result.verdict}")
+            print("human_review_required=true")
+            print(f"workers_started={str(result.workers_started).lower()}")
+            return 0 if result.verdict in {"ACCEPT", "REVISE"} else 1
+
+        if not args.spec:
+            parser.error("--spec is required unless --dry-run-planner is set.")
         spec = load_spec_file(
             args.spec.resolve(),
             dry_run=True if args.dry_run else None,
