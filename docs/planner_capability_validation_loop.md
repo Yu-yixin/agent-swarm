@@ -53,6 +53,14 @@ The verdict is:
 Run the planner with:
 
 ```bash
+python -m swarm_orchestrator run \
+  --request requests/product_request.example.yaml \
+  --dry-run-planner
+```
+
+The package entrypoint forwards directly into the existing CLI implementation. The legacy CLI path still works:
+
+```bash
 python -m swarm_orchestrator.cli run \
   --request requests/product_request.example.yaml \
   --dry-run-planner
@@ -82,7 +90,93 @@ The review points are:
 
 ## Validation Commands
 
-Use these commands to validate the capability:
+Preferred validation matrix when both `python` and `pytest` exist in the environment:
+
+```bash
+PYTHONPATH=src python -m pytest tests/test_product_request.py
+PYTHONPATH=src python -m pytest tests/test_planner_contract.py
+PYTHONPATH=src python -m pytest tests/test_planner_score.py
+PYTHONPATH=src python -m pytest tests/test_review_gate.py
+PYTHONPATH=src python -m pytest tests/test_package_entrypoint.py
+PYTHONPATH=src python -m pytest
+PYTHONPATH=src python -m swarm_orchestrator run --request requests/product_request.example.yaml --dry-run-planner --run-id planner-closeout-demo
+git status --short --untracked-files=all
+```
+
+Fallback validation matrix when the machine is missing `python`, `pytest`, `pip`, or `ensurepip`:
+
+```bash
+PYTHONPATH=src python3 -m unittest tests.test_product_request
+PYTHONPATH=src python3 -m unittest tests.test_planner_contract
+PYTHONPATH=src python3 -m unittest tests.test_planner_score
+PYTHONPATH=src python3 -m unittest tests.test_review_gate
+PYTHONPATH=src python3 -m unittest tests.test_package_entrypoint
+PYTHONPATH=src python3 -m unittest tests.test_product_request tests.test_planner_contract tests.test_planner_score tests.test_review_gate tests.test_package_entrypoint
+PYTHONPATH=src python3 -m swarm_orchestrator run --request requests/product_request.example.yaml --dry-run-planner --run-id planner-closeout-demo
+git status --short --untracked-files=all
+```
+
+Environment gap reporting rules:
+
+- missing tools must be listed explicitly
+- environment limitations must not be reported as code passes
+- fallback validation must be called out separately from the preferred matrix
+- confidence should be reduced if preferred validation cannot run on the current machine
+
+## Human Review Gate Evidence
+
+The dry-run planner must always emit:
+
+```text
+.swarm-runs/<run_id>/planner_plan.yaml
+.swarm-runs/<run_id>/planner_score.yaml
+.swarm-runs/<run_id>/review_required.yaml
+```
+
+The CLI output must still include:
+
+```text
+human_review_required=true
+workers_started=false
+```
+
+## Acceptance Criteria
+
+The closeout is ready for `ACCEPT` when these checks are true:
+
+- package entrypoint wiring exists at `src/swarm_orchestrator/__main__.py`
+- `python -m swarm_orchestrator` is supported by the code path
+- dry-run planner still writes all three planner artifacts
+- no worker starts in dry-run planner mode
+- contract and score validation still produce a non-`REJECT` outcome for the example request
+- environment limitations, if any, are documented separately from code failures
+
+## Environment Limitations
+
+The current development machine may not provide the preferred command names or test tooling. When that happens, report the gap in this shape:
+
+```yaml
+environment_gap_report:
+  missing:
+    - python
+    - pytest
+    - pip
+    - ensurepip
+  impact: preferred validation matrix cannot run exactly as written
+  fallback_validation:
+    - PYTHONPATH=src python3 -m unittest ...
+    - PYTHONPATH=src python3 -m swarm_orchestrator run ...
+  confidence_level: medium-high
+```
+
+This keeps a clean separation between:
+
+- `code failure`
+- `environment limitation`
+
+## Validation Commands Used During Initial Implementation
+
+The first implementation pass used:
 
 ```bash
 python -m pytest tests/test_product_request.py
@@ -101,6 +195,8 @@ git status --short --untracked-files=all
 - human review 仍然是 promotion gate
 - dry-run planner 第一版不执行 worker
 - generated file boundaries are heuristic and may need human adjustment before execution
+- exact `python -m ...` validation still depends on the local machine exposing a `python` binary
+- preferred `pytest` validation still depends on the local machine shipping `pytest` or install tooling
 
 ## Next Step
 
