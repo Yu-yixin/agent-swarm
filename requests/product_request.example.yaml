@@ -1,0 +1,39 @@
+product_request:
+  title: conversational task scheduling MVP
+  goal: 用户输入一句自然语言任务，系统解析并显示到任务表
+  user_story:
+    - 用户输入“下午三点复习概率论”
+    - 系统生成一个带时间、标签、标题、状态的任务
+  must_have:
+    - chat input
+    - task parsing
+    - task table rendering
+    - basic tests
+  out_of_scope:
+    - long term memory
+    - health data
+    - multi model routing
+    - automatic merge
+  constraints:
+    - no database
+    - mock model allowed
+    - do not break existing planner shell
+  validation:
+    commands:
+      - npm test
+      - npm run build
+      - git status --short
+    success_conditions:
+      - task appears in frontend table
+      - task has title/tag/time/status
+      - tests pass
+      - build passes
+      - git status is clean
+    failure_conditions:
+      - output only works as static mock
+      - missing tests
+      - dirty git status
+  expected_artifacts:
+    - planner_plan.yaml
+    - planner_score.yaml
+    - closeout.md
