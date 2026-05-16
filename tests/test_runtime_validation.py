@@ -6,12 +6,14 @@ import subprocess
 import tempfile
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from swarm_orchestrator.commands import CommandResult
 from swarm_orchestrator.runtime import (
     RealCodexWorkerLaunch,
     RealCodexWorkerRequest,
     RealCodexWorkerValidationRunner,
+    RealCodexWorkerResultValidator,
     RuntimeFailureCode,
 )
 
@@ -226,6 +228,22 @@ class RealCodexWorkerValidationTests(unittest.TestCase):
         self.assertFalse(result.ok)
         self.assertEqual(result.failure_code, RuntimeFailureCode.TIMEOUT)
 
+    def test_failed_docker_ps_probe_does_not_report_live_container(self) -> None:
+        validator = RealCodexWorkerResultValidator()
+
+        with patch(
+            "swarm_orchestrator.runtime.result_validation.run_command",
+            return_value=CommandResult(
+                command="docker ps --filter name=swarm-hello-validation --format {{.Names}}",
+                return_code=1,
+                stdout="docker unavailable\n",
+                stderr="",
+            ),
+        ):
+            docker_ps_output = validator._docker_ps(_LaunchStub(container_name="swarm-hello-validation"))
+
+        self.assertEqual(docker_ps_output, "")
+
     def _run_scenario(self, scenario: str):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
@@ -245,3 +263,8 @@ class RealCodexWorkerValidationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class _LaunchStub:
+    def __init__(self, *, container_name: str) -> None:
+        self.container_name = container_name

@@ -138,6 +138,7 @@ class TaskSplitSubtask:
     dependencies: tuple[str, ...]
     expected_artifacts: tuple[DeclaredPath, ...]
     acceptance: tuple[AcceptanceCheck, ...]
+    parallel_group: str | None = None
 
     def __post_init__(self) -> None:
         if not TASK_SPLIT_ID_PATTERN.fullmatch(self.subtask_id):
@@ -162,6 +163,11 @@ class TaskSplitSubtask:
             "owned_paths": [item.render() for item in self.owned_paths],
             "read_paths": [item.render() for item in self.read_paths],
             "dependencies": [item for item in self.dependencies],
+            **(
+                {"parallel_group": self.parallel_group}
+                if self.parallel_group is not None
+                else {}
+            ),
             "expected_artifacts": [item.render() for item in self.expected_artifacts],
             "acceptance": [item.text for item in self.acceptance],
         }
@@ -177,6 +183,7 @@ class TaskSplitSubtask:
             owned_paths=tuple(_read_path_list(payload, "owned_paths")),
             read_paths=tuple(_read_path_list(payload, "read_paths")),
             dependencies=tuple(_read_string_list(payload, "dependencies")),
+            parallel_group=_read_optional_string(payload, "parallel_group"),
             expected_artifacts=tuple(_read_path_list(payload, "expected_artifacts")),
             acceptance=tuple(AcceptanceCheck.from_raw(item) for item in _read_string_list(payload, "acceptance")),
         )
@@ -189,8 +196,8 @@ class TaskSplitPlan:
     subtasks: tuple[TaskSplitSubtask, ...]
 
     def __post_init__(self) -> None:
-        if self.schema_version != 1:
-            raise ValueError("Task split schema_version must be 1 for v1.")
+        if self.schema_version not in {1, 2}:
+            raise ValueError("Task split schema_version must be 1 or 2.")
         if not TASK_SPLIT_ID_PATTERN.fullmatch(self.task_id):
             raise ValueError(
                 f"Invalid task split id '{self.task_id}'. "
@@ -234,6 +241,15 @@ def _read_string(payload: dict[str, Any], key: str) -> str:
     value = payload.get(key)
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"Task split field '{key}' must be a non-empty string.")
+    return value.strip()
+
+
+def _read_optional_string(payload: dict[str, Any], key: str) -> str | None:
+    value = payload.get(key)
+    if value is None:
+        return None
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"Task split field '{key}' must be a non-empty string when provided.")
     return value.strip()
 
 

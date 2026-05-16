@@ -1,0 +1,26 @@
+planner_parallelism_v1_validation:
+  passed: true
+  task_id: planner_parallelism_demo
+  checks:
+    schema_version_2_verified: true
+    planner_outputs_parallel_groups: true
+    executor_validates_parallel_groups: true
+    unsafe_parallel_groups_rejected_before_execution: true
+    safe_parallel_groups_executed: true
+    deterministic_plan_and_trace_verified: true
+    final_gate_written: true
+  required_artifacts:
+    - .artifacts/planner_parallelism/supervisor/planner_parallel_groups.yaml
+    - .artifacts/planner_parallelism/supervisor/validated_execution_layers.yaml
+    - .artifacts/planner_parallelism/supervisor/parallel_safety_report.yaml
+    - .artifacts/planner_parallelism/supervisor/final_gate.yaml
+    - .swarm-runs/planner-parallelism-v1-validation/summary.json
+    - reports/runtime/planner_parallelism_v1_report.md
+    - reports/runtime/planner_parallelism_v1_matrix.yaml
+  final_gate_status: ACCEPT
+  validated_execution_layers:
+    -
+      - write_scripts_a
+      - write_scripts_b
+    -
+      - write_reports_runtime_c

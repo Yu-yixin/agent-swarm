@@ -530,6 +530,8 @@ class RealCodexWorkerResultValidator:
                 "{{.Names}}",
             ]
         )
+        if result.return_code != 0:
+            return ""
         return result.stdout
 
     def _find_tmp_files(self, worktree_root: Path) -> str:

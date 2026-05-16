@@ -76,6 +76,7 @@ class ParallelSubtaskExecutionRequest:
     output_root: Path
     artifact_root: Path
     resource_limits: ParallelResourceLimits
+    execution_layers_override: tuple[tuple[str, ...], ...] | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -131,10 +132,10 @@ class _ParallelAttemptResult:
 
 class ParallelSubtaskExecutionPlanner:
     def resolve(self, plan: TaskSplitPlan) -> ResolvedParallelExecutionPlan:
-        if plan.schema_version != 1:
+        if plan.schema_version not in {1, 2}:
             raise ParallelSubtaskExecutionError(
                 code="INVALID_SPLIT_PLAN_SCHEMA",
-                message="Split plan schema_version must be 1.",
+                message="Split plan schema_version must be 1 or 2.",
             )
 
         subtasks_by_id: dict[str, TaskSplitSubtask] = {}
@@ -230,6 +231,10 @@ class ParallelSubtaskExecutionRunner:
 
     def run(self, request: ParallelSubtaskExecutionRequest) -> ParallelSubtaskExecutionResult:
         resolved = self._planner.resolve(request.plan)
+        execution_layers = self._resolve_execution_layers(
+            resolved=resolved,
+            execution_layers_override=request.execution_layers_override,
+        )
         run_root = request.output_root / request.run_id
         supervisor_root = request.artifact_root / "supervisor"
         self._helper._prepare_execution_paths(  # noqa: SLF001
@@ -248,7 +253,7 @@ class ParallelSubtaskExecutionRunner:
         max_workers_respected = True
         worker_timeout_enforced = True
 
-        for layer_index, layer in enumerate(resolved.execution_layers):
+        for layer_index, layer in enumerate(execution_layers):
             executable_ids: list[str] = []
             for subtask_id in layer:
                 subtask = resolved.subtasks_by_id[subtask_id]
@@ -330,7 +335,8 @@ class ParallelSubtaskExecutionRunner:
                 "run_id": request.run_id,
                 "phase": "parallel_subtask_execution_v1",
                 "task_id": request.plan.task_id,
-                "layers": [list(layer) for layer in resolved.execution_layers],
+                "layers": [list(layer) for layer in execution_layers],
+                "planner_supplied": request.execution_layers_override is not None,
                 "resource_limits": request.resource_limits.as_mapping(),
                 "isolated_workspace_required": True,
             }
@@ -391,7 +397,7 @@ class ParallelSubtaskExecutionRunner:
         return ParallelSubtaskExecutionResult(
             status=final_status,
             task_id=request.plan.task_id,
-            execution_layers=resolved.execution_layers,
+            execution_layers=execution_layers,
             passed_subtasks=tuple(passed_subtasks),
             failed_subtasks=tuple(failed_subtasks),
             skipped_subtasks=tuple(skipped_subtasks),
@@ -545,6 +551,32 @@ class ParallelSubtaskExecutionRunner:
             if artifact_path.exists() and artifact_path.stat().st_size > request.resource_limits.max_artifact_size_bytes:
                 return True
         return False
+
+    def _resolve_execution_layers(
+        self,
+        *,
+        resolved: ResolvedParallelExecutionPlan,
+        execution_layers_override: tuple[tuple[str, ...], ...] | None,
+    ) -> tuple[tuple[str, ...], ...]:
+        if execution_layers_override is None:
+            return resolved.execution_layers
+        flattened = tuple(subtask_id for layer in execution_layers_override for subtask_id in layer)
+        if len(flattened) != len(set(flattened)):
+            raise ParallelSubtaskExecutionError(
+                code="INVALID_EXECUTION_LAYERS",
+                message="Execution layers override contains duplicate subtask ids.",
+            )
+        expected = tuple(
+            subtask_id
+            for layer in resolved.execution_layers
+            for subtask_id in layer
+        )
+        if set(flattened) != set(expected):
+            raise ParallelSubtaskExecutionError(
+                code="INVALID_EXECUTION_LAYERS",
+                message="Execution layers override must cover every declared subtask exactly once.",
+            )
+        return execution_layers_override
 
     def _trace_entry(
         self,

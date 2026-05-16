@@ -25,7 +25,7 @@ class ValidatedTaskSplitPlan:
 
 
 class TaskSplitPlanner:
-    def plan(self, task_input: TaskSplitInput) -> TaskSplitPlan:
+    def plan(self, task_input: TaskSplitInput, *, include_parallel_groups: bool = False) -> TaskSplitPlan:
         subtasks: list[TaskSplitSubtask] = []
         ordered_outputs = sorted(task_input.task.expected_outputs, key=lambda item: (_phase_rank(item), item.render()))
         phase_subtask_ids: dict[int, list[str]] = {}
@@ -49,18 +49,26 @@ class TaskSplitPlanner:
                     owned_paths=owned_paths,
                     read_paths=read_paths,
                     dependencies=dependencies,
+                    parallel_group=f"phase_{phase}" if include_parallel_groups else None,
                     expected_artifacts=(output,),
                     acceptance=_acceptance_for_output(output),
                 )
             )
             phase_subtask_ids.setdefault(phase, []).append(subtask_id)
 
-        plan = TaskSplitPlan(schema_version=1, task_id=task_input.task.task_id, subtasks=tuple(subtasks))
+        plan = TaskSplitPlan(
+            schema_version=2 if include_parallel_groups else 1,
+            task_id=task_input.task.task_id,
+            subtasks=tuple(subtasks),
+        )
         TaskSplitValidator().validate(task_input=task_input, plan=plan)
         return plan
 
     def plan_from_file(self, input_path: Path) -> TaskSplitPlan:
         return self.plan(load_task_split_input(input_path))
+
+    def plan_with_parallel_groups(self, task_input: TaskSplitInput) -> TaskSplitPlan:
+        return self.plan(task_input, include_parallel_groups=True)
 
     def render_yaml(self, task_input: TaskSplitInput) -> str:
         return dump_yaml(self.plan(task_input).as_mapping())
