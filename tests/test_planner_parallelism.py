@@ -231,7 +231,9 @@ class PlannerParallelismTests(unittest.TestCase):
                 artifact_root=root / "artifacts",
                 resource_limits=ParallelResourceLimits(
                     max_parallel_workers=2,
-                    per_worker_timeout_seconds=1.0,
+                    # Parallel execution now includes isolated worktree setup/cleanup per worker.
+                    # The validation contract is about safe group acceptance, not a sub-second runtime budget.
+                    per_worker_timeout_seconds=5.0,
                     max_log_size_bytes=1024,
                     max_artifact_size_bytes=1024,
                     kill_policy="mark_failed_after_timeout",

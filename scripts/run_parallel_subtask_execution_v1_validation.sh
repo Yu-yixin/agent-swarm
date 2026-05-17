@@ -163,7 +163,7 @@ with tempfile.TemporaryDirectory() as temp_dir:
         run_id="parallel-subtask-execution-v1-validation",
         output_root=temp_root / "runs",
         artifact_root=artifact_root,
-        resource_limits=build_limits(max_parallel_workers=2, per_worker_timeout_seconds=1.0),
+        resource_limits=build_limits(max_parallel_workers=2, per_worker_timeout_seconds=5.0),
     )
     first = accept_runner.run(accept_request)
     first_trace = first.trace_path.read_text(encoding="utf-8")
@@ -181,7 +181,7 @@ with tempfile.TemporaryDirectory() as temp_dir:
             run_id="parallel-subtask-execution-failure",
             output_root=temp_root / "runs-failure",
             artifact_root=temp_root / "artifacts-failure",
-            resource_limits=build_limits(max_parallel_workers=2, per_worker_timeout_seconds=1.0),
+            resource_limits=build_limits(max_parallel_workers=2, per_worker_timeout_seconds=5.0),
         )
     )
 
@@ -218,7 +218,7 @@ with tempfile.TemporaryDirectory() as temp_dir:
                 run_id="parallel-subtask-execution-overlap",
                 output_root=temp_root / "runs-overlap",
                 artifact_root=temp_root / "artifacts-overlap",
-                resource_limits=build_limits(max_parallel_workers=2, per_worker_timeout_seconds=1.0),
+                resource_limits=build_limits(max_parallel_workers=2, per_worker_timeout_seconds=5.0),
             )
         )
     except ParallelSubtaskExecutionError as error:
@@ -236,7 +236,7 @@ with tempfile.TemporaryDirectory() as temp_dir:
         "ownership_overlap_rejected_before_execution": overlap_rejected and overlap_adapter.launch_log == [],
         "resource_limits_verified": (
             accept_gate["final_gate"]["resource_limits"]["max_parallel_workers"] == 2
-            and accept_layers["execution_layers"]["resource_limits"]["per_worker_timeout_seconds"] == 1.0
+            and accept_layers["execution_layers"]["resource_limits"]["per_worker_timeout_seconds"] == 5.0
             and accept_layers["execution_layers"]["resource_limits"]["max_log_size_bytes"] == 1024
             and accept_layers["execution_layers"]["resource_limits"]["max_artifact_size_bytes"] == 1024
         ),
