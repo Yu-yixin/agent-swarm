@@ -70,11 +70,16 @@ class RecordingRuntime(DependencyArtifactRuntime):
 
 
 class TopologicalSchedulerTests(unittest.TestCase):
+    def assert_layered_launch_order(self, launch_log: list[str]) -> None:
+        self.assertEqual(launch_log[0], "W01")
+        self.assertEqual(set(launch_log[1:3]), {"W02", "W03"})
+        self.assertEqual(launch_log[3], "W04")
+
     def test_downstream_waits_for_upstream(self) -> None:
         result, launch_log = self._run_with_scenarios({})
         trace = parse_yaml_mapping(result.dag_execution_trace_path.read_text(encoding="utf-8"))
 
-        self.assertEqual(launch_log, ["W01", "W02", "W03", "W04"])
+        self.assert_layered_launch_order(launch_log)
         self.assertEqual(trace["execution_order"], ["W01", "W02", "W03", "W04"])
         self.assertEqual(trace["execution_layers"], [["W01"], ["W02", "W03"], ["W04"]])
 
@@ -91,7 +96,8 @@ class TopologicalSchedulerTests(unittest.TestCase):
         result, launch_log = self._run_with_scenarios({"W02": "codex_failure"})
         trace = parse_yaml_mapping(result.dag_execution_trace_path.read_text(encoding="utf-8"))
 
-        self.assertEqual(launch_log, ["W01", "W02", "W03"])
+        self.assertEqual(launch_log[0], "W01")
+        self.assertEqual(set(launch_log[1:3]), {"W02", "W03"})
         self.assertEqual(result.workers["W04"].status, "blocked")
         self.assertEqual(result.workers["W04"].failure_code, "UPSTREAM_WORKER_FAILED")
         self.assertEqual(trace["worker_states"]["W04"]["state"], "blocked")

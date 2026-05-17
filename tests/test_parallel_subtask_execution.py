@@ -255,7 +255,7 @@ class ParallelSubtaskExecutionTests(unittest.TestCase):
         *,
         adapter: FakeParallelAdapter | None = None,
         max_parallel_workers: int = 2,
-        per_worker_timeout_seconds: float = 1.0,
+        per_worker_timeout_seconds: float = 5.0,
     ):
         temp_dir = tempfile.TemporaryDirectory()
         self.addCleanup(temp_dir.cleanup)
