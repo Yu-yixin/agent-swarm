@@ -71,6 +71,11 @@ class RecordingDependencyRuntime(DependencyArtifactRuntime):
 
 
 class ReplayHardeningTests(unittest.TestCase):
+    def assert_layered_launch_order(self, launch_log: list[str]) -> None:
+        self.assertEqual(launch_log[0], "W01")
+        self.assertEqual(set(launch_log[1:3]), {"W02", "W03"})
+        self.assertEqual(launch_log[3], "W04")
+
     def test_replay_invalidates_trusted_workers_when_frozen_base_ref_changes(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
@@ -122,7 +127,7 @@ class ReplayHardeningTests(unittest.TestCase):
             )
 
             self.assertTrue(replay.passed)
-            self.assertEqual(launch_log, ["W01", "W02", "W03", "W04"])
+            self.assert_layered_launch_order(launch_log)
 
             replay_trace = parse_yaml_mapping(replay.replay_execution_trace_path.read_text(encoding="utf-8"))
             self.assertEqual(replay_trace["reused_workers"], [])
@@ -181,7 +186,7 @@ class ReplayHardeningTests(unittest.TestCase):
             )
 
             self.assertTrue(replay.passed)
-            self.assertEqual(launch_log, ["W01", "W02", "W03", "W04"])
+            self.assert_layered_launch_order(launch_log)
             decision = parse_yaml_mapping(replay.recovery_decision_path.read_text(encoding="utf-8"))
             self.assertEqual(
                 decision["workers"]["W01"]["reason"],

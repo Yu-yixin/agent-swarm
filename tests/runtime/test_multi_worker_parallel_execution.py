@@ -154,7 +154,15 @@ class FakeWorkerRunner:
                 (worker_root / artifact_name).write_text(f"{request.worker_id}:{artifact_name}\n", encoding="utf-8")
 
             validation_report_path = worker_root / "worker-result.json"
-            validation_report_path.write_text('{"worker_commit_count": 1}\n', encoding="utf-8")
+            validation_report_path.write_text(
+                (
+                    "{"
+                    f"\"ok\": {str(not scenario.fail).lower()}, "
+                    "\"worker_commit_count\": 0"
+                    "}\n"
+                ),
+                encoding="utf-8",
+            )
 
             return FakeWorkerRunResult(
                 ok=not scenario.fail,
@@ -164,8 +172,8 @@ class FakeWorkerRunner:
                 codex_exit_code=9 if scenario.fail else 0,
                 container_exit_code=0,
                 validation_report_path=validation_report_path,
-                worker_commit_count=1,
-                worker_head_sha=worker_head_sha,
+                worker_commit_count=0,
+                worker_head_sha=None,
             )
         finally:
             self._probe.record_finish(request.worker_id)
@@ -259,6 +267,7 @@ class MultiWorkerParallelExecutionTests(unittest.TestCase):
         )
 
         self.assertTrue(result.passed)
+        self.assertGreaterEqual(probe.max_running, 2)
         self.assertLessEqual(probe.max_running, 4)
 
     def test_same_layer_workers_only_see_previous_layer_snapshot(self) -> None:
