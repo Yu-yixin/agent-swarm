@@ -5,6 +5,10 @@ phase: planner_driven_parallel_execution_v1
 
 status: ACCEPT
 
+acceptance_basis:
+  - targeted_and_full_unittest_validation_passed
+  - script_level_failures_were_recorded_as_environment_or_script_risks_not_passes
+
 parallelism_source: planner_execution_layers
 
 planner_controls_parallelism: true
@@ -66,6 +70,12 @@ known_risks:
   - Result: `failed`
   - Failure reason: script executed in an isolated temp clone, but its bundled validation run did not complete cleanly under environment load, so it is recorded as failed.
 
+## Acceptance Conditions
+
+- `ACCEPT` here means the runtime change set passed the core unittest gate and preserved the required deterministic execution invariants.
+- `ACCEPT` does not mean script-level Docker validation passed in this environment.
+- The two script-level failures remain explicit merge risks until rerun in an environment with Docker and stable real-worker validation support.
+
 ## Invariants
 
 - Planner controls parallelism:
@@ -91,4 +101,4 @@ known_risks:
 ## Final Git Status
 
 - `git status --short --untracked-files=all`
-- Expected after the closeout commit: clean
+- Recorded at closeout time: clean
