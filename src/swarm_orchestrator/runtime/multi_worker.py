@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from concurrent.futures import Future, ThreadPoolExecutor
+from copy import deepcopy
 from dataclasses import asdict, dataclass
 import json
 from pathlib import Path
@@ -120,7 +121,6 @@ class MultiWorkerSupervisorRunner:
     ) -> None:
         self._worker_runner_factory = worker_runner_factory or (lambda _spec: RealCodexWorkerValidationRunner())
         self._dag_validator = DependencyDagValidator()
-        self._completed_worker_summaries: dict[str, WorkerSummary] = {}
         if reactor_digest_generator is None:
             from ..reactor import ReactorDigestGenerator
 
@@ -171,11 +171,59 @@ class MultiWorkerSupervisorRunner:
                     "reason": RuntimeFailureCode.UPSTREAM_WORKER_FAILED.value,
                     "blocked_by": blocked_by,
                 }
-                recovery_state.record_blocked_worker(
+                self._record_blocked_worker_commit(
+                    recovery_state=recovery_state,
                     worker_id=worker_id,
                     failure_code=RuntimeFailureCode.UPSTREAM_WORKER_FAILED.value,
                     failure_reason=failure_reason,
                 )
+
+    def _completed_workers_snapshot(self, worker_summaries: dict[str, WorkerSummary]) -> frozenset[str]:
+        return frozenset(
+            worker_id
+            for worker_id, summary in worker_summaries.items()
+            if summary.status == "success"
+        )
+
+    def _record_blocked_worker_commit(
+        self,
+        *,
+        recovery_state: RecoveryStateStore,
+        worker_id: str,
+        failure_code: str,
+        failure_reason: str,
+    ) -> None:
+        recovery_state.record_blocked_worker(
+            worker_id=worker_id,
+            failure_code=failure_code,
+            failure_reason=failure_reason,
+        )
+
+    def _record_worker_result_commit(
+        self,
+        *,
+        recovery_state: RecoveryStateStore,
+        request: MultiWorkerSupervisorRequest,
+        spec: SupervisorWorkerSpec,
+        worker_summary: WorkerSummary,
+    ) -> None:
+        recovery_state.record_worker_result(
+            worker_id=spec.worker_id,
+            state=self._recovery_state_for_summary(worker_summary),
+            artifact_path=worker_summary.artifact_path,
+            validation_report_path=worker_summary.validation_report_path,
+            worker_head_sha=worker_summary.worker_head_sha,
+            worker_commit_count=worker_summary.worker_commit_count,
+            failure_code=worker_summary.failure_code,
+            failure_reason=worker_summary.failure_reason,
+            dependency_input_dir=worker_summary.dependency_input_dir,
+            collected_artifacts=worker_summary.collected_artifacts,
+            consumes=spec.consumes,
+            artifact_trust_state=self._artifact_trust_for_summary(worker_summary),
+            replay_compatible=worker_summary.status == "success",
+            source_run_id=request.replay_from_run_id if worker_summary.reused_from_run_id is not None else None,
+            reused_from_run_id=worker_summary.reused_from_run_id,
+        )
 
     def run(self, request: MultiWorkerSupervisorRequest) -> MultiWorkerSupervisorResult:
         request.output_root.mkdir(parents=True, exist_ok=True)
@@ -325,9 +373,10 @@ class MultiWorkerSupervisorRunner:
         execution_order: list[str] = []
         trace_states: dict[str, dict[str, Any]] = {}
         worker_summaries: dict[str, WorkerSummary] = {}
-        self._completed_worker_summaries = worker_summaries
 
         for layer_index, layer in enumerate(dag.execution_layers):
+            completed_snapshot = deepcopy(worker_summaries)
+            completed_workers_snapshot = self._completed_workers_snapshot(completed_snapshot)
             layer_summaries: dict[str, WorkerSummary] = {}
             layer_traces: dict[str, dict[str, Any]] = {}
             runnable_specs: list[SupervisorWorkerSpec] = []
@@ -337,7 +386,7 @@ class MultiWorkerSupervisorRunner:
                 blocking_dependencies = [
                     dependency_id
                     for dependency_id in spec.depends_on
-                    if worker_summaries[dependency_id].status != "success"
+                    if completed_snapshot[dependency_id].status != "success"
                 ]
                 if blocking_dependencies:
                     failure_reason = "Upstream dependency failed: " + ", ".join(blocking_dependencies)
@@ -401,6 +450,7 @@ class MultiWorkerSupervisorRunner:
                         spec=spec,
                         workers_root=workers_root,
                         artifact_bus=artifact_bus,
+                        completed_workers_snapshot=completed_workers_snapshot,
                     )
             elif layer_parallelism > 1:
                 for spec in runnable_specs:
@@ -417,6 +467,7 @@ class MultiWorkerSupervisorRunner:
                             spec=spec,
                             workers_root=workers_root,
                             artifact_bus=artifact_bus,
+                            completed_workers_snapshot=completed_workers_snapshot,
                         )
                     for spec in runnable_specs:
                         layer_summaries[spec.worker_id] = layer_futures[spec.worker_id].result()
@@ -438,29 +489,19 @@ class MultiWorkerSupervisorRunner:
                     trace_states[worker_id] = layer_traces[worker_id]
 
                 if worker_summary.status == "blocked":
-                    recovery_state.record_blocked_worker(
+                    self._record_blocked_worker_commit(
+                        recovery_state=recovery_state,
                         worker_id=worker_id,
                         failure_code=RuntimeFailureCode.UPSTREAM_WORKER_FAILED.value,
                         failure_reason=worker_summary.failure_reason or "Upstream dependency failed.",
                     )
                     continue
 
-                recovery_state.record_worker_result(
-                    worker_id=worker_id,
-                    state=self._recovery_state_for_summary(worker_summary),
-                    artifact_path=worker_summary.artifact_path,
-                    validation_report_path=worker_summary.validation_report_path,
-                    worker_head_sha=worker_summary.worker_head_sha,
-                    worker_commit_count=worker_summary.worker_commit_count,
-                    failure_code=worker_summary.failure_code,
-                    failure_reason=worker_summary.failure_reason,
-                    dependency_input_dir=worker_summary.dependency_input_dir,
-                    collected_artifacts=worker_summary.collected_artifacts,
-                    consumes=spec.consumes,
-                    artifact_trust_state=self._artifact_trust_for_summary(worker_summary),
-                    replay_compatible=worker_summary.status == "success",
-                    source_run_id=request.replay_from_run_id if worker_summary.reused_from_run_id is not None else None,
-                    reused_from_run_id=worker_summary.reused_from_run_id,
+                self._record_worker_result_commit(
+                    recovery_state=recovery_state,
+                    request=request,
+                    spec=spec,
+                    worker_summary=worker_summary,
                 )
 
             layer_failures = [
@@ -498,17 +539,14 @@ class MultiWorkerSupervisorRunner:
         spec: SupervisorWorkerSpec,
         workers_root: Path,
         artifact_bus: ArtifactBus,
+        completed_workers_snapshot: frozenset[str],
     ) -> WorkerSummary:
         dependency_input_dir: Path | None = None
         try:
             dependency_snapshot = artifact_bus.stage_dependency_inputs(
                 worker_id=spec.worker_id,
                 consumes=spec.consumes,
-                completed_workers=frozenset(
-                    worker_id
-                    for worker_id, summary in self._completed_worker_summaries.items()
-                    if summary.status == "success"
-                ),
+                completed_workers=completed_workers_snapshot,
             )
             if dependency_snapshot is not None:
                 dependency_input_dir = dependency_snapshot.input_dir
