@@ -14,6 +14,7 @@ from .dependency_dag import DependencyDagValidationError, DependencyDagValidator
 from .merge_gate import MergeAutomationController, MergeCandidate, MergeGateEvaluation
 from .replay import RecoveryPlanner, ReplayPlan, WorkerReplayDecision
 from .multi_worker import (
+    DEFAULT_SYSTEM_PARALLEL_WORKER_LIMIT,
     MultiWorkerSupervisorRequest,
     MultiWorkerSupervisorResult,
     MultiWorkerSupervisorRunner,
@@ -92,6 +93,7 @@ __all__ = [
     "DeclaredPath",
     "DependencyInputSnapshot",
     "DependencyDagValidationError",
+    "DEFAULT_SYSTEM_PARALLEL_WORKER_LIMIT",
     "DependencyDagValidator",
     "MergeAutomationController",
     "MergeCandidate",

@@ -18,6 +18,9 @@ from .supervisor_digest_gate import SupervisorDigestGateGenerator
 from .yamlish import dump_yaml
 
 
+DEFAULT_SYSTEM_PARALLEL_WORKER_LIMIT = 4
+
+
 @dataclass(slots=True)
 class MultiWorkerSupervisorRequest:
     repo_path: Path
@@ -33,6 +36,12 @@ class MultiWorkerSupervisorRequest:
     required_worker_artifacts: tuple[str, ...] = ("agent_result.yaml", "verification.yaml", "metrics.yaml")
     timeout_seconds: int = 300
     auto_merge_enabled: bool = False
+    parallel_execution: bool = True
+    system_parallel_worker_limit: int | None = None
+
+    def __post_init__(self) -> None:
+        if self.system_parallel_worker_limit is not None and self.system_parallel_worker_limit < 1:
+            raise ValueError("system_parallel_worker_limit must be at least 1 when provided.")
 
 
 @dataclass(slots=True)
@@ -121,6 +130,16 @@ class MultiWorkerSupervisorRunner:
         self._recovery_planner = recovery_planner or RecoveryPlanner()
         self._merge_automation = MergeAutomationController()
         self._frozen_base_ref: str | None = None
+
+    def _effective_system_parallel_worker_limit(self, request: MultiWorkerSupervisorRequest) -> int:
+        if not request.parallel_execution:
+            return 1
+        return request.system_parallel_worker_limit or DEFAULT_SYSTEM_PARALLEL_WORKER_LIMIT
+
+    def _layer_parallelism(self, *, request: MultiWorkerSupervisorRequest, runnable_worker_count: int) -> int:
+        if runnable_worker_count <= 0:
+            return 0
+        return min(runnable_worker_count, self._effective_system_parallel_worker_limit(request))
 
     def run(self, request: MultiWorkerSupervisorRequest) -> MultiWorkerSupervisorResult:
         request.output_root.mkdir(parents=True, exist_ok=True)
