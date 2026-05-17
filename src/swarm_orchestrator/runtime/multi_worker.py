@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 import json
 from pathlib import Path
@@ -140,6 +141,41 @@ class MultiWorkerSupervisorRunner:
         if runnable_worker_count <= 0:
             return 0
         return min(runnable_worker_count, self._effective_system_parallel_worker_limit(request))
+
+    def _block_downstream_layers(
+        self,
+        *,
+        request: MultiWorkerSupervisorRequest,
+        dag: ValidatedDependencyDag,
+        workers_by_id: dict[str, SupervisorWorkerSpec],
+        worker_summaries: dict[str, WorkerSummary],
+        trace_states: dict[str, dict[str, Any]],
+        recovery_state: RecoveryStateStore,
+        start_layer_index: int,
+        blocked_by: list[str],
+    ) -> None:
+        for layer_index in range(start_layer_index, len(dag.execution_layers)):
+            for worker_id in dag.execution_layers[layer_index]:
+                if worker_id in worker_summaries:
+                    continue
+                spec = workers_by_id[worker_id]
+                failure_reason = "Earlier execution layer failed: " + ", ".join(blocked_by)
+                worker_summaries[worker_id] = self._blocked_worker_summary(
+                    request=request,
+                    spec=spec,
+                    failure_reason=failure_reason,
+                )
+                trace_states[worker_id] = {
+                    "state": "blocked",
+                    "layer": layer_index,
+                    "reason": RuntimeFailureCode.UPSTREAM_WORKER_FAILED.value,
+                    "blocked_by": blocked_by,
+                }
+                recovery_state.record_blocked_worker(
+                    worker_id=worker_id,
+                    failure_code=RuntimeFailureCode.UPSTREAM_WORKER_FAILED.value,
+                    failure_reason=failure_reason,
+                )
 
     def run(self, request: MultiWorkerSupervisorRequest) -> MultiWorkerSupervisorResult:
         request.output_root.mkdir(parents=True, exist_ok=True)
@@ -292,6 +328,10 @@ class MultiWorkerSupervisorRunner:
         self._completed_worker_summaries = worker_summaries
 
         for layer_index, layer in enumerate(dag.execution_layers):
+            layer_summaries: dict[str, WorkerSummary] = {}
+            layer_traces: dict[str, dict[str, Any]] = {}
+            runnable_specs: list[SupervisorWorkerSpec] = []
+
             for worker_id in layer:
                 spec = workers_by_id[worker_id]
                 blocking_dependencies = [
@@ -301,22 +341,17 @@ class MultiWorkerSupervisorRunner:
                 ]
                 if blocking_dependencies:
                     failure_reason = "Upstream dependency failed: " + ", ".join(blocking_dependencies)
-                    worker_summaries[worker_id] = self._blocked_worker_summary(
+                    layer_summaries[worker_id] = self._blocked_worker_summary(
                         request=request,
                         spec=spec,
                         failure_reason=failure_reason,
                     )
-                    trace_states[worker_id] = {
+                    layer_traces[worker_id] = {
                         "state": "blocked",
                         "layer": layer_index,
                         "reason": RuntimeFailureCode.UPSTREAM_WORKER_FAILED.value,
                         "blocked_by": blocking_dependencies,
                     }
-                    recovery_state.record_blocked_worker(
-                        worker_id=worker_id,
-                        failure_code=RuntimeFailureCode.UPSTREAM_WORKER_FAILED.value,
-                        failure_reason=failure_reason,
-                    )
                     continue
 
                 if replay_plan is not None and replay_plan.can_reuse(worker_id):
@@ -334,24 +369,7 @@ class MultiWorkerSupervisorRunner:
                             failure_code=self._artifact_bus_error_code(exc),
                             failure_reason=exc.message,
                         )
-                    worker_summaries[worker_id] = worker_summary
-                    recovery_state.record_worker_result(
-                        worker_id=worker_id,
-                        state=self._recovery_state_for_summary(worker_summary),
-                        artifact_path=worker_summary.artifact_path,
-                        validation_report_path=worker_summary.validation_report_path,
-                        worker_head_sha=worker_summary.worker_head_sha,
-                        worker_commit_count=worker_summary.worker_commit_count,
-                        failure_code=worker_summary.failure_code,
-                        failure_reason=worker_summary.failure_reason,
-                        dependency_input_dir=worker_summary.dependency_input_dir,
-                        collected_artifacts=worker_summary.collected_artifacts,
-                        consumes=spec.consumes,
-                        artifact_trust_state=self._artifact_trust_for_summary(worker_summary),
-                        replay_compatible=worker_summary.status == "success",
-                        source_run_id=request.replay_from_run_id,
-                        reused_from_run_id=request.replay_from_run_id,
-                    )
+                    layer_summaries[worker_id] = worker_summary
                     trace_state: dict[str, Any] = {
                         "state": worker_summary.status,
                         "layer": layer_index,
@@ -360,28 +378,73 @@ class MultiWorkerSupervisorRunner:
                     }
                     if worker_summary.failure_code is not None:
                         trace_state["reason"] = worker_summary.failure_code
-                    trace_states[worker_id] = trace_state
+                    layer_traces[worker_id] = trace_state
                     continue
 
-                execution_order.append(worker_id)
-                recovery_state.mark_worker_running(
-                    worker_id=worker_id,
-                    dependency_input_dir=None,
-                )
-                worker_summary = self._run_worker(
-                    request=request,
-                    spec=spec,
-                    workers_root=workers_root,
-                    artifact_bus=artifact_bus,
-                )
+                runnable_specs.append(spec)
+
+            layer_parallelism = self._layer_parallelism(
+                request=request,
+                runnable_worker_count=len(runnable_specs),
+            )
+            layer_futures: dict[str, Future[WorkerSummary]] = {}
+
+            if layer_parallelism == 1:
+                for spec in runnable_specs:
+                    execution_order.append(spec.worker_id)
+                    recovery_state.mark_worker_running(
+                        worker_id=spec.worker_id,
+                        dependency_input_dir=None,
+                    )
+                    layer_summaries[spec.worker_id] = self._run_worker(
+                        request=request,
+                        spec=spec,
+                        workers_root=workers_root,
+                        artifact_bus=artifact_bus,
+                    )
+            elif layer_parallelism > 1:
+                for spec in runnable_specs:
+                    execution_order.append(spec.worker_id)
+                    recovery_state.mark_worker_running(
+                        worker_id=spec.worker_id,
+                        dependency_input_dir=None,
+                    )
+                with ThreadPoolExecutor(max_workers=layer_parallelism) as executor:
+                    for spec in runnable_specs:
+                        layer_futures[spec.worker_id] = executor.submit(
+                            self._run_worker,
+                            request=request,
+                            spec=spec,
+                            workers_root=workers_root,
+                            artifact_bus=artifact_bus,
+                        )
+                    for spec in runnable_specs:
+                        layer_summaries[spec.worker_id] = layer_futures[spec.worker_id].result()
+
+            for worker_id in layer:
+                spec = workers_by_id[worker_id]
+                worker_summary = layer_summaries[worker_id]
                 worker_summaries[worker_id] = worker_summary
-                trace_state: dict[str, Any] = {
-                    "state": worker_summary.status,
-                    "layer": layer_index,
-                }
-                if worker_summary.failure_code is not None:
-                    trace_state["reason"] = worker_summary.failure_code
-                trace_states[worker_id] = trace_state
+
+                if worker_id not in layer_traces:
+                    trace_state = {
+                        "state": worker_summary.status,
+                        "layer": layer_index,
+                    }
+                    if worker_summary.failure_code is not None:
+                        trace_state["reason"] = worker_summary.failure_code
+                    trace_states[worker_id] = trace_state
+                else:
+                    trace_states[worker_id] = layer_traces[worker_id]
+
+                if worker_summary.status == "blocked":
+                    recovery_state.record_blocked_worker(
+                        worker_id=worker_id,
+                        failure_code=RuntimeFailureCode.UPSTREAM_WORKER_FAILED.value,
+                        failure_reason=worker_summary.failure_reason or "Upstream dependency failed.",
+                    )
+                    continue
+
                 recovery_state.record_worker_result(
                     worker_id=worker_id,
                     state=self._recovery_state_for_summary(worker_summary),
@@ -396,7 +459,27 @@ class MultiWorkerSupervisorRunner:
                     consumes=spec.consumes,
                     artifact_trust_state=self._artifact_trust_for_summary(worker_summary),
                     replay_compatible=worker_summary.status == "success",
+                    source_run_id=request.replay_from_run_id if worker_summary.reused_from_run_id is not None else None,
+                    reused_from_run_id=worker_summary.reused_from_run_id,
                 )
+
+            layer_failures = [
+                worker_id
+                for worker_id in layer
+                if worker_summaries[worker_id].status != "success"
+            ]
+            if layer_failures:
+                self._block_downstream_layers(
+                    request=request,
+                    dag=dag,
+                    workers_by_id=workers_by_id,
+                    worker_summaries=worker_summaries,
+                    trace_states=trace_states,
+                    recovery_state=recovery_state,
+                    start_layer_index=layer_index + 1,
+                    blocked_by=layer_failures,
+                )
+                break
 
         trace_payload = {
             "run_id": request.run_id,
