@@ -48,3 +48,13 @@ rollback:
   - Result: `passed`
 - Post-merge validation:
   - Not run because no merge commit was created.
+
+## Final Reconciliation
+
+```yaml
+final_reconciliation:
+  superseded_by: parallel_execution_v1_release_closeout.md
+  final_release_status: ACCEPT
+  release_tag: parallel-execution-v1
+  release_commit: b4a83c3b09860175a74566ded75cb816b006d999
+```

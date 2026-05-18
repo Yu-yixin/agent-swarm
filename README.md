@@ -7,6 +7,18 @@ Repository and engineering start governance live in [GOVERNANCE.md](GOVERNANCE.m
 Docker-based real Codex runtime setup is documented in [docs/runtime/codex_docker_runtime.md](docs/runtime/codex_docker_runtime.md).
 The minimal image scaffold for that runtime lives in [docker/codex-runtime](docker/codex-runtime/README.md).
 
+## Runtime Release Status
+
+`parallel-execution-v1` is the current released runtime baseline.
+
+- Release tag: `parallel-execution-v1`
+- Release commit: `b4a83c3b09860175a74566ded75cb816b006d999`
+- Primary branch: `main`
+- Canonical release closeout: [reports/runtime/parallel_execution_v1_release_closeout.md](reports/runtime/parallel_execution_v1_release_closeout.md)
+- Canonical validation matrix: [reports/runtime/recovery_validation_matrix.yaml](reports/runtime/recovery_validation_matrix.yaml)
+
+The released baseline includes deterministic planner-driven same-layer parallel execution, Docker-backed dependency DAG validation, and repeated failure-recovery validation with suite-order isolation hardening.
+
 ## Included
 
 - Standardized worker task entry artifacts
@@ -27,7 +39,8 @@ Create a run spec:
   "run_id": "demo-run",
   "repo_path": "/absolute/path/to/repo",
   "base_branch": "main",
-  "max_parallel_workers": 2,
+  "parallel_execution": true,
+  "system_parallel_worker_limit": 4,
   "workers": [
     {
       "task_id": "worker-a",
@@ -65,3 +78,4 @@ Artifacts are written to `.swarm-runs/<run_id>/` by default:
 
 - Real Codex execution is intentionally configuration-driven. The v1 foundation ships with a `CodexWorkerAdapter` abstraction and dry-run planning support, but non-dry-run Codex launches require an explicit command template matching your local Codex CLI contract.
 - Git repo checks are enforced by default. The orchestrator validates repository cleanliness, base branch existence, worker dependency graph validity, and deterministic branch/worktree naming before launching work.
+- Same-layer worker parallelism is planner-driven. `parallel_execution=true` enables concurrent execution within a planner-approved layer, while `system_parallel_worker_limit` remains a safety cap rather than a planning input.

@@ -118,6 +118,16 @@ rollback_plan:
   - Result: `failed_with_exact_recorded_reason`
   - Exact failure reason: its embedded `python3 -m unittest discover -s tests -v` run failed with `test_executor_accepts_safe_parallel_groups` at [test_planner_parallelism.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/tests/test_planner_parallelism.py:97).
 
+## Final Reconciliation
+
+```yaml
+final_reconciliation:
+  superseded_by: parallel_execution_v1_release_closeout.md
+  final_release_status: ACCEPT
+  release_tag: parallel-execution-v1
+  release_commit: b4a83c3b09860175a74566ded75cb816b006d999
+```
+
 ## Merge Decision
 
 - `REJECT`

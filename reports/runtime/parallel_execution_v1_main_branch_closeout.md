@@ -19,7 +19,8 @@ validation:
 
 git_status_clean: true
 
-release_tag: not_created
+historical_release_gate:
+  release_tag_at_time: not_created
 
 rollback:
   merge_revert: git revert -m 1 61b901016dc849ed32fabd5acd2aea5ee90b4e6b
@@ -32,3 +33,9 @@ repository_governance:
   primary_branch_exists: true
   validated_primary_branch: main
   remote_exists: false
+
+final_reconciliation:
+  superseded_by: parallel_execution_v1_release_closeout.md
+  final_release_status: ACCEPT
+  release_tag: parallel-execution-v1
+  release_commit: b4a83c3b09860175a74566ded75cb816b006d999
