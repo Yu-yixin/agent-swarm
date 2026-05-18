@@ -36,6 +36,7 @@ class RuntimeFreezeTests(unittest.TestCase):
                     final_gate_path=root / "reports" / "runtime" / "final_gate.yaml",
                     run_id="runtime_freeze_validation",
                     workers=build_worker_specs(),
+                    parallel_execution=False,
                 )
             )
 

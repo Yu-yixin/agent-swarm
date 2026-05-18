@@ -130,6 +130,7 @@ class ReactorDigestTests(unittest.TestCase):
                     final_gate_path=root / "reports" / "runtime" / "final_gate.yaml",
                     run_id="reactor_digest_validation",
                     workers=build_worker_specs(),
+                    parallel_execution=False,
                 )
             )
             return parse_yaml_mapping(result.reactor_digest_path.read_text(encoding="utf-8"))
