@@ -1,0 +1,133 @@
+project:
+  name: missing-cognition-note-fill-v1
+  branch: feat/missing-cognition-note-fill-v1
+  generated_on: 2026-05-18
+
+scan_summary:
+  policy_basis:
+    - agent-swarm-cognition/GOVERNANCE/未解析节点治理协议.md
+    - agent-swarm-cognition/NOTE_CONTRACTS.md
+  intent: 把容易被误当成 cognition node 的 source families 固定为 non-graph references。
+
+category_definitions:
+  - runtime_source_reference
+  - contract_reference
+  - release_artifact
+  - repository_release_pointer
+  - runtime_artifact_path
+
+entries:
+  - target: src/*
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure
+      - agent-swarm-cognition/GOVERNANCE
+    category: runtime_source_reference
+    graph_eligible: false
+    note_exists: false
+    fill_required: false
+    priority: P0
+    reason: 运行时代码实现路径只允许作为 plain source reference，不允许 graph 化。
+
+  - target: docs/runtime/*
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure
+      - agent-swarm-cognition/GOVERNANCE
+    category: contract_reference
+    graph_eligible: false
+    note_exists: false
+    fill_required: false
+    priority: P0
+    reason: runtime contract / release contract 是事实来源，不是 cognition node。
+
+  - target: reports/runtime/*
+    referenced_by:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+      - agent-swarm-cognition/current-system-structure/00-baseline/当前运行时基线.md
+    category: release_artifact
+    graph_eligible: false
+    note_exists: false
+    fill_required: false
+    priority: P0
+    reason: runtime reports 与 release artifacts 只承担 truth source / reconciliation 角色，不应镜像进 cognition graph。
+
+  - target: README.md
+    referenced_by:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+      - agent-swarm-cognition/current-system-structure/00-baseline/当前运行时基线.md
+    category: repository_release_pointer
+    graph_eligible: false
+    note_exists: false
+    fill_required: false
+    priority: P1
+    reason: 仓库级发布指针是 baseline truth source，不是独立 cognition node。
+
+  - target: .artifacts/<run_id>/*
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+    category: runtime_artifact_path
+    graph_eligible: false
+    note_exists: false
+    fill_required: false
+    priority: P1
+    reason: 这是运行时输出目录与 artifact path family，只能作为路径说明，不得以 path 本身建 graph node。
+
+  - target: supervisor_digest.yaml
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+    category: runtime_artifact_path
+    graph_eligible: false
+    note_exists: false
+    fill_required: false
+    priority: P1
+    reason: 高频运行时工件输入，但当前 ontology 没有把该 artifact 单独固化为 cognition node，应保持为 non-graph reference。
+
+  - target: merge_gate.yaml / auto_merge_result.yaml
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/合并闸门.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+    category: runtime_artifact_path
+    graph_eligible: false
+    note_exists: false
+    fill_required: false
+    priority: P1
+    reason: 这两份文件的语义已由“合并闸门 / 最终闸门”承担，artifact 文件本身不应再单独 graph 化。
+
+  - target: replay_execution_trace.yaml
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+    category: runtime_artifact_path
+    graph_eligible: false
+    note_exists: false
+    fill_required: false
+    priority: P2
+    reason: 这是运行期追踪文件，不在当前 ontology artifact 列表中，当前应保持为 plain runtime artifact reference。
+
+  - target: docs/runtime/reactor_contract.md
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+    category: contract_reference
+    graph_eligible: false
+    note_exists: false
+    fill_required: false
+    priority: P1
+    reason: 反应器契约是 external runtime contract source；允许支撑 note，但不允许自身 graph 化。
+
+  - target: reports/runtime/parallel_execution_release_reconciliation.md
+    referenced_by:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+      - agent-swarm-cognition/current-system-structure/00-baseline/当前运行时基线.md
+    category: release_artifact
+    graph_eligible: false
+    note_exists: false
+    fill_required: false
+    priority: P1
+    reason: 这是 reconciliation truth source，不是 review cognition node 或 runtime cognition abstraction。
+
+verification:
+  every_dark_node_classified: YES
+  no_runtime_source_marked_fill_required: YES
+  no_unknown_category: YES
