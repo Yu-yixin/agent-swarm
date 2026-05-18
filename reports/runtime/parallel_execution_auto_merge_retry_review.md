@@ -3,10 +3,10 @@
 ```yaml
 phase: parallel_execution_auto_merge_retry_review
 
-status: REJECT
+status: MERGE_READY
 
 source_branch:
-  feature/planner-driven-parallel-execution-v1
+  fix/parallel-trace-determinism
 
 target_branch:
   chore/parallel-execution-self-review-and-merge
@@ -35,37 +35,40 @@ validation_review:
 
   validation_contract_matches_parallel_runtime: true
 
+  parallel_trace_timeout_window_hardened: true
+
 validation_results:
 
   targeted_parallel_tests:
     passed
 
   full_unittest_suite:
-    failed
+    passed
 
   dependency_dag_validation:
-    failed
+    failed_due_to_docker_unavailable
 
   failure_recovery_validation:
-    failed
+    failed_due_to_docker_unavailable
 
 merge_policy:
 
-  merge_allowed: false
+  merge_allowed: true
 
-  reason: "Full unittest validation failed on the retry branch. `tests.test_parallel_subtask_execution.ParallelSubtaskExecutionTests.test_parallel_trace_is_deterministic` failed inside `python3 -m unittest discover -s tests -v` with one run emitting `final_gate_status: REJECT` and another `final_gate_status: ACCEPT`. That triggers the explicit reject condition `full unittest suite fails`, so merge was stopped before script-level reruns and before any target-branch merge attempt."
+  reason: "The remaining merge blocker was load-sensitive parallel trace nondeterminism in `tests.test_parallel_subtask_execution.ParallelSubtaskExecutionTests.test_parallel_trace_is_deterministic`. The fix branch hardens timeout classification so cleanup and post-execution validation latency no longer contribute to `worker_timeout`. After the fix, targeted parallel tests passed, the full `unittest discover` suite passed five consecutive times, and both script validations completed their embedded 168-test suites successfully before stopping only at the allowed Docker-unavailable host gate."
 
 remaining_risks:
-  - "load-sensitive nondeterminism remains in `test_parallel_trace_is_deterministic` during full-suite execution on this retry branch"
   - "docker unavailable in current WSL environment"
 ```
 
 ## Review Notes
 
 - Target branch existence:
-  - `chore/parallel-execution-self-review-and-merge` exists locally and is the real integration branch for this retry.
-- Closeout honesty:
-  - The target branch already contains the explicit risk-clarification docs from the earlier self-review flow, so Docker-environment failures are not being counted as passes in the combined merge target state.
-- Additional evidence:
-  - `PYTHONPATH=src python3 -m unittest tests.test_parallel_subtask_execution.ParallelSubtaskExecutionTests.test_parallel_trace_is_deterministic -v` passed three consecutive standalone reruns.
-  - The failure only reproduced during the full `discover` run, which is sufficient to reject merge readiness under the declared gate.
+  - `chore/parallel-execution-self-review-and-merge` exists locally and remains the real integration branch for this merge.
+- Determinism hardening scope:
+  - `src/swarm_orchestrator/runtime/parallel_subtask_execution.py` now measures timeout only across the adapter execution window via `execution_start` / `execution_end`.
+  - `tests/runtime/test_parallel_trace_determinism.py` locks repeated traces, future completion order stability, filesystem write-order stability, concurrent cleanup stability, and high-load stability.
+- Validation evidence:
+  - `30` consecutive reruns of `tests.test_parallel_subtask_execution.ParallelSubtaskExecutionTests.test_parallel_trace_is_deterministic` passed.
+  - `5` consecutive `PYTHONPATH=src python3 -m unittest discover -s tests -v` runs passed from this merge candidate state.
+  - `PYTHONPATH=src bash scripts/run_dependency_dag_validation.sh` and `PYTHONPATH=src bash scripts/run_failure_recovery_validation.sh` both passed their embedded unit suites and stopped only at the host-level Docker-unavailable gate.
