@@ -1,0 +1,53 @@
+project:
+  name: planner-driven-cognition-fill-v1
+  generated_at: "2026-05-18T22:38:42+00:00"
+executed_batches:
+  -
+    batch_id: batch-01
+    started_at: "2026-05-18T22:38:12+00:00"
+    finished_at: "2026-05-18T22:38:27+00:00"
+    status: success
+    planner_source: reports/cognition/auto_note_plan.yaml
+    selected_notes:
+      - 工作树隔离不变量
+      - 确定性失败码不变量
+    created_notes:
+      - 工作树隔离不变量
+      - 确定性失败码不变量
+    governance_validator:
+      required: true
+      passed: true
+      command: agent-swarm-cognition/scripts/validate_unresolved_node_governance.sh
+    graph_regression:
+      no_runtime_graph_pollution: true
+      graph_delta_is_explainable: true
+      graph_density_growth_is_controlled: true
+    replanning:
+      occurred: true
+      remaining_targets: 1
+      remaining_batches: 1
+  -
+    batch_id: batch-01
+    started_at: "2026-05-18T22:38:28+00:00"
+    finished_at: "2026-05-18T22:38:42+00:00"
+    status: success
+    planner_source: reports/cognition/auto_note_plan.yaml
+    selected_notes:
+      - 恢复规划器
+    created_notes:
+      - 恢复规划器
+    governance_validator:
+      required: true
+      passed: true
+      command: agent-swarm-cognition/scripts/validate_unresolved_node_governance.sh
+    graph_regression:
+      no_runtime_graph_pollution: true
+      graph_delta_is_explainable: true
+      graph_density_growth_is_controlled: true
+    replanning:
+      occurred: true
+      remaining_targets: 0
+      remaining_batches: 0
+batch_count: 2
+completed: true
+remaining_batches: 0

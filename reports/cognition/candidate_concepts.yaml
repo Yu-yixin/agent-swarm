@@ -9,9 +9,9 @@ scan_targets:
   - reports/cognition/missing_note_inventory.yaml
   - reports/cognition/non_graph_source_inventory.yaml
 summary:
-  candidate_count: 116
-  existing_note_count: 53
-  non_concept_count: 55
+  candidate_count: 118
+  existing_note_count: 56
+  non_concept_count: 57
 candidates:
   -
     name: .artifacts/<run_id>/*
@@ -249,6 +249,7 @@ candidates:
       - 工件血缘
       - 工作者校验到最终闸门失效链
       - 恢复决策
+      - 恢复规划器
       - 运行时事件集成
       - 运行时变更分类
       - 重放恢复流
@@ -256,6 +257,7 @@ candidates:
       - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
       - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
@@ -349,6 +351,16 @@ candidates:
     graph_eligible: false
     confidence: low
   -
+    name: docs/runtime/artifact_contract.md
+    referenced_by:
+      - 确定性失败码不变量
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
+    inferred_category: contract_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
     name: docs/runtime/artifact_trust_contract.md
     referenced_by:
       - 认知失真检测
@@ -368,8 +380,10 @@ candidates:
     name: docs/runtime/container_path_mapping.md
     referenced_by:
       - 工作树管理器
+      - 工作树隔离不变量
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作树管理器.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
     inferred_category: contract_reference
     existing_note: false
     graph_eligible: false
@@ -401,6 +415,7 @@ candidates:
       - 工作者校验到最终闸门失效链
       - 工作者状态
       - 恢复决策
+      - 恢复规划器
       - 治理评审产物
       - 认知失真检测
       - 认知强制钩子
@@ -424,6 +439,7 @@ candidates:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
@@ -495,6 +511,7 @@ candidates:
     referenced_by:
       - 多工作者执行流
       - 多工作者监督器
+      - 工作树隔离不变量
       - 工作者
       - 认知失真检测
       - 运行时变更分类
@@ -504,6 +521,7 @@ candidates:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
     inferred_category: contract_reference
     existing_note: false
     graph_eligible: false
@@ -530,6 +548,7 @@ candidates:
       - 工件血缘
       - 工作者状态
       - 恢复决策
+      - 恢复规划器
       - 最终闸门
       - 治理评审产物
       - 认知失真检测
@@ -548,6 +567,7 @@ candidates:
       - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
       - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
       - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
@@ -563,9 +583,11 @@ candidates:
   -
     name: docs/runtime/runtime_contract.md
     referenced_by:
+      - 工作树隔离不变量
       - 工作者
       - 工作者校验到最终闸门
       - 治理评审产物
+      - 确定性失败码不变量
       - 认知失真检测
       - 认知强制钩子
       - 认知更新协议
@@ -582,6 +604,8 @@ candidates:
       - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
     inferred_category: contract_reference
     existing_note: false
     graph_eligible: false
@@ -590,7 +614,9 @@ candidates:
     name: docs/runtime/supervisor_artifact_contract.md
     referenced_by:
       - 最终闸门
+      - 确定性失败码不变量
     source_locations:
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
     inferred_category: contract_reference
     existing_note: false
@@ -627,6 +653,7 @@ candidates:
       - 工作者校验到最终闸门
       - 工作者校验到最终闸门失效链
       - 最终闸门
+      - 确定性失败码不变量
       - 运行时事故映射
     source_locations:
       - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
@@ -634,6 +661,7 @@ candidates:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
       - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
     inferred_category: runtime_artifact_path
@@ -695,6 +723,7 @@ candidates:
       - 合并失败映射
       - 多工作者监督器
       - 恢复决策
+      - 恢复规划器
       - 最终闸门
       - 运行时事件集成
       - 运行时事故映射
@@ -704,6 +733,7 @@ candidates:
       - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
       - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
@@ -718,12 +748,14 @@ candidates:
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
       - 多工作者监督器
+      - 恢复规划器
       - 最终闸门
       - 运行时事件集成
       - 重放恢复流
     source_locations:
       - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
       - reports/cognition/non_graph_source_inventory.yaml
@@ -863,11 +895,13 @@ candidates:
       - 多工作者执行流
       - 多工作者监督器
       - 恢复决策
+      - 恢复规划器
       - 运行状态
       - 重放恢复流
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/合并闸门.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
@@ -966,16 +1000,20 @@ candidates:
       - 失效链索引
       - 工作者
       - 工作者校验到最终闸门失效链
+      - 恢复规划器
+      - 确定性失败码不变量
       - 运行时信任地图
       - 运行时层级地图
       - 重放恢复流
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
       - agent-swarm-cognition/current-system-structure/失效链索引.md
       - agent-swarm-cognition/current-system-structure/运行时信任地图.md
@@ -985,10 +1023,22 @@ candidates:
     graph_eligible: false
     confidence: low
   -
+    name: src/swarm_orchestrator/runtime/real_worker.py
+    referenced_by:
+      - 工作树隔离不变量
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
+    inferred_category: runtime_source_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
     name: src/swarm_orchestrator/runtime/replay/planner.py
     referenced_by:
       - 恢复决策
+      - 恢复规划器
     source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
     inferred_category: runtime_source_reference
     existing_note: false
@@ -999,9 +1049,11 @@ candidates:
     referenced_by:
       - 工作者校验到最终闸门
       - 工作者校验到最终闸门失效链
+      - 确定性失败码不变量
       - 运行时信任地图
     source_locations:
       - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
       - agent-swarm-cognition/current-system-structure/运行时信任地图.md
     inferred_category: runtime_source_reference
@@ -1018,10 +1070,12 @@ candidates:
       - 工作者
       - 工作者状态
       - 恢复决策
+      - 恢复规划器
       - 运行状态
       - 重放恢复流
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
@@ -1054,12 +1108,14 @@ candidates:
     name: src/swarm_orchestrator/worktree.py
     referenced_by:
       - 工作树管理器
+      - 工作树隔离不变量
       - 干净仓库状态不变量
       - 当前基线
       - 运行时层级地图
     source_locations:
       - agent-swarm-cognition/CURRENT_BASELINE.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作树管理器.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/干净仓库状态不变量.md
       - agent-swarm-cognition/current-system-structure/运行时层级地图.md
     inferred_category: runtime_source_reference
@@ -1076,10 +1132,12 @@ candidates:
       - 工作者校验到最终闸门
       - 工作者校验到最终闸门失效链
       - 最终闸门
+      - 确定性失败码不变量
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
       - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
       - reports/cognition/non_graph_source_inventory.yaml
@@ -1110,6 +1168,8 @@ candidates:
       - 工作者校验到最终闸门失效链
       - 工作者状态
       - 恢复决策
+      - 恢复规划器
+      - 确定性失败码不变量
       - 运行时事件集成
       - 运行时事故映射
       - 重放恢复流
@@ -1120,8 +1180,10 @@ candidates:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/合并闸门.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
       - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
@@ -1136,10 +1198,14 @@ candidates:
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
       - 工件血缘
+      - 工作树隔离不变量
+      - 确定性失败码不变量
       - 重放恢复流
     source_locations:
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
       - reports/cognition/missing_note_inventory.yaml
     inferred_category: invariant
@@ -1152,6 +1218,8 @@ candidates:
       - 仅可信工件不变量
       - 合并失败映射
       - 失效链索引
+      - 工作树隔离不变量
+      - 确定性失败码不变量
       - 运行时事故映射
       - 运行时层级地图
     source_locations:
@@ -1159,6 +1227,8 @@ candidates:
       - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/失效链索引.md
       - agent-swarm-cognition/current-system-structure/运行时层级地图.md
     inferred_category: invariant
@@ -1195,11 +1265,13 @@ candidates:
       - 工件总线
       - 工作者
       - 工作者校验到最终闸门
+      - 恢复规划器
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
       - reports/cognition/missing_note_inventory.yaml
     inferred_category: entity
@@ -1312,14 +1384,20 @@ candidates:
     name: 多工作者监督器
     referenced_by:
       - 反应器
+      - 工作树隔离不变量
       - 工作者
       - 工作者状态
+      - 恢复规划器
       - 最终闸门
+      - 确定性失败码不变量
       - 运行时层级地图
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
       - agent-swarm-cognition/current-system-structure/运行时层级地图.md
@@ -1369,9 +1447,11 @@ candidates:
       - 工作者
       - 工作者状态
       - 恢复决策
+      - 恢复规划器
       - 运行时信任地图
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
@@ -1385,9 +1465,11 @@ candidates:
   -
     name: 工作树管理器
     referenced_by:
+      - 工作树隔离不变量
       - 运行时层级地图
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作树管理器.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
       - agent-swarm-cognition/current-system-structure/运行时层级地图.md
     inferred_category: entity
     existing_note: true
@@ -1400,9 +1482,10 @@ candidates:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作树管理器.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/干净仓库状态不变量.md
     source_locations:
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
       - reports/cognition/missing_note_inventory.yaml
-    inferred_category: governance_concept
-    existing_note: false
+    inferred_category: invariant
+    existing_note: true
     graph_eligible: true
     confidence: high
   -
@@ -1416,14 +1499,20 @@ candidates:
       - 反应器
       - 多工作者监督器
       - 工件总线
+      - 工作树隔离不变量
       - 工作者校验到最终闸门
+      - 恢复规划器
+      - 确定性失败码不变量
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - reports/cognition/missing_note_inventory.yaml
     inferred_category: entity
     existing_note: true
@@ -1459,6 +1548,7 @@ candidates:
       - 反应器
       - 合并失败映射
       - 失效链索引
+      - 确定性失败码不变量
       - 认知失真检测
       - 认知强制钩子
       - 运行时事故映射
@@ -1469,6 +1559,7 @@ candidates:
       - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
       - agent-swarm-cognition/current-system-structure/失效链索引.md
     inferred_category: impact
@@ -1487,14 +1578,18 @@ candidates:
       - 工件总线
       - 工作者
       - 恢复决策
+      - 恢复规划器
+      - 确定性失败码不变量
       - 重放恢复流
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
       - reports/cognition/missing_note_inventory.yaml
@@ -1506,9 +1601,11 @@ candidates:
     name: 干净仓库状态不变量
     referenced_by:
       - 仅可信工件不变量
+      - 工作树隔离不变量
       - 运行时层级地图
     source_locations:
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/干净仓库状态不变量.md
       - agent-swarm-cognition/current-system-structure/运行时层级地图.md
     inferred_category: invariant
@@ -1587,10 +1684,12 @@ candidates:
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
       - 仅可信工件不变量
       - 多工作者监督器
+      - 恢复规划器
       - 最终闸门
       - 重放恢复流
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
@@ -1606,9 +1705,10 @@ candidates:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
     source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - reports/cognition/missing_note_inventory.yaml
-    inferred_category: architecture_cognition
-    existing_note: false
+    inferred_category: entity
+    existing_note: true
     graph_eligible: true
     confidence: high
   -
@@ -1634,11 +1734,13 @@ candidates:
       - 多工作者执行流
       - 多工作者监督器
       - 恢复决策
+      - 确定性失败码不变量
       - 运行时信任地图
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
       - agent-swarm-cognition/current-system-structure/运行时信任地图.md
@@ -1774,9 +1876,10 @@ candidates:
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
       - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
     source_locations:
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - reports/cognition/missing_note_inventory.yaml
-    inferred_category: governance_concept
-    existing_note: false
+    inferred_category: invariant
+    existing_note: true
     graph_eligible: true
     confidence: high
   -
@@ -2087,10 +2190,12 @@ candidates:
       - 工作者
       - 工作者状态
       - 恢复决策
+      - 恢复规划器
       - 运行时事故映射
     source_locations:
       - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md

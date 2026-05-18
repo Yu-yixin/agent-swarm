@@ -1,0 +1,38 @@
+{
+  "project": {
+    "name": "planner-driven-cognition-fill-v1",
+    "generated_at": "2026-05-18T22:41:28+00:00"
+  },
+  "baseline": {
+    "graph_node_count": 56,
+    "graph_edge_count": 724,
+    "dark_node_count": 0,
+    "graph_density": 12.9286
+  },
+  "current": {
+    "graph_node_count": 56,
+    "graph_edge_count": 724,
+    "dark_node_count": 0,
+    "graph_density": 12.9286
+  },
+  "delta": {
+    "graph_node_delta": 0,
+    "graph_edge_delta": 0,
+    "dark_node_delta": 0,
+    "graph_density_change": 0.0,
+    "new_graph_nodes": [],
+    "new_runtime_source_nodes": [],
+    "duplicate_concepts": [],
+    "orphan_navigation_targets": []
+  },
+  "verification": {
+    "no_runtime_graph_pollution": true,
+    "graph_delta_is_explainable": true,
+    "graph_density_growth_is_controlled": true
+  },
+  "hard_fail": {
+    "runtime_source_appears_in_graph": false,
+    "unresolved_dark_nodes_increase_unexpectedly": false,
+    "duplicate_cognition_nodes_detected": false
+  }
+}

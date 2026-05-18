@@ -205,6 +205,87 @@ entries:
     priority_score: 0.7137
     priority_level: P1
   -
+    name: 工作者
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/合并闸门.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
+      - 仅可信工件不变量
+      - 反应器
+      - 多工作者监督器
+      - 工件总线
+      - 工作树隔离不变量
+      - 工作者校验到最终闸门
+      - 恢复规划器
+      - 确定性失败码不变量
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
+      - reports/cognition/missing_note_inventory.yaml
+    inferred_category: entity
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+    classification: create_note
+    reason: Existing graph-visible cognition note is preserved as an allowed graph node.
+    score_components:
+      referenced_by_count: 0.7059
+      governance_importance: 0.8
+      graph_centrality: 0.5556
+      unresolved_impact: 0.0
+      ambiguity_penalty: 0.0
+    priority_score: 0.5629
+    priority_level: P1
+  -
+    name: 工作者状态
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - 仅可信工件不变量
+      - 多工作者执行流
+      - 多工作者监督器
+      - 工件总线
+      - 工作者
+      - 恢复决策
+      - 恢复规划器
+      - 确定性失败码不变量
+      - 重放恢复流
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+      - reports/cognition/missing_note_inventory.yaml
+    inferred_category: artifact
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+    classification: create_note
+    reason: Existing graph-visible cognition note is preserved as an allowed graph node.
+    score_components:
+      referenced_by_count: 0.7059
+      governance_importance: 0.7
+      graph_centrality: 0.6111
+      unresolved_impact: 0.0
+      ambiguity_penalty: 0.0
+    priority_score: 0.544
+    priority_level: P2
+  -
     name: 规范运行时入口
     referenced_by:
       - 发布对齐协议
@@ -240,6 +321,39 @@ entries:
     priority_score: 0.5412
     priority_level: P2
   -
+    name: 冻结基线引用不变量
+    referenced_by:
+      - 仅可信工件不变量
+      - 合并失败映射
+      - 失效链索引
+      - 工作树隔离不变量
+      - 确定性失败码不变量
+      - 运行时事故映射
+      - 运行时层级地图
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
+      - agent-swarm-cognition/current-system-structure/失效链索引.md
+      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+    inferred_category: invariant
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+    classification: create_note
+    reason: Existing graph-visible cognition note is preserved as an allowed graph node.
+    score_components:
+      referenced_by_count: 0.4118
+      governance_importance: 1.0
+      graph_centrality: 0.4444
+      unresolved_impact: 0.0
+      ambiguity_penalty: 0.0
+    priority_score: 0.5124
+    priority_level: P2
+  -
     name: 运行时事件集成
     referenced_by:
       - 分类权威收敛
@@ -273,41 +387,35 @@ entries:
     priority_score: 0.5124
     priority_level: P2
   -
-    name: 工作者状态
+    name: 仅可信工件不变量
     referenced_by:
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
-      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
-      - 仅可信工件不变量
-      - 多工作者执行流
-      - 多工作者监督器
-      - 工件总线
-      - 工作者
-      - 恢复决策
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+      - 工件血缘
+      - 工作树隔离不变量
+      - 确定性失败码不变量
       - 重放恢复流
     source_locations:
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
-      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
-      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
-      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
       - reports/cognition/missing_note_inventory.yaml
-    inferred_category: artifact
+    inferred_category: invariant
     existing_note: true
     graph_eligible: true
     confidence: high
     classification: create_note
     reason: Existing graph-visible cognition note is preserved as an allowed graph node.
     score_components:
-      referenced_by_count: 0.5882
-      governance_importance: 0.7
-      graph_centrality: 0.5
+      referenced_by_count: 0.4118
+      governance_importance: 1.0
+      graph_centrality: 0.3333
       unresolved_impact: 0.0
       ambiguity_penalty: 0.0
-    priority_score: 0.4865
+    priority_score: 0.4902
     priority_level: P2
   -
     name: 发布对齐协议
@@ -403,24 +511,59 @@ entries:
     priority_score: 0.4837
     priority_level: P2
   -
-    name: 工作者
+    name: 多工作者监督器
     referenced_by:
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/合并闸门.md
-      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
-      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
-      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
-      - 仅可信工件不变量
       - 反应器
+      - 工作树隔离不变量
+      - 工作者
+      - 工作者状态
+      - 恢复规划器
+      - 最终闸门
+      - 确定性失败码不变量
+      - 运行时层级地图
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+    inferred_category: entity
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+    classification: create_note
+    reason: Existing graph-visible cognition note is preserved as an allowed graph node.
+    score_components:
+      referenced_by_count: 0.4706
+      governance_importance: 0.8
+      graph_centrality: 0.5
+      unresolved_impact: 0.0
+      ambiguity_penalty: 0.0
+    priority_score: 0.4812
+    priority_level: P2
+  -
+    name: 反应器
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
       - 多工作者监督器
       - 工件总线
+      - 工作者
       - 工作者校验到最终闸门
+      - 恢复规划器
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
-      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
       - reports/cognition/missing_note_inventory.yaml
     inferred_category: entity
     existing_note: true
@@ -437,77 +580,39 @@ entries:
     priority_score: 0.4766
     priority_level: P2
   -
-    name: 工作树隔离不变量
+    name: 最终闸门
     referenced_by:
-      - agent-swarm-cognition/WORKSPACE_ISOLATION.md
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作树管理器.md
-      - agent-swarm-cognition/current-system-structure/03-governance-invariants/干净仓库状态不变量.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
+      - 反应器
+      - 多工作者执行流
+      - 多工作者监督器
+      - 恢复决策
+      - 确定性失败码不变量
+      - 运行时信任地图
     source_locations:
-      - reports/cognition/missing_note_inventory.yaml
-    inferred_category: governance_concept
-    existing_note: false
-    graph_eligible: true
-    confidence: high
-    classification: create_note
-    reason: Inventory marks this as a stable long-term cognition concept with graph value.
-    score_components:
-      referenced_by_count: 0.1765
-      governance_importance: 1.0
-      graph_centrality: 0.0556
-      unresolved_impact: 1.0
-      ambiguity_penalty: 0.0
-    priority_score: 0.4641
-    priority_level: P2
-  -
-    name: 确定性失败码不变量
-    referenced_by:
-      - agent-swarm-cognition/ONTOLOGY.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
-      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
-    source_locations:
+      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
       - reports/cognition/missing_note_inventory.yaml
-    inferred_category: governance_concept
-    existing_note: false
-    graph_eligible: true
-    confidence: high
-    classification: create_note
-    reason: Inventory marks this as a stable long-term cognition concept with graph value.
-    score_components:
-      referenced_by_count: 0.1765
-      governance_importance: 1.0
-      graph_centrality: 0.0556
-      unresolved_impact: 1.0
-      ambiguity_penalty: 0.0
-    priority_score: 0.4641
-    priority_level: P2
-  -
-    name: 冻结基线引用不变量
-    referenced_by:
-      - 仅可信工件不变量
-      - 合并失败映射
-      - 失效链索引
-      - 运行时事故映射
-      - 运行时层级地图
-    source_locations:
-      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
-      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
-      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
-      - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
-      - agent-swarm-cognition/current-system-structure/失效链索引.md
-      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
-    inferred_category: invariant
+    inferred_category: artifact
     existing_note: true
     graph_eligible: true
     confidence: high
     classification: create_note
     reason: Existing graph-visible cognition note is preserved as an allowed graph node.
     score_components:
-      referenced_by_count: 0.2941
-      governance_importance: 1.0
-      graph_centrality: 0.3333
+      referenced_by_count: 0.5294
+      governance_importance: 0.7
+      graph_centrality: 0.4444
       unresolved_impact: 0.0
       ambiguity_penalty: 0.0
-    priority_score: 0.4549
+    priority_score: 0.4577
     priority_level: P2
   -
     name: 分类权威收敛
@@ -688,82 +793,23 @@ entries:
     priority_score: 0.4524
     priority_level: P2
   -
-    name: 反应器
+    name: 恢复决策
     referenced_by:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
-      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
-      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
-      - 多工作者监督器
-      - 工件总线
-      - 工作者
-      - 工作者校验到最终闸门
-    source_locations:
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
-      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
-      - reports/cognition/missing_note_inventory.yaml
-    inferred_category: entity
-    existing_note: true
-    graph_eligible: true
-    confidence: high
-    classification: create_note
-    reason: Existing graph-visible cognition note is preserved as an allowed graph node.
-    score_components:
-      referenced_by_count: 0.4706
-      governance_importance: 0.8
-      graph_centrality: 0.3333
-      unresolved_impact: 0.0
-      ambiguity_penalty: 0.0
-    priority_score: 0.4478
-    priority_level: P2
-  -
-    name: 仅可信工件不变量
-    referenced_by:
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
-      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
-      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
-      - 工件血缘
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - 仅可信工件不变量
+      - 多工作者监督器
+      - 恢复规划器
+      - 最终闸门
       - 重放恢复流
     source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
-      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
-      - reports/cognition/missing_note_inventory.yaml
-    inferred_category: invariant
-    existing_note: true
-    graph_eligible: true
-    confidence: high
-    classification: create_note
-    reason: Existing graph-visible cognition note is preserved as an allowed graph node.
-    score_components:
-      referenced_by_count: 0.2941
-      governance_importance: 1.0
-      graph_centrality: 0.2222
-      unresolved_impact: 0.0
-      ambiguity_penalty: 0.0
-    priority_score: 0.4327
-    priority_level: P2
-  -
-    name: 最终闸门
-    referenced_by:
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
-      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
-      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
-      - 反应器
-      - 多工作者执行流
-      - 多工作者监督器
-      - 恢复决策
-      - 运行时信任地图
-    source_locations:
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
-      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
-      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
       - reports/cognition/missing_note_inventory.yaml
     inferred_category: artifact
     existing_note: true
@@ -780,22 +826,24 @@ entries:
     priority_score: 0.429
     priority_level: P2
   -
-    name: 恢复决策
+    name: 工件血缘
     referenced_by:
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
-      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
-      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
       - 仅可信工件不变量
-      - 多工作者监督器
-      - 最终闸门
-      - 重放恢复流
+      - 失效链索引
+      - 工作者
+      - 工作者状态
+      - 恢复决策
+      - 恢复规划器
+      - 运行时信任地图
     source_locations:
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
-      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
-      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
-      - reports/cognition/missing_note_inventory.yaml
+      - agent-swarm-cognition/current-system-structure/失效链索引.md
+      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
     inferred_category: artifact
     existing_note: true
     graph_eligible: true
@@ -805,10 +853,70 @@ entries:
     score_components:
       referenced_by_count: 0.4118
       governance_importance: 0.7
-      graph_centrality: 0.3333
+      graph_centrality: 0.4444
       unresolved_impact: 0.0
       ambiguity_penalty: 0.0
-    priority_score: 0.4002
+    priority_score: 0.4224
+    priority_level: P2
+  -
+    name: 工作者校验到最终闸门失效链
+    referenced_by:
+      - 仅可信工件不变量
+      - 反应器
+      - 合并失败映射
+      - 失效链索引
+      - 确定性失败码不变量
+      - 认知失真检测
+      - 认知强制钩子
+      - 运行时事故映射
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
+      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
+      - agent-swarm-cognition/current-system-structure/失效链索引.md
+    inferred_category: impact
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+    classification: create_note
+    reason: Existing graph-visible cognition note is preserved as an allowed graph node.
+    score_components:
+      referenced_by_count: 0.4706
+      governance_importance: 0.6
+      graph_centrality: 0.5
+      unresolved_impact: 0.0
+      ambiguity_penalty: 0.0
+    priority_score: 0.4212
+    priority_level: P2
+  -
+    name: 干净仓库状态不变量
+    referenced_by:
+      - 仅可信工件不变量
+      - 工作树隔离不变量
+      - 运行时层级地图
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/干净仓库状态不变量.md
+      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+    inferred_category: invariant
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+    classification: create_note
+    reason: Existing graph-visible cognition note is preserved as an allowed graph node.
+    score_components:
+      referenced_by_count: 0.1765
+      governance_importance: 1.0
+      graph_centrality: 0.2222
+      unresolved_impact: 0.0
+      ambiguity_penalty: 0.0
+    priority_score: 0.3974
     priority_level: P2
   -
     name: 治理路径收敛
@@ -834,66 +942,6 @@ entries:
       unresolved_impact: 0.0
       ambiguity_penalty: 0.0
     priority_score: 0.3974
-    priority_level: P2
-  -
-    name: 多工作者监督器
-    referenced_by:
-      - 反应器
-      - 工作者
-      - 工作者状态
-      - 最终闸门
-      - 运行时层级地图
-    source_locations:
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
-      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
-      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
-      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
-    inferred_category: entity
-    existing_note: true
-    graph_eligible: true
-    confidence: high
-    classification: create_note
-    reason: Existing graph-visible cognition note is preserved as an allowed graph node.
-    score_components:
-      referenced_by_count: 0.2941
-      governance_importance: 0.8
-      graph_centrality: 0.3333
-      unresolved_impact: 0.0
-      ambiguity_penalty: 0.0
-    priority_score: 0.3949
-    priority_level: P2
-  -
-    name: 工件血缘
-    referenced_by:
-      - 仅可信工件不变量
-      - 失效链索引
-      - 工作者
-      - 工作者状态
-      - 恢复决策
-      - 运行时信任地图
-    source_locations:
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
-      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
-      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
-      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
-      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
-      - agent-swarm-cognition/current-system-structure/失效链索引.md
-      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
-    inferred_category: artifact
-    existing_note: true
-    graph_eligible: true
-    confidence: high
-    classification: create_note
-    reason: Existing graph-visible cognition note is preserved as an allowed graph node.
-    score_components:
-      referenced_by_count: 0.3529
-      governance_importance: 0.7
-      graph_centrality: 0.3889
-      unresolved_impact: 0.0
-      ambiguity_penalty: 0.0
-    priority_score: 0.3937
     priority_level: P2
   -
     name: 工作者校验到最终闸门
@@ -929,25 +977,25 @@ entries:
     priority_score: 0.3924
     priority_level: P2
   -
-    name: 工作者校验到最终闸门失效链
+    name: 重放恢复流
     referenced_by:
       - 仅可信工件不变量
-      - 反应器
-      - 合并失败映射
       - 失效链索引
-      - 认知失真检测
-      - 认知强制钩子
+      - 工作者
+      - 工作者状态
+      - 恢复决策
+      - 恢复规划器
       - 运行时事故映射
     source_locations:
-      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
-      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
-      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
       - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
-      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
       - agent-swarm-cognition/current-system-structure/失效链索引.md
-    inferred_category: impact
+    inferred_category: flow
     existing_note: true
     graph_eligible: true
     confidence: high
@@ -962,35 +1010,14 @@ entries:
     priority_score: 0.3924
     priority_level: P2
   -
-    name: 恢复规划器
+    name: 工作树隔离不变量
     referenced_by:
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
-      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
-    source_locations:
-      - reports/cognition/missing_note_inventory.yaml
-    inferred_category: architecture_cognition
-    existing_note: false
-    graph_eligible: true
-    confidence: high
-    classification: create_note
-    reason: Inventory marks this as a stable long-term cognition concept with graph value.
-    score_components:
-      referenced_by_count: 0.1176
-      governance_importance: 0.8
-      graph_centrality: 0.0556
-      unresolved_impact: 1.0
-      ambiguity_penalty: 0.0
-    priority_score: 0.3864
-    priority_level: P2
-  -
-    name: 干净仓库状态不变量
-    referenced_by:
-      - 仅可信工件不变量
-      - 运行时层级地图
-    source_locations:
-      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/WORKSPACE_ISOLATION.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作树管理器.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/干净仓库状态不变量.md
-      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
+      - reports/cognition/missing_note_inventory.yaml
     inferred_category: invariant
     existing_note: true
     graph_eligible: true
@@ -998,12 +1025,35 @@ entries:
     classification: create_note
     reason: Existing graph-visible cognition note is preserved as an allowed graph node.
     score_components:
-      referenced_by_count: 0.1176
+      referenced_by_count: 0.1765
       governance_importance: 1.0
-      graph_centrality: 0.1667
+      graph_centrality: 0.1111
       unresolved_impact: 0.0
       ambiguity_penalty: 0.0
-    priority_score: 0.3686
+    priority_score: 0.3752
+    priority_level: P2
+  -
+    name: 确定性失败码不变量
+    referenced_by:
+      - agent-swarm-cognition/ONTOLOGY.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
+      - reports/cognition/missing_note_inventory.yaml
+    inferred_category: invariant
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+    classification: create_note
+    reason: Existing graph-visible cognition note is preserved as an allowed graph node.
+    score_components:
+      referenced_by_count: 0.1765
+      governance_importance: 1.0
+      graph_centrality: 0.1111
+      unresolved_impact: 0.0
+      ambiguity_penalty: 0.0
+    priority_score: 0.3752
     priority_level: P2
   -
     name: 显示层策略
@@ -1046,37 +1096,6 @@ entries:
       - agent-swarm-cognition/current-system-structure/运行时信任地图.md
       - agent-swarm-cognition/current-system-structure/运行时层级地图.md
     inferred_category: baseline
-    existing_note: true
-    graph_eligible: true
-    confidence: high
-    classification: create_note
-    reason: Existing graph-visible cognition note is preserved as an allowed graph node.
-    score_components:
-      referenced_by_count: 0.3529
-      governance_importance: 0.6
-      graph_centrality: 0.3889
-      unresolved_impact: 0.0
-      ambiguity_penalty: 0.0
-    priority_score: 0.3637
-    priority_level: P2
-  -
-    name: 重放恢复流
-    referenced_by:
-      - 仅可信工件不变量
-      - 失效链索引
-      - 工作者
-      - 工作者状态
-      - 恢复决策
-      - 运行时事故映射
-    source_locations:
-      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
-      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
-      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
-      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
-      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
-      - agent-swarm-cognition/current-system-structure/失效链索引.md
-    inferred_category: flow
     existing_note: true
     graph_eligible: true
     confidence: high
@@ -1156,6 +1175,29 @@ entries:
     priority_score: 0.3086
     priority_level: P2
   -
+    name: 工作树管理器
+    referenced_by:
+      - 工作树隔离不变量
+      - 运行时层级地图
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作树管理器.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
+      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+    inferred_category: entity
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+    classification: create_note
+    reason: Existing graph-visible cognition note is preserved as an allowed graph node.
+    score_components:
+      referenced_by_count: 0.1176
+      governance_importance: 0.8
+      graph_centrality: 0.1667
+      unresolved_impact: 0.0
+      ambiguity_penalty: 0.0
+    priority_score: 0.3086
+    priority_level: P2
+  -
     name: 多工作者执行流
     referenced_by:
       - 工作者
@@ -1183,12 +1225,13 @@ entries:
     priority_score: 0.3061
     priority_level: P2
   -
-    name: 工作树管理器
+    name: 恢复规划器
     referenced_by:
-      - 运行时层级地图
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
     source_locations:
-      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作树管理器.md
-      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
+      - reports/cognition/missing_note_inventory.yaml
     inferred_category: entity
     existing_note: true
     graph_eligible: true
@@ -1196,12 +1239,12 @@ entries:
     classification: create_note
     reason: Existing graph-visible cognition note is preserved as an allowed graph node.
     score_components:
-      referenced_by_count: 0.0588
+      referenced_by_count: 0.1176
       governance_importance: 0.8
       graph_centrality: 0.1111
       unresolved_impact: 0.0
       ambiguity_penalty: 0.0
-    priority_score: 0.2799
+    priority_score: 0.2975
     priority_level: P2
   -
     name: 运行状态
@@ -1580,6 +1623,7 @@ entries:
       - 工件血缘
       - 工作者校验到最终闸门失效链
       - 恢复决策
+      - 恢复规划器
       - 运行时事件集成
       - 运行时变更分类
       - 重放恢复流
@@ -1587,6 +1631,7 @@ entries:
       - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
       - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
@@ -1599,9 +1644,9 @@ entries:
     classification: plain_source_reference
     reason: Matches runtime/contract/report source guards and must remain non-graph.
     score_components:
-      referenced_by_count: 0.4706
+      referenced_by_count: 0.5294
       governance_importance: 0.4
-      graph_centrality: 0.4444
+      graph_centrality: 0.5
       unresolved_impact: 0.0
       ambiguity_penalty: 0.8
     priority_score: -1.0
@@ -1750,6 +1795,26 @@ entries:
     priority_score: -1.0
     priority_level: P3
   -
+    name: docs/runtime/artifact_contract.md
+    referenced_by:
+      - 确定性失败码不变量
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
+    inferred_category: contract_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+    classification: plain_source_reference
+    reason: Matches runtime/contract/report source guards and must remain non-graph.
+    score_components:
+      referenced_by_count: 0.0588
+      governance_importance: 0.4
+      graph_centrality: 0.0556
+      unresolved_impact: 0.0
+      ambiguity_penalty: 0.8
+    priority_score: -1.0
+    priority_level: P3
+  -
     name: docs/runtime/artifact_trust_contract.md
     referenced_by:
       - 认知失真检测
@@ -1779,8 +1844,10 @@ entries:
     name: docs/runtime/container_path_mapping.md
     referenced_by:
       - 工作树管理器
+      - 工作树隔离不变量
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作树管理器.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
     inferred_category: contract_reference
     existing_note: false
     graph_eligible: false
@@ -1788,9 +1855,9 @@ entries:
     classification: plain_source_reference
     reason: Matches runtime/contract/report source guards and must remain non-graph.
     score_components:
-      referenced_by_count: 0.0588
+      referenced_by_count: 0.1176
       governance_importance: 0.4
-      graph_centrality: 0.0556
+      graph_centrality: 0.1111
       unresolved_impact: 0.0
       ambiguity_penalty: 0.8
     priority_score: -1.0
@@ -1832,6 +1899,7 @@ entries:
       - 工作者校验到最终闸门失效链
       - 工作者状态
       - 恢复决策
+      - 恢复规划器
       - 治理评审产物
       - 认知失真检测
       - 认知强制钩子
@@ -1855,6 +1923,7 @@ entries:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
@@ -1872,9 +1941,9 @@ entries:
     classification: plain_source_reference
     reason: Matches runtime/contract/report source guards and must remain non-graph.
     score_components:
-      referenced_by_count: 1.2941
+      referenced_by_count: 1.3529
       governance_importance: 0.4
-      graph_centrality: 1.2222
+      graph_centrality: 1.2778
       unresolved_impact: 0.0
       ambiguity_penalty: 0.8
     priority_score: -1.0
@@ -1946,6 +2015,7 @@ entries:
     referenced_by:
       - 多工作者执行流
       - 多工作者监督器
+      - 工作树隔离不变量
       - 工作者
       - 认知失真检测
       - 运行时变更分类
@@ -1955,6 +2025,7 @@ entries:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
     inferred_category: contract_reference
     existing_note: false
     graph_eligible: false
@@ -1962,9 +2033,9 @@ entries:
     classification: plain_source_reference
     reason: Matches runtime/contract/report source guards and must remain non-graph.
     score_components:
-      referenced_by_count: 0.2941
+      referenced_by_count: 0.3529
       governance_importance: 0.4
-      graph_centrality: 0.2778
+      graph_centrality: 0.3333
       unresolved_impact: 0.0
       ambiguity_penalty: 0.8
     priority_score: -1.0
@@ -2001,6 +2072,7 @@ entries:
       - 工件血缘
       - 工作者状态
       - 恢复决策
+      - 恢复规划器
       - 最终闸门
       - 治理评审产物
       - 认知失真检测
@@ -2019,6 +2091,7 @@ entries:
       - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
       - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
       - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
@@ -2034,9 +2107,9 @@ entries:
     classification: plain_source_reference
     reason: Matches runtime/contract/report source guards and must remain non-graph.
     score_components:
-      referenced_by_count: 0.8824
+      referenced_by_count: 0.9412
       governance_importance: 0.4
-      graph_centrality: 0.8333
+      graph_centrality: 0.8889
       unresolved_impact: 0.0
       ambiguity_penalty: 0.8
     priority_score: -1.0
@@ -2044,9 +2117,11 @@ entries:
   -
     name: docs/runtime/runtime_contract.md
     referenced_by:
+      - 工作树隔离不变量
       - 工作者
       - 工作者校验到最终闸门
       - 治理评审产物
+      - 确定性失败码不变量
       - 认知失真检测
       - 认知强制钩子
       - 认知更新协议
@@ -2063,6 +2138,8 @@ entries:
       - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
     inferred_category: contract_reference
     existing_note: false
     graph_eligible: false
@@ -2070,9 +2147,9 @@ entries:
     classification: plain_source_reference
     reason: Matches runtime/contract/report source guards and must remain non-graph.
     score_components:
-      referenced_by_count: 0.5294
+      referenced_by_count: 0.6471
       governance_importance: 0.4
-      graph_centrality: 0.5
+      graph_centrality: 0.6111
       unresolved_impact: 0.0
       ambiguity_penalty: 0.8
     priority_score: -1.0
@@ -2081,7 +2158,9 @@ entries:
     name: docs/runtime/supervisor_artifact_contract.md
     referenced_by:
       - 最终闸门
+      - 确定性失败码不变量
     source_locations:
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
     inferred_category: contract_reference
     existing_note: false
@@ -2090,9 +2169,9 @@ entries:
     classification: plain_source_reference
     reason: Matches runtime/contract/report source guards and must remain non-graph.
     score_components:
-      referenced_by_count: 0.0588
+      referenced_by_count: 0.1176
       governance_importance: 0.4
-      graph_centrality: 0.0556
+      graph_centrality: 0.1111
       unresolved_impact: 0.0
       ambiguity_penalty: 0.8
     priority_score: -1.0
@@ -2138,6 +2217,7 @@ entries:
       - 工作者校验到最终闸门
       - 工作者校验到最终闸门失效链
       - 最终闸门
+      - 确定性失败码不变量
       - 运行时事故映射
     source_locations:
       - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
@@ -2145,6 +2225,7 @@ entries:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
       - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
     inferred_category: runtime_artifact_path
@@ -2154,9 +2235,9 @@ entries:
     classification: plain_source_reference
     reason: Matches runtime/contract/report source guards and must remain non-graph.
     score_components:
-      referenced_by_count: 0.4118
+      referenced_by_count: 0.4706
       governance_importance: 0.4
-      graph_centrality: 0.3889
+      graph_centrality: 0.4444
       unresolved_impact: 0.0
       ambiguity_penalty: 0.8
     priority_score: -1.0
@@ -2246,6 +2327,7 @@ entries:
       - 合并失败映射
       - 多工作者监督器
       - 恢复决策
+      - 恢复规划器
       - 最终闸门
       - 运行时事件集成
       - 运行时事故映射
@@ -2255,6 +2337,7 @@ entries:
       - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
       - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
@@ -2265,9 +2348,9 @@ entries:
     classification: plain_source_reference
     reason: Matches runtime/contract/report source guards and must remain non-graph.
     score_components:
-      referenced_by_count: 0.4118
+      referenced_by_count: 0.4706
       governance_importance: 0.4
-      graph_centrality: 0.3889
+      graph_centrality: 0.4444
       unresolved_impact: 0.0
       ambiguity_penalty: 0.8
     priority_score: -1.0
@@ -2279,12 +2362,14 @@ entries:
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
       - 多工作者监督器
+      - 恢复规划器
       - 最终闸门
       - 运行时事件集成
       - 重放恢复流
     source_locations:
       - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
       - reports/cognition/non_graph_source_inventory.yaml
@@ -2295,9 +2380,9 @@ entries:
     classification: plain_source_reference
     reason: Matches runtime/contract/report source guards and must remain non-graph.
     score_components:
-      referenced_by_count: 0.4118
+      referenced_by_count: 0.4706
       governance_importance: 0.4
-      graph_centrality: 0.2778
+      graph_centrality: 0.3333
       unresolved_impact: 0.0
       ambiguity_penalty: 0.0
     priority_score: -1.0
@@ -2524,11 +2609,13 @@ entries:
       - 多工作者执行流
       - 多工作者监督器
       - 恢复决策
+      - 恢复规划器
       - 运行状态
       - 重放恢复流
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/合并闸门.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
@@ -2541,9 +2628,9 @@ entries:
     classification: plain_source_reference
     reason: Matches runtime/contract/report source guards and must remain non-graph.
     score_components:
-      referenced_by_count: 0.4118
+      referenced_by_count: 0.4706
       governance_importance: 0.4
-      graph_centrality: 0.3889
+      graph_centrality: 0.4444
       unresolved_impact: 0.0
       ambiguity_penalty: 0.8
     priority_score: -1.0
@@ -2697,16 +2784,20 @@ entries:
       - 失效链索引
       - 工作者
       - 工作者校验到最终闸门失效链
+      - 恢复规划器
+      - 确定性失败码不变量
       - 运行时信任地图
       - 运行时层级地图
       - 重放恢复流
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
       - agent-swarm-cognition/current-system-structure/失效链索引.md
       - agent-swarm-cognition/current-system-structure/运行时信任地图.md
@@ -2718,19 +2809,19 @@ entries:
     classification: plain_source_reference
     reason: Matches runtime/contract/report source guards and must remain non-graph.
     score_components:
-      referenced_by_count: 0.5882
+      referenced_by_count: 0.7059
       governance_importance: 0.4
-      graph_centrality: 0.5556
+      graph_centrality: 0.6667
       unresolved_impact: 0.0
       ambiguity_penalty: 0.8
     priority_score: -1.0
     priority_level: P3
   -
-    name: src/swarm_orchestrator/runtime/replay/planner.py
+    name: src/swarm_orchestrator/runtime/real_worker.py
     referenced_by:
-      - 恢复决策
+      - 工作树隔离不变量
     source_locations:
-      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
     inferred_category: runtime_source_reference
     existing_note: false
     graph_eligible: false
@@ -2746,13 +2837,37 @@ entries:
     priority_score: -1.0
     priority_level: P3
   -
+    name: src/swarm_orchestrator/runtime/replay/planner.py
+    referenced_by:
+      - 恢复决策
+      - 恢复规划器
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+    inferred_category: runtime_source_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+    classification: plain_source_reference
+    reason: Matches runtime/contract/report source guards and must remain non-graph.
+    score_components:
+      referenced_by_count: 0.1176
+      governance_importance: 0.4
+      graph_centrality: 0.1111
+      unresolved_impact: 0.0
+      ambiguity_penalty: 0.8
+    priority_score: -1.0
+    priority_level: P3
+  -
     name: src/swarm_orchestrator/runtime/result_validation.py
     referenced_by:
       - 工作者校验到最终闸门
       - 工作者校验到最终闸门失效链
+      - 确定性失败码不变量
       - 运行时信任地图
     source_locations:
       - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
       - agent-swarm-cognition/current-system-structure/运行时信任地图.md
     inferred_category: runtime_source_reference
@@ -2762,9 +2877,9 @@ entries:
     classification: plain_source_reference
     reason: Matches runtime/contract/report source guards and must remain non-graph.
     score_components:
-      referenced_by_count: 0.1765
+      referenced_by_count: 0.2353
       governance_importance: 0.4
-      graph_centrality: 0.1667
+      graph_centrality: 0.2222
       unresolved_impact: 0.0
       ambiguity_penalty: 0.8
     priority_score: -1.0
@@ -2779,10 +2894,12 @@ entries:
       - 工作者
       - 工作者状态
       - 恢复决策
+      - 恢复规划器
       - 运行状态
       - 重放恢复流
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
@@ -2798,9 +2915,9 @@ entries:
     classification: plain_source_reference
     reason: Matches runtime/contract/report source guards and must remain non-graph.
     score_components:
-      referenced_by_count: 0.5294
+      referenced_by_count: 0.5882
       governance_importance: 0.4
-      graph_centrality: 0.5
+      graph_centrality: 0.5556
       unresolved_impact: 0.0
       ambiguity_penalty: 0.8
     priority_score: -1.0
@@ -2835,12 +2952,14 @@ entries:
     name: src/swarm_orchestrator/worktree.py
     referenced_by:
       - 工作树管理器
+      - 工作树隔离不变量
       - 干净仓库状态不变量
       - 当前基线
       - 运行时层级地图
     source_locations:
       - agent-swarm-cognition/CURRENT_BASELINE.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作树管理器.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/工作树隔离不变量.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/干净仓库状态不变量.md
       - agent-swarm-cognition/current-system-structure/运行时层级地图.md
     inferred_category: runtime_source_reference
@@ -2850,9 +2969,9 @@ entries:
     classification: plain_source_reference
     reason: Matches runtime/contract/report source guards and must remain non-graph.
     score_components:
-      referenced_by_count: 0.2353
+      referenced_by_count: 0.2941
       governance_importance: 0.4
-      graph_centrality: 0.2222
+      graph_centrality: 0.2778
       unresolved_impact: 0.0
       ambiguity_penalty: 0.8
     priority_score: -1.0
@@ -2867,10 +2986,12 @@ entries:
       - 工作者校验到最终闸门
       - 工作者校验到最终闸门失效链
       - 最终闸门
+      - 确定性失败码不变量
     source_locations:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
       - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
       - reports/cognition/non_graph_source_inventory.yaml
@@ -2881,9 +3002,9 @@ entries:
     classification: plain_source_reference
     reason: Matches runtime/contract/report source guards and must remain non-graph.
     score_components:
-      referenced_by_count: 0.4118
+      referenced_by_count: 0.4706
       governance_importance: 0.4
-      graph_centrality: 0.3333
+      graph_centrality: 0.3889
       unresolved_impact: 0.0
       ambiguity_penalty: 0.0
     priority_score: -1.0
@@ -2921,6 +3042,8 @@ entries:
       - 工作者校验到最终闸门失效链
       - 工作者状态
       - 恢复决策
+      - 恢复规划器
+      - 确定性失败码不变量
       - 运行时事件集成
       - 运行时事故映射
       - 重放恢复流
@@ -2931,8 +3054,10 @@ entries:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/合并闸门.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/恢复规划器.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/确定性失败码不变量.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
       - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
@@ -2943,9 +3068,9 @@ entries:
     classification: plain_source_reference
     reason: Matches runtime/contract/report source guards and must remain non-graph.
     score_components:
-      referenced_by_count: 0.6471
+      referenced_by_count: 0.7647
       governance_importance: 0.4
-      graph_centrality: 0.6111
+      graph_centrality: 0.7222
       unresolved_impact: 0.0
       ambiguity_penalty: 0.8
     priority_score: -1.0

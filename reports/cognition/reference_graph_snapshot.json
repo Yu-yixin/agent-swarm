@@ -1,9 +1,9 @@
 {
   "generated_on": "2026-05-18",
-  "note_count": 56,
-  "candidate_count": 116,
+  "note_count": 59,
+  "candidate_count": 118,
   "graph_eligible_count": 56,
-  "plain_source_reference_count": 55,
+  "plain_source_reference_count": 57,
   "nodes": [
     {
       "name": ".artifacts/<run_id>/*",
@@ -115,6 +115,12 @@
     },
     {
       "name": "docs/runtime/artifact_bus_contract.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "contract_reference"
+    },
+    {
+      "name": "docs/runtime/artifact_contract.md",
       "kind": "candidate",
       "graph_eligible": false,
       "inferred_category": "contract_reference"
@@ -324,6 +330,12 @@
       "inferred_category": "runtime_source_reference"
     },
     {
+      "name": "src/swarm_orchestrator/runtime/real_worker.py",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_source_reference"
+    },
+    {
       "name": "src/swarm_orchestrator/runtime/replay/planner.py",
       "kind": "candidate",
       "graph_eligible": false,
@@ -463,9 +475,9 @@
     },
     {
       "name": "工作树隔离不变量",
-      "kind": "candidate",
+      "kind": "existing_note",
       "graph_eligible": true,
-      "inferred_category": "governance_concept"
+      "inferred_category": "invariant"
     },
     {
       "name": "工作者",
@@ -529,9 +541,9 @@
     },
     {
       "name": "恢复规划器",
-      "kind": "candidate",
+      "kind": "existing_note",
       "graph_eligible": true,
-      "inferred_category": "architecture_cognition"
+      "inferred_category": "entity"
     },
     {
       "name": "显示层策略",
@@ -595,9 +607,9 @@
     },
     {
       "name": "确定性失败码不变量",
-      "kind": "candidate",
+      "kind": "existing_note",
       "graph_eligible": true,
-      "inferred_category": "governance_concept"
+      "inferred_category": "invariant"
     },
     {
       "name": "笔记契约",
@@ -1149,6 +1161,111 @@
       "reference_type": "plain_source_reference"
     },
     {
+      "from": "恢复规划器",
+      "to": "多工作者监督器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "工作者状态",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "恢复决策",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "重放恢复流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "工作者",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "反应器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "多工作者监督器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "恢复决策",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "重放恢复流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "工作者状态",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "工件血缘",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "artifact_lineage.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "docs/runtime/replay_state_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "recovery_decision.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "replay_execution_trace.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "run_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "src/swarm_orchestrator/runtime/multi_worker.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "src/swarm_orchestrator/runtime/replay/planner.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "src/swarm_orchestrator/runtime/state/recovery_state.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "恢复规划器",
+      "to": "worker_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
       "from": "多工作者执行流",
       "to": "工作者状态",
       "reference_type": "internal_note_link"
@@ -1524,6 +1641,81 @@
       "reference_type": "plain_source_reference"
     },
     {
+      "from": "工作树隔离不变量",
+      "to": "工作树管理器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作树隔离不变量",
+      "to": "干净仓库状态不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作树隔离不变量",
+      "to": "工作者",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作树隔离不变量",
+      "to": "多工作者监督器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作树隔离不变量",
+      "to": "冻结基线引用不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作树隔离不变量",
+      "to": "仅可信工件不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作树隔离不变量",
+      "to": "工作树管理器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作树隔离不变量",
+      "to": "干净仓库状态不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作树隔离不变量",
+      "to": "工作者",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作树隔离不变量",
+      "to": "多工作者监督器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作树隔离不变量",
+      "to": "docs/runtime/container_path_mapping.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作树隔离不变量",
+      "to": "docs/runtime/multi_worker_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作树隔离不变量",
+      "to": "docs/runtime/runtime_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作树隔离不变量",
+      "to": "src/swarm_orchestrator/runtime/real_worker.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作树隔离不变量",
+      "to": "src/swarm_orchestrator/worktree.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
       "from": "干净仓库状态不变量",
       "to": "GOVERNANCE.md",
       "reference_type": "plain_source_reference"
@@ -1541,6 +1733,101 @@
     {
       "from": "干净仓库状态不变量",
       "to": "src/swarm_orchestrator/worktree.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "工作者",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "多工作者监督器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "工作者状态",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "工作者校验到最终闸门失效链",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "冻结基线引用不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "仅可信工件不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "多工作者监督器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "工作者状态",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "工作者校验到最终闸门失效链",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "docs/runtime/artifact_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "docs/runtime/runtime_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "docs/runtime/supervisor_artifact_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "final_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "src/swarm_orchestrator/runtime/multi_worker.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "src/swarm_orchestrator/runtime/result_validation.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "supervisor_digest.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "确定性失败码不变量",
+      "to": "worker_state.yaml",
       "reference_type": "plain_source_reference"
     },
     {

@@ -6,37 +6,7 @@ constraints:
   semantic_domain_mixing: forbidden
   runtime_boundary_crossing: forbidden
   governance_validator_required: true
-batches:
-  -
-    id: batch-01
-    semantic_domain: governance
-    governance_validator_required: true
-    notes:
-      - 工作树隔离不变量
-      - 确定性失败码不变量
-    priority_levels:
-      - P2
-      - P2
-    validation_commands:
-      - python scripts/extract_cognition_candidates.py
-      - python scripts/classify_graph_eligibility.py
-      - python scripts/score_note_priority.py
-      - python scripts/plan_note_batches.py
-      - agent-swarm-cognition/scripts/validate_unresolved_node_governance.sh
-  -
-    id: batch-02
-    semantic_domain: runtime-entities
-    governance_validator_required: true
-    notes:
-      - 恢复规划器
-    priority_levels:
-      - P2
-    validation_commands:
-      - python scripts/extract_cognition_candidates.py
-      - python scripts/classify_graph_eligibility.py
-      - python scripts/score_note_priority.py
-      - python scripts/plan_note_batches.py
-      - agent-swarm-cognition/scripts/validate_unresolved_node_governance.sh
+batches: []
 excluded:
   -
     name: 认知评审闸门
@@ -51,13 +21,22 @@ excluded:
     name: 运行时事故映射
     reason: note_already_exists
   -
+    name: 工作者
+    reason: note_already_exists
+  -
+    name: 工作者状态
+    reason: note_already_exists
+  -
     name: 规范运行时入口
+    reason: note_already_exists
+  -
+    name: 冻结基线引用不变量
     reason: note_already_exists
   -
     name: 运行时事件集成
     reason: note_already_exists
   -
-    name: 工作者状态
+    name: 仅可信工件不变量
     reason: note_already_exists
   -
     name: 发布对齐协议
@@ -69,10 +48,13 @@ excluded:
     name: 闸门验证的真相分类
     reason: note_already_exists
   -
-    name: 工作者
+    name: 多工作者监督器
     reason: note_already_exists
   -
-    name: 冻结基线引用不变量
+    name: 反应器
+    reason: note_already_exists
+  -
+    name: 最终闸门
     reason: note_already_exists
   -
     name: 分类权威收敛
@@ -93,28 +75,10 @@ excluded:
     name: 合并闸门
     reason: note_already_exists
   -
-    name: 反应器
-    reason: note_already_exists
-  -
-    name: 仅可信工件不变量
-    reason: note_already_exists
-  -
-    name: 最终闸门
-    reason: note_already_exists
-  -
     name: 恢复决策
     reason: note_already_exists
   -
-    name: 治理路径收敛
-    reason: note_already_exists
-  -
-    name: 多工作者监督器
-    reason: note_already_exists
-  -
     name: 工件血缘
-    reason: note_already_exists
-  -
-    name: 工作者校验到最终闸门
     reason: note_already_exists
   -
     name: 工作者校验到最终闸门失效链
@@ -123,13 +87,25 @@ excluded:
     name: 干净仓库状态不变量
     reason: note_already_exists
   -
+    name: 治理路径收敛
+    reason: note_already_exists
+  -
+    name: 工作者校验到最终闸门
+    reason: note_already_exists
+  -
+    name: 重放恢复流
+    reason: note_already_exists
+  -
+    name: 工作树隔离不变量
+    reason: note_already_exists
+  -
+    name: 确定性失败码不变量
+    reason: note_already_exists
+  -
     name: 显示层策略
     reason: note_already_exists
   -
     name: 当前运行时基线
-    reason: note_already_exists
-  -
-    name: 重放恢复流
     reason: note_already_exists
   -
     name: 未解析节点治理协议
@@ -141,10 +117,13 @@ excluded:
     name: 工件总线
     reason: note_already_exists
   -
+    name: 工作树管理器
+    reason: note_already_exists
+  -
     name: 多工作者执行流
     reason: note_already_exists
   -
-    name: 工作树管理器
+    name: 恢复规划器
     reason: note_already_exists
   -
     name: 运行状态
@@ -205,6 +184,9 @@ excluded:
     reason: plain_source_reference
   -
     name: docs/runtime/artifact_bus_contract.md
+    reason: plain_source_reference
+  -
+    name: docs/runtime/artifact_contract.md
     reason: plain_source_reference
   -
     name: docs/runtime/artifact_trust_contract.md
@@ -309,6 +291,9 @@ excluded:
     name: src/swarm_orchestrator/runtime/multi_worker.py
     reason: plain_source_reference
   -
+    name: src/swarm_orchestrator/runtime/real_worker.py
+    reason: plain_source_reference
+  -
     name: src/swarm_orchestrator/runtime/replay/planner.py
     reason: plain_source_reference
   -
@@ -378,6 +363,6 @@ excluded:
     name: 运行时闭环完整性审查
     reason: note_already_exists
 verification:
-  batches_generated: true
+  batches_generated: false
   no_batch_exceeds_limit: true
   runtime_source_not_selected: true

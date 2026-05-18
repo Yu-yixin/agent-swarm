@@ -1,0 +1,66 @@
+project:
+  name: planner-driven-cognition-fill-v1
+  generated_at: "2026-05-18T22:41:42+00:00"
+history:
+  -
+    timestamp: "2026-05-18T22:38:27+00:00"
+    trigger: batch_completed
+    executed_batch_id: batch-01
+    created_notes:
+      - 工作树隔离不变量
+      - 确定性失败码不变量
+    before:
+      candidate_count: 116
+      remaining_targets: 3
+      batch_count: 2
+      dark_node_count: 3
+    after:
+      candidate_count: 118
+      remaining_targets: 1
+      batch_count: 1
+      dark_node_count: 1
+      create_note_count: 40
+      top_pending_notes:
+        - 恢复规划器
+    deterministic: true
+  -
+    timestamp: "2026-05-18T22:38:42+00:00"
+    trigger: batch_completed
+    executed_batch_id: batch-01
+    created_notes:
+      - 恢复规划器
+    before:
+      candidate_count: 118
+      remaining_targets: 1
+      batch_count: 1
+      dark_node_count: 1
+    after:
+      candidate_count: 118
+      remaining_targets: 0
+      batch_count: 0
+      dark_node_count: 0
+      create_note_count: 40
+      top_pending_notes: []
+    deterministic: true
+  -
+    timestamp: "2026-05-18T22:41:42+00:00"
+    trigger: governance_docs_changed
+    executed_batch_id: null
+    created_notes: []
+    before:
+      candidate_count: 118
+      remaining_targets: 0
+      batch_count: 0
+      dark_node_count: 0
+    after:
+      candidate_count: 118
+      remaining_targets: 0
+      batch_count: 0
+      dark_node_count: 0
+      create_note_count: 40
+      top_pending_notes: []
+    deterministic: true
+verification:
+  replanning_is_deterministic: true
+  candidate_count_converges: true
+  no_infinite_rebatching: true

@@ -45,10 +45,16 @@ class CognitionPlannerPipelineTests(unittest.TestCase):
 
         self.assertTrue(payload["verification"]["no_batch_exceeds_limit"])
         self.assertTrue(payload["verification"]["runtime_source_not_selected"])
-        self.assertTrue(any(batch["notes"] for batch in payload["batches"]))
-        self.assertTrue(
-            any("工作树隔离不变量" in batch["notes"] or "恢复规划器" in batch["notes"] for batch in payload["batches"])
-        )
+        if payload["batches"]:
+            self.assertTrue(any(batch["notes"] for batch in payload["batches"]))
+            self.assertTrue(
+                any("工作树隔离不变量" in batch["notes"] or "恢复规划器" in batch["notes"] for batch in payload["batches"])
+            )
+        else:
+            excluded = {entry["name"]: entry["reason"] for entry in payload["excluded"]}
+            self.assertEqual(excluded["工作树隔离不变量"], "note_already_exists")
+            self.assertEqual(excluded["确定性失败码不变量"], "note_already_exists")
+            self.assertEqual(excluded["恢复规划器"], "note_already_exists")
 
 
 if __name__ == "__main__":

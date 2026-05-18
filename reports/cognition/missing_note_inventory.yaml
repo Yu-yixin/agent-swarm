@@ -2,7 +2,6 @@ project:
   name: missing-cognition-note-fill-v1
   branch: feat/missing-cognition-note-fill-v1
   generated_on: 2026-05-18
-
 scan_summary:
   live_unresolved_internal_markdown_links: 0
   governance_validator_status: passing
@@ -18,7 +17,9 @@ scan_summary:
     - 工作者
     - 反应器
     - 仅可信工件不变量
-
+    - 工作树隔离不变量
+    - 确定性失败码不变量
+    - 恢复规划器
 category_definitions:
   - runtime_cognition_abstraction
   - governance_concept
@@ -26,9 +27,9 @@ category_definitions:
   - canonical_workflow_cognition
   - covered_by_existing_note
   - excluded_planner_abstraction
-
 entries:
-  - target: 最终闸门
+  -
+    target: 最终闸门
     referenced_by:
       - agent-swarm-cognition/current-system-structure/运行时信任地图.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
@@ -39,8 +40,8 @@ entries:
     fill_required: false
     priority: P0
     reason: 本分支已补齐；属于 ontology 明确列出的状态工件，且是 trust path 的终点工件。
-
-  - target: 工作者状态
+  -
+    target: 工作者状态
     referenced_by:
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
@@ -51,8 +52,8 @@ entries:
     fill_required: false
     priority: P0
     reason: 本分支已补齐；属于 replay、merge gate、artifact lineage 的共同输入工件。
-
-  - target: 恢复决策
+  -
+    target: 恢复决策
     referenced_by:
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
@@ -63,8 +64,8 @@ entries:
     fill_required: false
     priority: P0
     reason: 本分支已补齐；属于 failure recovery 与 replay 的权威输入工件。
-
-  - target: 反应器
+  -
+    target: 反应器
     referenced_by:
       - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
@@ -76,8 +77,8 @@ entries:
     fill_required: false
     priority: P1
     reason: 本分支已补齐；当前 released runtime 路径中的摘要中间实体，连接工作者输出与最终闸门输入。
-
-  - target: 仅可信工件不变量
+  -
+    target: 仅可信工件不变量
     referenced_by:
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
@@ -88,43 +89,43 @@ entries:
     fill_required: false
     priority: P1
     reason: 本分支已补齐；它固定了 replay reuse、artifact lineage 与 trusted promotion 的共同信任边界。
-
-  - target: 工作树隔离不变量
+  -
+    target: 工作树隔离不变量
     referenced_by:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作树管理器.md
       - agent-swarm-cognition/current-system-structure/03-governance-invariants/干净仓库状态不变量.md
       - agent-swarm-cognition/WORKSPACE_ISOLATION.md
     category: governance_concept
     graph_eligible: true
-    note_exists: false
-    fill_required: true
+    note_exists: true
+    fill_required: false
     priority: P2
     reason: ontology 已列出，且 current/foundation 边界都依赖该隔离语义，但当前只有旁路说明，没有独立 invariant note。
-
-  - target: 确定性失败码不变量
+  -
+    target: 确定性失败码不变量
     referenced_by:
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
       - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
       - agent-swarm-cognition/ONTOLOGY.md
     category: governance_concept
     graph_eligible: true
-    note_exists: false
-    fill_required: true
+    note_exists: true
+    fill_required: false
     priority: P2
     reason: ontology 已列出，且 final gate / failure propagation 已显式依赖 deterministic failure code 语义。
-
-  - target: 恢复规划器
+  -
+    target: 恢复规划器
     referenced_by:
       - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
     category: architecture_cognition
     graph_eligible: true
-    note_exists: false
-    fill_required: true
+    note_exists: true
+    fill_required: false
     priority: P2
     reason: 作为 recovery decision 的直接规划权威已在 released runtime path 中出现，但引用面尚窄，适合小批次补齐。
-
-  - target: 工作者
+  -
+    target: 工作者
     referenced_by:
       - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
@@ -136,8 +137,8 @@ entries:
     fill_required: false
     priority: P0
     reason: 本分支已补齐；ontology 明确允许，且它是调度、校验、状态与合并的共同主语。
-
-  - target: 规划器
+  -
+    target: 规划器
     referenced_by:
       - agent-swarm-cognition/ONTOLOGY.md
       - agent-swarm-cognition/REVIEWS/本体稳定性审查.md
@@ -148,8 +149,8 @@ entries:
     fill_required: false
     priority: P3
     reason: 当前治理明确要求避免 planner abstraction leak；在没有更强 released runtime subject 边界前，不应补 planner note。
-
-  - target: 最终闸门流
+  -
+    target: 最终闸门流
     referenced_by:
       - agent-swarm-cognition/ONTOLOGY.md
       - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
@@ -159,7 +160,6 @@ entries:
     fill_required: false
     priority: P3
     reason: 已由《工作者校验到最终闸门》稳定覆盖，不需要再创建并行 flow note。
-
 verification:
   every_dark_node_classified: YES
   no_runtime_source_marked_fill_required: YES
