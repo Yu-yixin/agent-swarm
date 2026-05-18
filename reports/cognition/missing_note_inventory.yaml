@@ -15,6 +15,9 @@ scan_summary:
     - 最终闸门
     - 工作者状态
     - 恢复决策
+    - 工作者
+    - 反应器
+    - 仅可信工件不变量
 
 category_definitions:
   - runtime_cognition_abstraction
@@ -69,10 +72,10 @@ entries:
       - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
     category: architecture_cognition
     graph_eligible: true
-    note_exists: false
-    fill_required: true
+    note_exists: true
+    fill_required: false
     priority: P1
-    reason: 当前 released runtime 路径中反复出现，承担 digest 汇总与 final gate 上游边界，但还没有独立 note。
+    reason: 本分支已补齐；当前 released runtime 路径中的摘要中间实体，连接工作者输出与最终闸门输入。
 
   - target: 仅可信工件不变量
     referenced_by:
@@ -81,10 +84,10 @@ entries:
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
     category: governance_concept
     graph_eligible: true
-    note_exists: false
-    fill_required: true
+    note_exists: true
+    fill_required: false
     priority: P1
-    reason: 已被 ontology 列为治理不变量，且直接决定 replay reuse 与 trust boundary，应补成独立 invariant note。
+    reason: 本分支已补齐；它固定了 replay reuse、artifact lineage 与 trusted promotion 的共同信任边界。
 
   - target: 工作树隔离不变量
     referenced_by:
@@ -129,10 +132,10 @@ entries:
       - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
     category: runtime_cognition_abstraction
     graph_eligible: true
-    note_exists: false
-    fill_required: true
+    note_exists: true
+    fill_required: false
     priority: P0
-    reason: ontology 明确允许，且它是调度、校验、状态与合并的共同主语；当前只有散点引用，没有稳定主 note。
+    reason: 本分支已补齐；ontology 明确允许，且它是调度、校验、状态与合并的共同主语。
 
   - target: 规划器
     referenced_by:

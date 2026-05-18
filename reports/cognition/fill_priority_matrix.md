@@ -14,9 +14,9 @@
 | P0 | 最终闸门 | runtime_cognition_abstraction | 已补齐 | trust path 终点工件，之前属于 broken navigation risk |
 | P0 | 工作者状态 | runtime_cognition_abstraction | 已补齐 | replay / merge gate / lineage 共同输入 |
 | P0 | 恢复决策 | canonical_workflow_cognition | 已补齐 | failure recovery 权威输入 |
-| P0 | 工作者 | runtime_cognition_abstraction | 待补 | ontology 明确允许，且是调度、校验、状态、合并的共同主语 |
-| P1 | 反应器 | architecture_cognition | 待补 | 高引用、位于 final gate 上游、当前无独立 note |
-| P1 | 仅可信工件不变量 | governance_concept | 待补 | 直接约束 replay reuse 与 trust boundary |
+| P0 | 工作者 | runtime_cognition_abstraction | 已补齐 | ontology 明确允许，且是调度、校验、状态、合并的共同主语 |
+| P1 | 反应器 | architecture_cognition | 已补齐 | 高引用、位于 final gate 上游，现在已有独立 note |
+| P1 | 仅可信工件不变量 | governance_concept | 已补齐 | 直接约束 replay reuse 与 trust boundary，现在已有独立 invariant note |
 | P2 | 工作树隔离不变量 | governance_concept | 待补 | current/foundation 边界都依赖该约束 |
 | P2 | 确定性失败码不变量 | governance_concept | 待补 | final gate 与失效链都依赖 deterministic failure semantics |
 | P2 | 恢复规划器 | architecture_cognition | 待补 | released recovery path 的局部权威，但引用面尚窄 |
@@ -27,19 +27,26 @@
 
 ### Batch 01
 
-- 反应器
 - 工作者
+- 反应器
 - 仅可信工件不变量
+
+状态：
+
+- 已完成
+
+### Batch 02
+
 - 工作树隔离不变量
 - 确定性失败码不变量
 
-Batch 02：
+### Batch 03
 
 - 恢复规划器
 
 理由：
 
-- 这 5 个对象都属于现有 ontology category。
+- 这些对象都属于现有 ontology category。
 - 都不是 runtime source / contract source / release artifact。
 - 都已被 current-system-structure 或 governance 反复提到。
 - 可以在不改 navigation 结构的前提下补成高质量 note。
