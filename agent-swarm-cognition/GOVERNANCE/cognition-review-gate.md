@@ -133,12 +133,12 @@ review_gate:
 
 ### `CURRENT_BASELINE_updated`
 
-- 若本次属于 `reconciliation_change`，则必须显式验证 `CURRENT_BASELINE` 已更新。
+- 若 `runtime_event_type=reconciliation_update`，则必须显式验证 `CURRENT_BASELINE` 已更新。
 - 口头声明或计划更新不算通过。
 
 ### `truth_classification_updated`
 
-- 若本次属于 `reconciliation_change`，则必须显式验证 truth classification 已更新。
+- 若 `runtime_event_type=reconciliation_update`，则必须显式验证 truth classification 已更新。
 - 该更新不得依赖 reconstructed truth 或 closeout duplication。
 
 ### `reconciliation_source_classified`
@@ -170,7 +170,7 @@ review_gate:
 - 存在未分类 `reconciliation` 来源
 - 存在 ontology drift
 - merge failure 缺少失效链、不变量或导航入口
-- reconciliation change 缺少 `CURRENT_BASELINE_updated`、`truth_classification_updated` 或 `reconciliation_source_classified`
+- `runtime_event_type=reconciliation_update` 时缺少 `CURRENT_BASELINE_updated`、`truth_classification_updated` 或 `reconciliation_source_classified`
 
 ### 需基线复核条件
 

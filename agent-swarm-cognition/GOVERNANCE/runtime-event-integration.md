@@ -81,7 +81,14 @@ runtime_event:
   affected_navigation_maps:
   affected_invalidation_chains:
 
+runtime_change:
+  changed_entity:
+  changed_flow:
+  changed_invariant:
+  changed_artifact_edges:
+
 required_cognition_actions:
+  - governance_review_artifact
   - governance_review
   - cognition_review_gate
   - drift_review

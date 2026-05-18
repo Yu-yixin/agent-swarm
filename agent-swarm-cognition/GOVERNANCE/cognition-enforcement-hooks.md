@@ -100,7 +100,8 @@ rule:
 
 ### `reconciliation_change`
 
-- 只要 `current / historical / superseded / reconciliation` 的状态边界变化，就命中
+- 这是 `runtime_event_type=reconciliation_update` 的 derived label。
+- 当 `runtime_event_type=reconciliation_update` 且涉及 `current / historical / superseded / reconciliation` 的状态边界变化时，必须命中。
 - 命中后必须先完成 `CURRENT_BASELINE_update`、`truth_classification_update` 与 `governance_review_verification`，不得先改 notes 再补分类
 
 ## 阻断条件
@@ -113,14 +114,14 @@ rule:
 - 使用未分类 truth source
 - 命中 drift signal 但未完成 drift review
 - merge failure 缺少非空失效链、不变量或导航入口
-- reconciliation change 缺少 `CURRENT_BASELINE_update`、`truth_classification_update` 或 `governance_review_verification`
+- `runtime_event_type=reconciliation_update` 时缺少 `CURRENT_BASELINE_update`、`truth_classification_update` 或 `governance_review_verification`
 
 ## 日常工程使用
 
 - 修改 `docs/runtime/*.md` 后，如触发 `runtime_contract_change` 或 `artifact_schema_change`，PR 或 closeout 不得视为闭合。
 - 发现 merge gate、auto merge 或 final gate 语义变化后，如影响现有导航或失效链，必须命中 `merge_gate_change` hook。
 - 调整失效链主链或传播解释后，必须命中 `invalidation_chain_change` hook，不能只改索引文本。
-- 发布对账更新后，必须命中 `reconciliation_change` hook，并同步 truth classification。
+- 发布对账更新后，若 `runtime_event_type=reconciliation_update`，必须命中 `reconciliation_change` 这个 derived hook label，并同步 truth classification。
 
 ## 与既有治理入口的衔接
 
