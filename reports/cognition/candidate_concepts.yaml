@@ -1,0 +1,2123 @@
+project:
+  name: automatic-cognition-note-planner-v1
+  generated_on: 2026-05-18
+scan_targets:
+  - agent-swarm-cognition/current-system-structure
+  - agent-swarm-cognition/GOVERNANCE
+  - agent-swarm-cognition/NOTE_CONTRACTS.md
+  - agent-swarm-cognition/ONTOLOGY.md
+  - reports/cognition/missing_note_inventory.yaml
+  - reports/cognition/non_graph_source_inventory.yaml
+summary:
+  candidate_count: 116
+  existing_note_count: 53
+  non_concept_count: 55
+candidates:
+  -
+    name: .artifacts/<run_id>/*
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+    source_locations:
+      - reports/cognition/non_graph_source_inventory.yaml
+    inferred_category: runtime_artifact_path
+    existing_note: false
+    graph_eligible: false
+    confidence: high
+  -
+    name: .artifacts/<run_id>/reactor/supervisor_digest.yaml
+    referenced_by:
+      - 工件总线
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
+    inferred_category: runtime_artifact_path
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: .artifacts/<run_id>/supervisor/final_gate.yaml
+    referenced_by:
+      - 工件总线
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
+    inferred_category: runtime_artifact_path
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: CURRENT_BASELINE
+    referenced_by:
+      - 发布对齐协议
+      - 发布对齐完整性审查
+      - 合并失败映射
+      - 治理评审产物
+      - 认知失真检测
+      - 认知强制钩子
+      - 认知更新协议
+      - 认知评审闸门
+      - 运行时事件集成
+      - 运行时事故映射
+      - 运行时变更分类
+      - 闸门验证的真相分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/发布对齐协议.md
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/认知评审闸门.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
+      - agent-swarm-cognition/GOVERNANCE/闸门验证的真相分类.md
+      - agent-swarm-cognition/REVIEWS/发布对齐完整性审查.md
+    inferred_category: cognition_document
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: GOVERNANCE.md
+    referenced_by:
+      - 工作树管理器
+      - 干净仓库状态不变量
+      - 未解析节点治理协议
+      - 运行时层级地图
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/未解析节点治理协议.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作树管理器.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/干净仓库状态不变量.md
+      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+    inferred_category: repository_release_pointer
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: LANGUAGE_POLICY
+    referenced_by:
+      - 显示层策略
+      - 未解析链接分类
+      - 治理评审产物
+      - 认知失真检测
+      - 认知更新协议
+      - 认知评审闸门
+      - 运行时事故映射
+      - 运行时变更分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/显示层策略.md
+      - agent-swarm-cognition/GOVERNANCE/未解析链接分类.md
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/认知评审闸门.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
+    inferred_category: cognition_document
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: NOTE_CONTRACTS
+    referenced_by:
+      - 显示层策略
+      - 未解析节点治理协议
+      - 未解析链接分类
+      - 本体稳定性审查
+      - 治理评审产物
+      - 认知失真检测
+      - 认知更新协议
+      - 认知评审闸门
+      - 运行时事故映射
+      - 运行时变更分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/显示层策略.md
+      - agent-swarm-cognition/GOVERNANCE/未解析节点治理协议.md
+      - agent-swarm-cognition/GOVERNANCE/未解析链接分类.md
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/认知评审闸门.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
+      - agent-swarm-cognition/REVIEWS/本体稳定性审查.md
+    inferred_category: cognition_document
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: ONTOLOGY
+    referenced_by:
+      - 显示层策略
+      - 未解析节点治理协议
+      - 未解析链接分类
+      - 本体稳定性审查
+      - 治理评审产物
+      - 认知失真检测
+      - 认知更新协议
+      - 认知评审闸门
+      - 运行时事故映射
+      - 运行时变更分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/显示层策略.md
+      - agent-swarm-cognition/GOVERNANCE/未解析节点治理协议.md
+      - agent-swarm-cognition/GOVERNANCE/未解析链接分类.md
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/认知评审闸门.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
+      - agent-swarm-cognition/REVIEWS/本体稳定性审查.md
+    inferred_category: cognition_document
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: PHASE_1_CLOSEOUT
+    referenced_by:
+      - 当前基线
+      - 当前系统结构
+    source_locations:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+      - agent-swarm-cognition/current-system-structure/当前系统结构.md
+    inferred_category: cognition_document
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: README.md
+    referenced_by:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+      - agent-swarm-cognition/current-system-structure/00-baseline/当前运行时基线.md
+      - 发布对齐协议
+      - 当前基线
+      - 当前运行时基线
+      - 未解析节点治理协议
+      - 认知失真检测
+      - 运行时层级地图
+    source_locations:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+      - agent-swarm-cognition/GOVERNANCE/发布对齐协议.md
+      - agent-swarm-cognition/GOVERNANCE/未解析节点治理协议.md
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/current-system-structure/00-baseline/当前运行时基线.md
+      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+      - reports/cognition/non_graph_source_inventory.yaml
+    inferred_category: repository_release_pointer
+    existing_note: false
+    graph_eligible: false
+    confidence: high
+  -
+    name: UPDATE_POLICY
+    referenced_by:
+      - 治理评审产物
+      - 认知失真检测
+      - 认知更新协议
+      - 认知评审闸门
+      - 运行时事故映射
+      - 运行时变更分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/认知评审闸门.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
+    inferred_category: cognition_document
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: agent_result.yaml
+    referenced_by:
+      - 工作者
+      - 工作者校验到最终闸门
+      - 运行时事故映射
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+    inferred_category: runtime_artifact_path
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: artifact_lineage.yaml
+    referenced_by:
+      - 多工作者执行流
+      - 多工作者监督器
+      - 工件血缘
+      - 工作者校验到最终闸门失效链
+      - 恢复决策
+      - 运行时事件集成
+      - 运行时变更分类
+      - 重放恢复流
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
+    inferred_category: runtime_artifact_path
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: auto_merge_result.yaml
+    referenced_by:
+      - 合并失败映射
+      - 合并闸门
+      - 多工作者执行流
+      - 多工作者监督器
+      - 工作者校验到最终闸门
+      - 最终闸门
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/合并闸门.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+    inferred_category: runtime_artifact_path
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: dag_execution_trace.yaml
+    referenced_by:
+      - 多工作者执行流
+      - 多工作者监督器
+      - 工作者校验到最终闸门
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+    inferred_category: runtime_artifact_path
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: docs/runtime/*
+    referenced_by:
+      - agent-swarm-cognition/GOVERNANCE
+      - agent-swarm-cognition/current-system-structure
+    source_locations:
+      - reports/cognition/non_graph_source_inventory.yaml
+    inferred_category: contract_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: high
+  -
+    name: docs/runtime/*.md
+    referenced_by:
+      - 认知失真检测
+      - 认知强制钩子
+      - 运行时事件集成
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+    inferred_category: contract_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: docs/runtime/...
+    referenced_by:
+      - 未解析节点治理协议
+      - 未解析链接分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/未解析节点治理协议.md
+      - agent-swarm-cognition/GOVERNANCE/未解析链接分类.md
+    inferred_category: contract_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: docs/runtime/artifact_bus_contract.md
+    referenced_by:
+      - 多工作者执行流
+      - 工件总线
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+    inferred_category: contract_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: docs/runtime/artifact_trust_contract.md
+    referenced_by:
+      - 认知失真检测
+      - 认知强制钩子
+      - 运行时事件集成
+      - 运行时变更分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
+    inferred_category: contract_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: docs/runtime/container_path_mapping.md
+    referenced_by:
+      - 工作树管理器
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作树管理器.md
+    inferred_category: contract_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: docs/runtime/dependency_dag_contract.md
+    referenced_by:
+      - 多工作者执行流
+      - 多工作者监督器
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+    inferred_category: contract_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: docs/runtime/failure_recovery_contract.md
+    referenced_by:
+      - 仅可信工件不变量
+      - 冻结基线引用不变量
+      - 合并失败映射
+      - 合并闸门
+      - 多工作者监督器
+      - 失效链索引
+      - 工件总线
+      - 工件血缘
+      - 工作者
+      - 工作者校验到最终闸门失效链
+      - 工作者状态
+      - 恢复决策
+      - 治理评审产物
+      - 认知失真检测
+      - 认知强制钩子
+      - 认知更新协议
+      - 运行时事件集成
+      - 运行时事故映射
+      - 运行时信任地图
+      - 运行时变更分类
+      - 运行状态
+      - 重放恢复流
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/合并闸门.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/运行状态.md
+      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
+      - agent-swarm-cognition/current-system-structure/失效链索引.md
+      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
+    inferred_category: contract_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: docs/runtime/merge_gate_contract.md
+    referenced_by:
+      - 冻结基线引用不变量
+      - 合并失败映射
+      - 合并闸门
+      - 多工作者执行流
+      - 多工作者监督器
+      - 工作者校验到最终闸门
+      - 工作者校验到最终闸门失效链
+      - 工作者状态
+      - 干净仓库状态不变量
+      - 未解析节点治理协议
+      - 未解析链接分类
+      - 治理评审产物
+      - 笔记契约
+      - 认知失真检测
+      - 认知强制钩子
+      - 认知更新协议
+      - 认知笔记写作契约
+      - 运行时事件集成
+      - 运行时事故映射
+      - 运行时信任地图
+      - 运行时变更分类
+      - 运行时层级地图
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/未解析节点治理协议.md
+      - agent-swarm-cognition/GOVERNANCE/未解析链接分类.md
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
+      - agent-swarm-cognition/NOTE_CONTRACTS.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/合并闸门.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/干净仓库状态不变量.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
+      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
+      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
+      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+      - docs/governance/cognition_note_authoring_contract.md
+    inferred_category: contract_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: docs/runtime/multi_worker_contract.md
+    referenced_by:
+      - 多工作者执行流
+      - 多工作者监督器
+      - 工作者
+      - 认知失真检测
+      - 运行时变更分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+    inferred_category: contract_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: docs/runtime/reactor_contract.md
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - 反应器
+      - 工作者校验到最终闸门
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - reports/cognition/non_graph_source_inventory.yaml
+    inferred_category: contract_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: high
+  -
+    name: docs/runtime/replay_state_contract.md
+    referenced_by:
+      - 仅可信工件不变量
+      - 失效链索引
+      - 工件血缘
+      - 工作者状态
+      - 恢复决策
+      - 最终闸门
+      - 治理评审产物
+      - 认知失真检测
+      - 认知强制钩子
+      - 认知更新协议
+      - 运行时事件集成
+      - 运行时事故映射
+      - 运行时变更分类
+      - 运行状态
+      - 重放恢复流
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/运行状态.md
+      - agent-swarm-cognition/current-system-structure/失效链索引.md
+    inferred_category: contract_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: docs/runtime/runtime_contract.md
+    referenced_by:
+      - 工作者
+      - 工作者校验到最终闸门
+      - 治理评审产物
+      - 认知失真检测
+      - 认知强制钩子
+      - 认知更新协议
+      - 运行时事件集成
+      - 运行时事故映射
+      - 运行时变更分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+    inferred_category: contract_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: docs/runtime/supervisor_artifact_contract.md
+    referenced_by:
+      - 最终闸门
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+    inferred_category: contract_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: docs/runtime/supervisor_digest_contract.md
+    referenced_by:
+      - 反应器
+      - 多工作者监督器
+      - 工作者校验到最终闸门
+      - 最终闸门
+      - 认知强制钩子
+      - 运行时事件集成
+      - 运行时事故映射
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+    inferred_category: contract_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: final_gate.yaml
+    referenced_by:
+      - 合并失败映射
+      - 多工作者执行流
+      - 多工作者监督器
+      - 工作者校验到最终闸门
+      - 工作者校验到最终闸门失效链
+      - 最终闸门
+      - 运行时事故映射
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
+    inferred_category: runtime_artifact_path
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: merge_gate.yaml
+    referenced_by:
+      - 合并失败映射
+      - 合并闸门
+      - 多工作者执行流
+      - 多工作者监督器
+      - 工作者校验到最终闸门
+      - 工作者校验到最终闸门失效链
+      - 最终闸门
+      - 认知强制钩子
+      - 运行时事故映射
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/合并闸门.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
+    inferred_category: runtime_artifact_path
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: merge_gate.yaml / auto_merge_result.yaml
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/合并闸门.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+    source_locations:
+      - reports/cognition/non_graph_source_inventory.yaml
+    inferred_category: runtime_artifact_path
+    existing_note: false
+    graph_eligible: false
+    confidence: high
+  -
+    name: metrics.yaml
+    referenced_by:
+      - 工作者
+      - 工作者校验到最终闸门
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+    inferred_category: runtime_artifact_path
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: recovery_decision.yaml
+    referenced_by:
+      - 合并失败映射
+      - 多工作者监督器
+      - 恢复决策
+      - 最终闸门
+      - 运行时事件集成
+      - 运行时事故映射
+      - 重放恢复流
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+    inferred_category: runtime_artifact_path
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: replay_execution_trace.yaml
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - 多工作者监督器
+      - 最终闸门
+      - 运行时事件集成
+      - 重放恢复流
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - reports/cognition/non_graph_source_inventory.yaml
+    inferred_category: runtime_artifact_path
+    existing_note: false
+    graph_eligible: false
+    confidence: high
+  -
+    name: reports/runtime/*
+    referenced_by:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+      - agent-swarm-cognition/current-system-structure/00-baseline/当前运行时基线.md
+    source_locations:
+      - reports/cognition/non_graph_source_inventory.yaml
+    inferred_category: release_artifact
+    existing_note: false
+    graph_eligible: false
+    confidence: high
+  -
+    name: reports/runtime/...
+    referenced_by:
+      - 未解析节点治理协议
+      - 未解析链接分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/未解析节点治理协议.md
+      - agent-swarm-cognition/GOVERNANCE/未解析链接分类.md
+    inferred_category: release_artifact
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: reports/runtime/parallel_execution_auto_merge_retry_closeout.md
+    referenced_by:
+      - 当前基线
+    source_locations:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+    inferred_category: release_artifact
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: reports/runtime/parallel_execution_merge_closeout.md
+    referenced_by:
+      - 当前基线
+    source_locations:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+    inferred_category: release_artifact
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: reports/runtime/parallel_execution_release_reconciliation.md
+    referenced_by:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+      - agent-swarm-cognition/current-system-structure/00-baseline/当前运行时基线.md
+      - 发布对齐协议
+      - 当前基线
+      - 当前运行时基线
+      - 治理评审产物
+      - 运行时事件集成
+      - 运行时事故映射
+    source_locations:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+      - agent-swarm-cognition/GOVERNANCE/发布对齐协议.md
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/current-system-structure/00-baseline/当前运行时基线.md
+      - reports/cognition/non_graph_source_inventory.yaml
+    inferred_category: release_artifact
+    existing_note: false
+    graph_eligible: false
+    confidence: high
+  -
+    name: reports/runtime/parallel_execution_self_review_and_merge.md
+    referenced_by:
+      - 当前基线
+    source_locations:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+    inferred_category: release_artifact
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: reports/runtime/parallel_execution_v1_main_branch_closeout.md
+    referenced_by:
+      - 当前基线
+    source_locations:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+    inferred_category: release_artifact
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: reports/runtime/parallel_execution_v1_release_closeout.md
+    referenced_by:
+      - 发布对齐协议
+      - 当前基线
+      - 当前运行时基线
+    source_locations:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+      - agent-swarm-cognition/GOVERNANCE/发布对齐协议.md
+      - agent-swarm-cognition/current-system-structure/00-baseline/当前运行时基线.md
+    inferred_category: release_artifact
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: reports/runtime/runtime_release_index.yaml
+    referenced_by:
+      - 发布对齐协议
+      - 当前基线
+      - 当前运行时基线
+      - 治理评审产物
+      - 认知失真检测
+      - 运行时事件集成
+      - 运行时事故映射
+      - 运行时变更分类
+    source_locations:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+      - agent-swarm-cognition/GOVERNANCE/发布对齐协议.md
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
+      - agent-swarm-cognition/current-system-structure/00-baseline/当前运行时基线.md
+    inferred_category: release_artifact
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: run_state.yaml
+    referenced_by:
+      - 冻结基线引用不变量
+      - 合并闸门
+      - 多工作者执行流
+      - 多工作者监督器
+      - 恢复决策
+      - 运行状态
+      - 重放恢复流
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/合并闸门.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/运行状态.md
+    inferred_category: runtime_artifact_path
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: src/*
+    referenced_by:
+      - agent-swarm-cognition/GOVERNANCE
+      - agent-swarm-cognition/current-system-structure
+    source_locations:
+      - reports/cognition/non_graph_source_inventory.yaml
+    inferred_category: runtime_source_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: high
+  -
+    name: src/...
+    referenced_by:
+      - 未解析节点治理协议
+      - 未解析链接分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/未解析节点治理协议.md
+      - agent-swarm-cognition/GOVERNANCE/未解析链接分类.md
+    inferred_category: runtime_source_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: src/swarm_orchestrator/orchestrator.py
+    referenced_by:
+      - 多工作者监督器
+      - 当前基线
+    source_locations:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+    inferred_category: runtime_source_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: src/swarm_orchestrator/reactor/digest.py
+    referenced_by:
+      - 反应器
+      - 工作者校验到最终闸门
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+    inferred_category: runtime_source_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: src/swarm_orchestrator/runtime/artifact_bus.py
+    referenced_by:
+      - 工件总线
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
+    inferred_category: runtime_source_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: src/swarm_orchestrator/runtime/merge_gate.py
+    referenced_by:
+      - 冻结基线引用不变量
+      - 合并闸门
+      - 失效链索引
+      - 工作者校验到最终闸门
+      - 工作者校验到最终闸门失效链
+      - 干净仓库状态不变量
+      - 运行时信任地图
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/合并闸门.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/干净仓库状态不变量.md
+      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
+      - agent-swarm-cognition/current-system-structure/失效链索引.md
+      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
+    inferred_category: runtime_source_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: src/swarm_orchestrator/runtime/multi_worker.py
+    referenced_by:
+      - 仅可信工件不变量
+      - 冻结基线引用不变量
+      - 多工作者执行流
+      - 多工作者监督器
+      - 失效链索引
+      - 工作者
+      - 工作者校验到最终闸门失效链
+      - 运行时信任地图
+      - 运行时层级地图
+      - 重放恢复流
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
+      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
+      - agent-swarm-cognition/current-system-structure/失效链索引.md
+      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
+      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+    inferred_category: runtime_source_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: src/swarm_orchestrator/runtime/replay/planner.py
+    referenced_by:
+      - 恢复决策
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+    inferred_category: runtime_source_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: src/swarm_orchestrator/runtime/result_validation.py
+    referenced_by:
+      - 工作者校验到最终闸门
+      - 工作者校验到最终闸门失效链
+      - 运行时信任地图
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
+      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
+    inferred_category: runtime_source_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: src/swarm_orchestrator/runtime/state/recovery_state.py
+    referenced_by:
+      - 仅可信工件不变量
+      - 冻结基线引用不变量
+      - 失效链索引
+      - 工件血缘
+      - 工作者
+      - 工作者状态
+      - 恢复决策
+      - 运行状态
+      - 重放恢复流
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/运行状态.md
+      - agent-swarm-cognition/current-system-structure/失效链索引.md
+    inferred_category: runtime_source_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: src/swarm_orchestrator/runtime/supervisor_digest_gate.py
+    referenced_by:
+      - 反应器
+      - 工作者校验到最终闸门
+      - 工作者校验到最终闸门失效链
+      - 最终闸门
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
+    inferred_category: runtime_source_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: src/swarm_orchestrator/worktree.py
+    referenced_by:
+      - 工作树管理器
+      - 干净仓库状态不变量
+      - 当前基线
+      - 运行时层级地图
+    source_locations:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作树管理器.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/干净仓库状态不变量.md
+      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+    inferred_category: runtime_source_reference
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: supervisor_digest.yaml
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - 反应器
+      - 多工作者执行流
+      - 工作者校验到最终闸门
+      - 工作者校验到最终闸门失效链
+      - 最终闸门
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
+      - reports/cognition/non_graph_source_inventory.yaml
+    inferred_category: runtime_artifact_path
+    existing_note: false
+    graph_eligible: false
+    confidence: high
+  -
+    name: verification.yaml
+    referenced_by:
+      - 工作者
+      - 工作者校验到最终闸门
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+    inferred_category: runtime_artifact_path
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: worker_state.yaml
+    referenced_by:
+      - 合并失败映射
+      - 合并闸门
+      - 多工作者执行流
+      - 多工作者监督器
+      - 工作者
+      - 工作者校验到最终闸门失效链
+      - 工作者状态
+      - 恢复决策
+      - 运行时事件集成
+      - 运行时事故映射
+      - 重放恢复流
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/合并闸门.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
+    inferred_category: runtime_artifact_path
+    existing_note: false
+    graph_eligible: false
+    confidence: low
+  -
+    name: 仅可信工件不变量
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+      - 工件血缘
+      - 重放恢复流
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
+      - reports/cognition/missing_note_inventory.yaml
+    inferred_category: invariant
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 冻结基线引用不变量
+    referenced_by:
+      - 仅可信工件不变量
+      - 合并失败映射
+      - 失效链索引
+      - 运行时事故映射
+      - 运行时层级地图
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md
+      - agent-swarm-cognition/current-system-structure/失效链索引.md
+      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+    inferred_category: invariant
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 分类权威收敛
+    referenced_by:
+      - 治理评审产物
+      - 治理路径收敛
+      - 认知强制钩子
+      - 认知更新协议
+      - 运行时事件集成
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/分类权威收敛.md
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/治理路径收敛.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 反应器
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
+      - 多工作者监督器
+      - 工件总线
+      - 工作者
+      - 工作者校验到最终闸门
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - reports/cognition/missing_note_inventory.yaml
+    inferred_category: entity
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 发布对齐协议
+    referenced_by:
+      - 发布对齐完整性审查
+      - 治理路径唯一性审查
+      - 规范运行时入口
+      - 运行时事件集成
+      - 运行时闭环完整性审查
+      - 闸门验证的真相分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/发布对齐协议.md
+      - agent-swarm-cognition/GOVERNANCE/规范运行时入口.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/闸门验证的真相分类.md
+      - agent-swarm-cognition/REVIEWS/发布对齐完整性审查.md
+      - agent-swarm-cognition/REVIEWS/治理路径唯一性审查.md
+      - agent-swarm-cognition/REVIEWS/运行时闭环完整性审查.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 发布对齐完整性审查
+    referenced_by:
+      - 闸门验证的真相分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/闸门验证的真相分类.md
+      - agent-swarm-cognition/REVIEWS/发布对齐完整性审查.md
+    inferred_category: review
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 合并失败映射
+    referenced_by:
+      - 合并失败映射完整性审查
+      - 强制失效链映射
+      - 本体稳定性审查
+      - 规范运行时入口
+      - 运行时事件集成
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/强制失效链映射.md
+      - agent-swarm-cognition/GOVERNANCE/规范运行时入口.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/REVIEWS/合并失败映射完整性审查.md
+      - agent-swarm-cognition/REVIEWS/本体稳定性审查.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 合并失败映射完整性审查
+    referenced_by:
+      - 强制失效链映射
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/强制失效链映射.md
+      - agent-swarm-cognition/REVIEWS/合并失败映射完整性审查.md
+    inferred_category: review
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 合并闸门
+    referenced_by:
+      - 反应器
+      - 合并失败映射
+      - 失效链索引
+      - 工作者
+      - 最终闸门
+      - 运行时信任地图
+      - 运行时层级地图
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/合并闸门.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - agent-swarm-cognition/current-system-structure/失效链索引.md
+      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
+      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+    inferred_category: entity
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 多工作者执行流
+    referenced_by:
+      - 工作者
+      - 工作者状态
+      - 运行时信任地图
+      - 运行时层级地图
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
+      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
+      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+    inferred_category: flow
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 多工作者监督器
+    referenced_by:
+      - 反应器
+      - 工作者
+      - 工作者状态
+      - 最终闸门
+      - 运行时层级地图
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+    inferred_category: entity
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 失效链索引
+    referenced_by:
+      - 合并失败映射
+      - 当前系统结构
+      - 认知失真检测
+      - 认知强制钩子
+      - 认知更新协议
+      - 运行时事故映射
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/current-system-structure/失效链索引.md
+      - agent-swarm-cognition/current-system-structure/当前系统结构.md
+    inferred_category: cognition_document
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 工件总线
+    referenced_by:
+      - 反应器
+      - 工作者
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+    inferred_category: entity
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 工件血缘
+    referenced_by:
+      - 仅可信工件不变量
+      - 失效链索引
+      - 工作者
+      - 工作者状态
+      - 恢复决策
+      - 运行时信任地图
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工件血缘.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+      - agent-swarm-cognition/current-system-structure/失效链索引.md
+      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
+    inferred_category: artifact
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 工作树管理器
+    referenced_by:
+      - 运行时层级地图
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作树管理器.md
+      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+    inferred_category: entity
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 工作树隔离不变量
+    referenced_by:
+      - agent-swarm-cognition/WORKSPACE_ISOLATION.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作树管理器.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/干净仓库状态不变量.md
+    source_locations:
+      - reports/cognition/missing_note_inventory.yaml
+    inferred_category: governance_concept
+    existing_note: false
+    graph_eligible: true
+    confidence: high
+  -
+    name: 工作者
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/合并闸门.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
+      - 仅可信工件不变量
+      - 反应器
+      - 多工作者监督器
+      - 工件总线
+      - 工作者校验到最终闸门
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - reports/cognition/missing_note_inventory.yaml
+    inferred_category: entity
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 工作者校验到最终闸门
+    referenced_by:
+      - 仅可信工件不变量
+      - 反应器
+      - 合并失败映射
+      - 工作者
+      - 最终闸门
+      - 运行时事故映射
+      - 运行时信任地图
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
+    inferred_category: flow
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 工作者校验到最终闸门失效链
+    referenced_by:
+      - 仅可信工件不变量
+      - 反应器
+      - 合并失败映射
+      - 失效链索引
+      - 认知失真检测
+      - 认知强制钩子
+      - 运行时事故映射
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
+      - agent-swarm-cognition/current-system-structure/失效链索引.md
+    inferred_category: impact
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 工作者状态
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - 仅可信工件不变量
+      - 多工作者执行流
+      - 多工作者监督器
+      - 工件总线
+      - 工作者
+      - 恢复决策
+      - 重放恢复流
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工件总线.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+      - reports/cognition/missing_note_inventory.yaml
+    inferred_category: artifact
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 干净仓库状态不变量
+    referenced_by:
+      - 仅可信工件不变量
+      - 运行时层级地图
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/干净仓库状态不变量.md
+      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+    inferred_category: invariant
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 强制失效链映射
+    referenced_by:
+      - 合并失败映射
+      - 认知强制钩子
+      - 认知更新协议
+      - 认知评审闸门
+      - 运行时事件集成
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/强制失效链映射.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/认知评审闸门.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 当前基线
+    referenced_by: []
+    source_locations:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+    inferred_category: cognition_document
+    existing_note: false
+    graph_eligible: false
+    confidence: medium
+  -
+    name: 当前系统结构
+    referenced_by:
+      - 当前基线
+      - 显示层策略
+      - 认知更新协议
+    source_locations:
+      - agent-swarm-cognition/CURRENT_BASELINE.md
+      - agent-swarm-cognition/GOVERNANCE/显示层策略.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/current-system-structure/当前系统结构.md
+    inferred_category: cognition_document
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 当前运行时基线
+    referenced_by:
+      - 发布对齐协议
+      - 失效链索引
+      - 认知强制钩子
+      - 运行时事故映射
+      - 运行时信任地图
+      - 运行时层级地图
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/发布对齐协议.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/current-system-structure/00-baseline/当前运行时基线.md
+      - agent-swarm-cognition/current-system-structure/失效链索引.md
+      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
+      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+    inferred_category: baseline
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 恢复决策
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - 仅可信工件不变量
+      - 多工作者监督器
+      - 最终闸门
+      - 重放恢复流
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - reports/cognition/missing_note_inventory.yaml
+    inferred_category: artifact
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 恢复规划器
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+    source_locations:
+      - reports/cognition/missing_note_inventory.yaml
+    inferred_category: architecture_cognition
+    existing_note: false
+    graph_eligible: true
+    confidence: high
+  -
+    name: 显示层策略
+    referenced_by:
+      - 未解析节点治理协议
+      - 未解析链接分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/显示层策略.md
+      - agent-swarm-cognition/GOVERNANCE/未解析节点治理协议.md
+      - agent-swarm-cognition/GOVERNANCE/未解析链接分类.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 最终闸门
+    referenced_by:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
+      - 反应器
+      - 多工作者执行流
+      - 多工作者监督器
+      - 恢复决策
+      - 运行时信任地图
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/反应器.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/多工作者监督器.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/多工作者执行流.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
+      - reports/cognition/missing_note_inventory.yaml
+    inferred_category: artifact
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 最终闸门流
+    referenced_by:
+      - agent-swarm-cognition/ONTOLOGY.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/工作者校验到最终闸门.md
+    source_locations:
+      - reports/cognition/missing_note_inventory.yaml
+    inferred_category: covered_by_existing_note
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 未解析节点治理协议
+    referenced_by:
+      - 未解析链接分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/未解析节点治理协议.md
+      - agent-swarm-cognition/GOVERNANCE/未解析链接分类.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 未解析链接分类
+    referenced_by:
+      - 未解析节点治理协议
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/未解析节点治理协议.md
+      - agent-swarm-cognition/GOVERNANCE/未解析链接分类.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 本体稳定性审查
+    referenced_by: []
+    source_locations:
+      - agent-swarm-cognition/REVIEWS/本体稳定性审查.md
+    inferred_category: review
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 本体结构
+    referenced_by: []
+    source_locations:
+      - agent-swarm-cognition/ONTOLOGY.md
+    inferred_category: cognition_document
+    existing_note: false
+    graph_eligible: false
+    confidence: medium
+  -
+    name: 治理评审产物
+    referenced_by:
+      - 分类权威收敛
+      - 发布对齐协议
+      - 发布对齐完整性审查
+      - 合并失败映射
+      - 强制失效链映射
+      - 治理路径唯一性审查
+      - 治理路径收敛
+      - 规范运行时入口
+      - 认知强制钩子
+      - 认知更新协议
+      - 认知评审闸门
+      - 运行时事件集成
+      - 运行时事故映射
+      - 运行时闭环完整性审查
+      - 闸门验证的真相分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/分类权威收敛.md
+      - agent-swarm-cognition/GOVERNANCE/发布对齐协议.md
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/强制失效链映射.md
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/治理路径收敛.md
+      - agent-swarm-cognition/GOVERNANCE/规范运行时入口.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/认知评审闸门.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/GOVERNANCE/闸门验证的真相分类.md
+      - agent-swarm-cognition/REVIEWS/发布对齐完整性审查.md
+      - agent-swarm-cognition/REVIEWS/治理路径唯一性审查.md
+      - agent-swarm-cognition/REVIEWS/运行时闭环完整性审查.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 治理路径唯一性审查
+    referenced_by:
+      - 分类权威收敛
+      - 治理路径收敛
+      - 规范运行时入口
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/分类权威收敛.md
+      - agent-swarm-cognition/GOVERNANCE/治理路径收敛.md
+      - agent-swarm-cognition/GOVERNANCE/规范运行时入口.md
+      - agent-swarm-cognition/REVIEWS/治理路径唯一性审查.md
+    inferred_category: review
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 治理路径收敛
+    referenced_by:
+      - 认知更新协议
+      - 认知评审闸门
+      - 运行时事件集成
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/治理路径收敛.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/认知评审闸门.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 确定性失败码不变量
+    referenced_by:
+      - agent-swarm-cognition/ONTOLOGY.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/最终闸门.md
+      - agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md
+    source_locations:
+      - reports/cognition/missing_note_inventory.yaml
+    inferred_category: governance_concept
+    existing_note: false
+    graph_eligible: true
+    confidence: high
+  -
+    name: 笔记契约
+    referenced_by: []
+    source_locations:
+      - agent-swarm-cognition/NOTE_CONTRACTS.md
+    inferred_category: cognition_document
+    existing_note: false
+    graph_eligible: false
+    confidence: medium
+  -
+    name: 规划器
+    referenced_by:
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/ONTOLOGY.md
+      - agent-swarm-cognition/REVIEWS/本体稳定性审查.md
+    source_locations:
+      - reports/cognition/missing_note_inventory.yaml
+    inferred_category: excluded_planner_abstraction
+    existing_note: false
+    graph_eligible: false
+    confidence: high
+  -
+    name: 规范运行时入口
+    referenced_by:
+      - 发布对齐协议
+      - 合并失败映射
+      - 治理评审产物
+      - 治理路径收敛
+      - 认知强制钩子
+      - 认知更新协议
+      - 认知评审闸门
+      - 运行时事件集成
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/发布对齐协议.md
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/治理路径收敛.md
+      - agent-swarm-cognition/GOVERNANCE/规范运行时入口.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/认知评审闸门.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 认知失真检测
+    referenced_by:
+      - 发布对齐协议
+      - 治理评审产物
+      - 认知强制钩子
+      - 认知更新协议
+      - 认知评审闸门
+      - 运行时事件集成
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/发布对齐协议.md
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/认知评审闸门.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 认知强制钩子
+    referenced_by:
+      - 分类权威收敛
+      - 治理路径唯一性审查
+      - 规范运行时入口
+      - 运行时闭环完整性审查
+      - 闸门验证的真相分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/分类权威收敛.md
+      - agent-swarm-cognition/GOVERNANCE/规范运行时入口.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/闸门验证的真相分类.md
+      - agent-swarm-cognition/REVIEWS/治理路径唯一性审查.md
+      - agent-swarm-cognition/REVIEWS/运行时闭环完整性审查.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 认知更新协议
+    referenced_by:
+      - 发布对齐协议
+      - 发布对齐完整性审查
+      - 合并失败映射
+      - 强制失效链映射
+      - 治理评审产物
+      - 治理路径唯一性审查
+      - 治理路径收敛
+      - 规范运行时入口
+      - 认知失真检测
+      - 认知强制钩子
+      - 认知评审闸门
+      - 运行时事件集成
+      - 运行时事故映射
+      - 运行时闭环完整性审查
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/发布对齐协议.md
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/强制失效链映射.md
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/治理路径收敛.md
+      - agent-swarm-cognition/GOVERNANCE/规范运行时入口.md
+      - agent-swarm-cognition/GOVERNANCE/认知失真检测.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/认知评审闸门.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/REVIEWS/发布对齐完整性审查.md
+      - agent-swarm-cognition/REVIEWS/治理路径唯一性审查.md
+      - agent-swarm-cognition/REVIEWS/运行时闭环完整性审查.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 认知笔记写作契约
+    referenced_by: []
+    source_locations:
+      - docs/governance/cognition_note_authoring_contract.md
+    inferred_category: cognition_document
+    existing_note: false
+    graph_eligible: false
+    confidence: medium
+  -
+    name: 认知评审闸门
+    referenced_by:
+      - 分类权威收敛
+      - 发布对齐协议
+      - 发布对齐完整性审查
+      - 合并失败映射
+      - 合并失败映射完整性审查
+      - 强制失效链映射
+      - 本体稳定性审查
+      - 治理评审产物
+      - 治理路径唯一性审查
+      - 治理路径收敛
+      - 规范运行时入口
+      - 认知强制钩子
+      - 认知更新协议
+      - 运行时事件集成
+      - 运行时事故映射
+      - 运行时闭环完整性审查
+      - 闸门验证的真相分类
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/分类权威收敛.md
+      - agent-swarm-cognition/GOVERNANCE/发布对齐协议.md
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/强制失效链映射.md
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/治理路径收敛.md
+      - agent-swarm-cognition/GOVERNANCE/规范运行时入口.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/认知评审闸门.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/GOVERNANCE/闸门验证的真相分类.md
+      - agent-swarm-cognition/REVIEWS/发布对齐完整性审查.md
+      - agent-swarm-cognition/REVIEWS/合并失败映射完整性审查.md
+      - agent-swarm-cognition/REVIEWS/本体稳定性审查.md
+      - agent-swarm-cognition/REVIEWS/治理路径唯一性审查.md
+      - agent-swarm-cognition/REVIEWS/运行时闭环完整性审查.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 运行时事件集成
+    referenced_by:
+      - 分类权威收敛
+      - 合并失败映射完整性审查
+      - 强制失效链映射
+      - 本体稳定性审查
+      - 治理路径唯一性审查
+      - 规范运行时入口
+      - 运行时闭环完整性审查
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/分类权威收敛.md
+      - agent-swarm-cognition/GOVERNANCE/强制失效链映射.md
+      - agent-swarm-cognition/GOVERNANCE/规范运行时入口.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/REVIEWS/合并失败映射完整性审查.md
+      - agent-swarm-cognition/REVIEWS/本体稳定性审查.md
+      - agent-swarm-cognition/REVIEWS/治理路径唯一性审查.md
+      - agent-swarm-cognition/REVIEWS/运行时闭环完整性审查.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 运行时事故映射
+    referenced_by:
+      - 分类权威收敛
+      - 发布对齐协议
+      - 发布对齐完整性审查
+      - 合并失败映射
+      - 合并失败映射完整性审查
+      - 强制失效链映射
+      - 治理评审产物
+      - 治理路径唯一性审查
+      - 规范运行时入口
+      - 认知强制钩子
+      - 认知更新协议
+      - 认知评审闸门
+      - 运行时事件集成
+      - 运行时闭环完整性审查
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/分类权威收敛.md
+      - agent-swarm-cognition/GOVERNANCE/发布对齐协议.md
+      - agent-swarm-cognition/GOVERNANCE/合并失败映射.md
+      - agent-swarm-cognition/GOVERNANCE/强制失效链映射.md
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/规范运行时入口.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/认知评审闸门.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/REVIEWS/发布对齐完整性审查.md
+      - agent-swarm-cognition/REVIEWS/合并失败映射完整性审查.md
+      - agent-swarm-cognition/REVIEWS/治理路径唯一性审查.md
+      - agent-swarm-cognition/REVIEWS/运行时闭环完整性审查.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 运行时信任地图
+    referenced_by:
+      - 当前系统结构
+      - 认知更新协议
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/current-system-structure/当前系统结构.md
+      - agent-swarm-cognition/current-system-structure/运行时信任地图.md
+    inferred_category: cognition_document
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 运行时变更分类
+    referenced_by:
+      - 治理评审产物
+      - 认知强制钩子
+      - 认知更新协议
+      - 认知评审闸门
+      - 运行时事件集成
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/认知评审闸门.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/运行时变更分类.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 运行时层级地图
+    referenced_by:
+      - 当前系统结构
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/当前系统结构.md
+      - agent-swarm-cognition/current-system-structure/运行时层级地图.md
+    inferred_category: cognition_document
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 运行时闭环完整性审查
+    referenced_by:
+      - 规范运行时入口
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/规范运行时入口.md
+      - agent-swarm-cognition/REVIEWS/运行时闭环完整性审查.md
+    inferred_category: review
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 运行状态
+    referenced_by:
+      - 失效链索引
+    source_locations:
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/运行状态.md
+      - agent-swarm-cognition/current-system-structure/失效链索引.md
+    inferred_category: artifact
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 重放恢复流
+    referenced_by:
+      - 仅可信工件不变量
+      - 失效链索引
+      - 工作者
+      - 工作者状态
+      - 恢复决策
+      - 运行时事故映射
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/运行时事故映射.md
+      - agent-swarm-cognition/current-system-structure/01-runtime-entities/工作者.md
+      - agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md
+      - agent-swarm-cognition/current-system-structure/03-governance-invariants/仅可信工件不变量.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/工作者状态.md
+      - agent-swarm-cognition/current-system-structure/04-state-artifacts/恢复决策.md
+      - agent-swarm-cognition/current-system-structure/失效链索引.md
+    inferred_category: flow
+    existing_note: true
+    graph_eligible: true
+    confidence: high
+  -
+    name: 闸门验证的真相分类
+    referenced_by:
+      - 发布对齐协议
+      - 治理评审产物
+      - 认知强制钩子
+      - 认知更新协议
+      - 认知评审闸门
+      - 运行时事件集成
+    source_locations:
+      - agent-swarm-cognition/GOVERNANCE/发布对齐协议.md
+      - agent-swarm-cognition/GOVERNANCE/治理评审产物.md
+      - agent-swarm-cognition/GOVERNANCE/认知强制钩子.md
+      - agent-swarm-cognition/GOVERNANCE/认知更新协议.md
+      - agent-swarm-cognition/GOVERNANCE/认知评审闸门.md
+      - agent-swarm-cognition/GOVERNANCE/运行时事件集成.md
+      - agent-swarm-cognition/GOVERNANCE/闸门验证的真相分类.md
+    inferred_category: governance
+    existing_note: true
+    graph_eligible: true
+    confidence: high

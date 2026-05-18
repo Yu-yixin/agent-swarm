@@ -1,0 +1,4052 @@
+{
+  "generated_on": "2026-05-18",
+  "note_count": 56,
+  "candidate_count": 116,
+  "graph_eligible_count": 56,
+  "plain_source_reference_count": 55,
+  "nodes": [
+    {
+      "name": ".artifacts/<run_id>/*",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_artifact_path"
+    },
+    {
+      "name": ".artifacts/<run_id>/reactor/supervisor_digest.yaml",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_artifact_path"
+    },
+    {
+      "name": ".artifacts/<run_id>/supervisor/final_gate.yaml",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_artifact_path"
+    },
+    {
+      "name": "CURRENT_BASELINE",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "cognition_document"
+    },
+    {
+      "name": "GOVERNANCE.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "repository_release_pointer"
+    },
+    {
+      "name": "LANGUAGE_POLICY",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "cognition_document"
+    },
+    {
+      "name": "NOTE_CONTRACTS",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "cognition_document"
+    },
+    {
+      "name": "ONTOLOGY",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "cognition_document"
+    },
+    {
+      "name": "PHASE_1_CLOSEOUT",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "cognition_document"
+    },
+    {
+      "name": "README.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "repository_release_pointer"
+    },
+    {
+      "name": "UPDATE_POLICY",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "cognition_document"
+    },
+    {
+      "name": "agent_result.yaml",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_artifact_path"
+    },
+    {
+      "name": "artifact_lineage.yaml",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_artifact_path"
+    },
+    {
+      "name": "auto_merge_result.yaml",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_artifact_path"
+    },
+    {
+      "name": "dag_execution_trace.yaml",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_artifact_path"
+    },
+    {
+      "name": "docs/runtime/*",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "contract_reference"
+    },
+    {
+      "name": "docs/runtime/*.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "contract_reference"
+    },
+    {
+      "name": "docs/runtime/...",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "contract_reference"
+    },
+    {
+      "name": "docs/runtime/artifact_bus_contract.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "contract_reference"
+    },
+    {
+      "name": "docs/runtime/artifact_trust_contract.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "contract_reference"
+    },
+    {
+      "name": "docs/runtime/container_path_mapping.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "contract_reference"
+    },
+    {
+      "name": "docs/runtime/dependency_dag_contract.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "contract_reference"
+    },
+    {
+      "name": "docs/runtime/failure_recovery_contract.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "contract_reference"
+    },
+    {
+      "name": "docs/runtime/merge_gate_contract.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "contract_reference"
+    },
+    {
+      "name": "docs/runtime/multi_worker_contract.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "contract_reference"
+    },
+    {
+      "name": "docs/runtime/reactor_contract.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "contract_reference"
+    },
+    {
+      "name": "docs/runtime/replay_state_contract.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "contract_reference"
+    },
+    {
+      "name": "docs/runtime/runtime_contract.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "contract_reference"
+    },
+    {
+      "name": "docs/runtime/supervisor_artifact_contract.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "contract_reference"
+    },
+    {
+      "name": "docs/runtime/supervisor_digest_contract.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "contract_reference"
+    },
+    {
+      "name": "final_gate.yaml",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_artifact_path"
+    },
+    {
+      "name": "merge_gate.yaml",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_artifact_path"
+    },
+    {
+      "name": "merge_gate.yaml / auto_merge_result.yaml",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_artifact_path"
+    },
+    {
+      "name": "metrics.yaml",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_artifact_path"
+    },
+    {
+      "name": "recovery_decision.yaml",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_artifact_path"
+    },
+    {
+      "name": "replay_execution_trace.yaml",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_artifact_path"
+    },
+    {
+      "name": "reports/runtime/*",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "release_artifact"
+    },
+    {
+      "name": "reports/runtime/...",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "release_artifact"
+    },
+    {
+      "name": "reports/runtime/parallel_execution_auto_merge_retry_closeout.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "release_artifact"
+    },
+    {
+      "name": "reports/runtime/parallel_execution_merge_closeout.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "release_artifact"
+    },
+    {
+      "name": "reports/runtime/parallel_execution_release_reconciliation.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "release_artifact"
+    },
+    {
+      "name": "reports/runtime/parallel_execution_self_review_and_merge.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "release_artifact"
+    },
+    {
+      "name": "reports/runtime/parallel_execution_v1_main_branch_closeout.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "release_artifact"
+    },
+    {
+      "name": "reports/runtime/parallel_execution_v1_release_closeout.md",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "release_artifact"
+    },
+    {
+      "name": "reports/runtime/runtime_release_index.yaml",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "release_artifact"
+    },
+    {
+      "name": "run_state.yaml",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_artifact_path"
+    },
+    {
+      "name": "src/*",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_source_reference"
+    },
+    {
+      "name": "src/...",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_source_reference"
+    },
+    {
+      "name": "src/swarm_orchestrator/orchestrator.py",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_source_reference"
+    },
+    {
+      "name": "src/swarm_orchestrator/reactor/digest.py",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_source_reference"
+    },
+    {
+      "name": "src/swarm_orchestrator/runtime/artifact_bus.py",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_source_reference"
+    },
+    {
+      "name": "src/swarm_orchestrator/runtime/merge_gate.py",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_source_reference"
+    },
+    {
+      "name": "src/swarm_orchestrator/runtime/multi_worker.py",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_source_reference"
+    },
+    {
+      "name": "src/swarm_orchestrator/runtime/replay/planner.py",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_source_reference"
+    },
+    {
+      "name": "src/swarm_orchestrator/runtime/result_validation.py",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_source_reference"
+    },
+    {
+      "name": "src/swarm_orchestrator/runtime/state/recovery_state.py",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_source_reference"
+    },
+    {
+      "name": "src/swarm_orchestrator/runtime/supervisor_digest_gate.py",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_source_reference"
+    },
+    {
+      "name": "src/swarm_orchestrator/worktree.py",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_source_reference"
+    },
+    {
+      "name": "supervisor_digest.yaml",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_artifact_path"
+    },
+    {
+      "name": "verification.yaml",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_artifact_path"
+    },
+    {
+      "name": "worker_state.yaml",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "runtime_artifact_path"
+    },
+    {
+      "name": "仅可信工件不变量",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "invariant"
+    },
+    {
+      "name": "冻结基线引用不变量",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "invariant"
+    },
+    {
+      "name": "分类权威收敛",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    },
+    {
+      "name": "反应器",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "entity"
+    },
+    {
+      "name": "发布对齐协议",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    },
+    {
+      "name": "发布对齐完整性审查",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "review"
+    },
+    {
+      "name": "合并失败映射",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    },
+    {
+      "name": "合并失败映射完整性审查",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "review"
+    },
+    {
+      "name": "合并闸门",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "entity"
+    },
+    {
+      "name": "多工作者执行流",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "flow"
+    },
+    {
+      "name": "多工作者监督器",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "entity"
+    },
+    {
+      "name": "失效链索引",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "cognition_document"
+    },
+    {
+      "name": "工件总线",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "entity"
+    },
+    {
+      "name": "工件血缘",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "artifact"
+    },
+    {
+      "name": "工作树管理器",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "entity"
+    },
+    {
+      "name": "工作树隔离不变量",
+      "kind": "candidate",
+      "graph_eligible": true,
+      "inferred_category": "governance_concept"
+    },
+    {
+      "name": "工作者",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "entity"
+    },
+    {
+      "name": "工作者校验到最终闸门",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "flow"
+    },
+    {
+      "name": "工作者校验到最终闸门失效链",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "impact"
+    },
+    {
+      "name": "工作者状态",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "artifact"
+    },
+    {
+      "name": "干净仓库状态不变量",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "invariant"
+    },
+    {
+      "name": "强制失效链映射",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    },
+    {
+      "name": "当前基线",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "cognition_document"
+    },
+    {
+      "name": "当前系统结构",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "cognition_document"
+    },
+    {
+      "name": "当前运行时基线",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "baseline"
+    },
+    {
+      "name": "恢复决策",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "artifact"
+    },
+    {
+      "name": "恢复规划器",
+      "kind": "candidate",
+      "graph_eligible": true,
+      "inferred_category": "architecture_cognition"
+    },
+    {
+      "name": "显示层策略",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    },
+    {
+      "name": "最终闸门",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "artifact"
+    },
+    {
+      "name": "最终闸门流",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "covered_by_existing_note"
+    },
+    {
+      "name": "未解析节点治理协议",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    },
+    {
+      "name": "未解析链接分类",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    },
+    {
+      "name": "本体稳定性审查",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "review"
+    },
+    {
+      "name": "本体结构",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "cognition_document"
+    },
+    {
+      "name": "治理评审产物",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    },
+    {
+      "name": "治理路径唯一性审查",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "review"
+    },
+    {
+      "name": "治理路径收敛",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    },
+    {
+      "name": "确定性失败码不变量",
+      "kind": "candidate",
+      "graph_eligible": true,
+      "inferred_category": "governance_concept"
+    },
+    {
+      "name": "笔记契约",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "cognition_document"
+    },
+    {
+      "name": "规划器",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "excluded_planner_abstraction"
+    },
+    {
+      "name": "规范运行时入口",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    },
+    {
+      "name": "认知失真检测",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    },
+    {
+      "name": "认知强制钩子",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    },
+    {
+      "name": "认知更新协议",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    },
+    {
+      "name": "认知笔记写作契约",
+      "kind": "candidate",
+      "graph_eligible": false,
+      "inferred_category": "cognition_document"
+    },
+    {
+      "name": "认知评审闸门",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    },
+    {
+      "name": "运行时事件集成",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    },
+    {
+      "name": "运行时事故映射",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    },
+    {
+      "name": "运行时信任地图",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "cognition_document"
+    },
+    {
+      "name": "运行时变更分类",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    },
+    {
+      "name": "运行时层级地图",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "cognition_document"
+    },
+    {
+      "name": "运行时闭环完整性审查",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "review"
+    },
+    {
+      "name": "运行状态",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "artifact"
+    },
+    {
+      "name": "重放恢复流",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "flow"
+    },
+    {
+      "name": "闸门验证的真相分类",
+      "kind": "existing_note",
+      "graph_eligible": true,
+      "inferred_category": "governance"
+    }
+  ],
+  "edges": [
+    {
+      "from": "当前运行时基线",
+      "to": "README.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "当前运行时基线",
+      "to": "reports/runtime/parallel_execution_release_reconciliation.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "当前运行时基线",
+      "to": "reports/runtime/parallel_execution_v1_release_closeout.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "当前运行时基线",
+      "to": "reports/runtime/runtime_release_index.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "反应器",
+      "to": "工作者",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "反应器",
+      "to": "工件总线",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "反应器",
+      "to": "工作者校验到最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "反应器",
+      "to": "最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "反应器",
+      "to": "工作者校验到最终闸门失效链",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "反应器",
+      "to": "多工作者监督器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "反应器",
+      "to": "合并闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "反应器",
+      "to": "最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "反应器",
+      "to": "工作者校验到最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "反应器",
+      "to": "工件总线",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "反应器",
+      "to": "工作者校验到最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "反应器",
+      "to": "工件总线",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "反应器",
+      "to": "多工作者监督器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "反应器",
+      "to": "最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "反应器",
+      "to": "docs/runtime/reactor_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "反应器",
+      "to": "docs/runtime/supervisor_digest_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "反应器",
+      "to": "src/swarm_orchestrator/reactor/digest.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "反应器",
+      "to": "src/swarm_orchestrator/runtime/supervisor_digest_gate.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "反应器",
+      "to": "supervisor_digest.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "合并闸门",
+      "to": "auto_merge_result.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "合并闸门",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "合并闸门",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "合并闸门",
+      "to": "merge_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "合并闸门",
+      "to": "run_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "合并闸门",
+      "to": "src/swarm_orchestrator/runtime/merge_gate.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "合并闸门",
+      "to": "worker_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "工作者",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "反应器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "工作者",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "工作者状态",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "恢复决策",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "工作者",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "反应器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "artifact_lineage.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "auto_merge_result.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "dag_execution_trace.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "docs/runtime/dependency_dag_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "docs/runtime/multi_worker_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "docs/runtime/supervisor_digest_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "final_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "merge_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "recovery_decision.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "replay_execution_trace.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "run_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "src/swarm_orchestrator/orchestrator.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "src/swarm_orchestrator/runtime/multi_worker.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者监督器",
+      "to": "worker_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工件总线",
+      "to": "工作者",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工件总线",
+      "to": "工作者状态",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工件总线",
+      "to": "反应器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工件总线",
+      "to": ".artifacts/<run_id>/reactor/supervisor_digest.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工件总线",
+      "to": ".artifacts/<run_id>/supervisor/final_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工件总线",
+      "to": "docs/runtime/artifact_bus_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工件总线",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工件总线",
+      "to": "src/swarm_orchestrator/runtime/artifact_bus.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作树管理器",
+      "to": "GOVERNANCE.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作树管理器",
+      "to": "docs/runtime/container_path_mapping.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作树管理器",
+      "to": "src/swarm_orchestrator/worktree.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者",
+      "to": "多工作者监督器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者",
+      "to": "多工作者执行流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者",
+      "to": "工件总线",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者",
+      "to": "工作者状态",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者",
+      "to": "工件血缘",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者",
+      "to": "合并闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者",
+      "to": "反应器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者",
+      "to": "工作者校验到最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者",
+      "to": "工作者状态",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者",
+      "to": "重放恢复流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者",
+      "to": "工作者校验到最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者",
+      "to": "多工作者监督器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者",
+      "to": "多工作者执行流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者",
+      "to": "工作者状态",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者",
+      "to": "合并闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者",
+      "to": "agent_result.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者",
+      "to": "docs/runtime/multi_worker_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者",
+      "to": "docs/runtime/runtime_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者",
+      "to": "metrics.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者",
+      "to": "src/swarm_orchestrator/runtime/multi_worker.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者",
+      "to": "src/swarm_orchestrator/runtime/state/recovery_state.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者",
+      "to": "verification.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者",
+      "to": "worker_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者执行流",
+      "to": "工作者状态",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "多工作者执行流",
+      "to": "最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "多工作者执行流",
+      "to": "artifact_lineage.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者执行流",
+      "to": "auto_merge_result.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者执行流",
+      "to": "dag_execution_trace.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者执行流",
+      "to": "docs/runtime/artifact_bus_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者执行流",
+      "to": "docs/runtime/dependency_dag_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者执行流",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者执行流",
+      "to": "docs/runtime/multi_worker_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者执行流",
+      "to": "final_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者执行流",
+      "to": "merge_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者执行流",
+      "to": "run_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者执行流",
+      "to": "src/swarm_orchestrator/runtime/multi_worker.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者执行流",
+      "to": "supervisor_digest.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "多工作者执行流",
+      "to": "worker_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "工作者",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "反应器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "反应器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "agent_result.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "auto_merge_result.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "dag_execution_trace.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "docs/runtime/reactor_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "docs/runtime/runtime_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "docs/runtime/supervisor_digest_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "final_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "merge_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "metrics.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "src/swarm_orchestrator/reactor/digest.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "src/swarm_orchestrator/runtime/merge_gate.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "src/swarm_orchestrator/runtime/result_validation.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "src/swarm_orchestrator/runtime/supervisor_digest_gate.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "supervisor_digest.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门",
+      "to": "verification.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "重放恢复流",
+      "to": "工作者状态",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "重放恢复流",
+      "to": "恢复决策",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "重放恢复流",
+      "to": "工作者状态",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "重放恢复流",
+      "to": "仅可信工件不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "重放恢复流",
+      "to": "artifact_lineage.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "重放恢复流",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "重放恢复流",
+      "to": "docs/runtime/replay_state_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "重放恢复流",
+      "to": "recovery_decision.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "重放恢复流",
+      "to": "replay_execution_trace.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "重放恢复流",
+      "to": "run_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "重放恢复流",
+      "to": "src/swarm_orchestrator/runtime/multi_worker.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "重放恢复流",
+      "to": "src/swarm_orchestrator/runtime/state/recovery_state.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "重放恢复流",
+      "to": "worker_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "工作者状态",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "工件血缘",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "恢复决策",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "重放恢复流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "工作者",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "工作者校验到最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "重放恢复流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "工件血缘",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "恢复决策",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "冻结基线引用不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "干净仓库状态不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "重放恢复流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "工件血缘",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "工作者校验到最终闸门失效链",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "重放恢复流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "工件血缘",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "工作者状态",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "恢复决策",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "docs/runtime/replay_state_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "src/swarm_orchestrator/runtime/multi_worker.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "仅可信工件不变量",
+      "to": "src/swarm_orchestrator/runtime/state/recovery_state.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "冻结基线引用不变量",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "冻结基线引用不变量",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "冻结基线引用不变量",
+      "to": "run_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "冻结基线引用不变量",
+      "to": "src/swarm_orchestrator/runtime/merge_gate.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "冻结基线引用不变量",
+      "to": "src/swarm_orchestrator/runtime/multi_worker.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "冻结基线引用不变量",
+      "to": "src/swarm_orchestrator/runtime/state/recovery_state.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "干净仓库状态不变量",
+      "to": "GOVERNANCE.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "干净仓库状态不变量",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "干净仓库状态不变量",
+      "to": "src/swarm_orchestrator/runtime/merge_gate.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "干净仓库状态不变量",
+      "to": "src/swarm_orchestrator/worktree.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工件血缘",
+      "to": "仅可信工件不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工件血缘",
+      "to": "artifact_lineage.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工件血缘",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工件血缘",
+      "to": "docs/runtime/replay_state_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工件血缘",
+      "to": "src/swarm_orchestrator/runtime/state/recovery_state.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者状态",
+      "to": "多工作者监督器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者状态",
+      "to": "多工作者执行流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者状态",
+      "to": "重放恢复流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者状态",
+      "to": "工件血缘",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "工作者状态",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者状态",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者状态",
+      "to": "docs/runtime/replay_state_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者状态",
+      "to": "src/swarm_orchestrator/runtime/state/recovery_state.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者状态",
+      "to": "worker_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "恢复决策",
+      "to": "重放恢复流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "恢复决策",
+      "to": "工作者状态",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "恢复决策",
+      "to": "工件血缘",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "恢复决策",
+      "to": "最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "恢复决策",
+      "to": "artifact_lineage.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "恢复决策",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "恢复决策",
+      "to": "docs/runtime/replay_state_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "恢复决策",
+      "to": "recovery_decision.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "恢复决策",
+      "to": "run_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "恢复决策",
+      "to": "src/swarm_orchestrator/runtime/replay/planner.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "恢复决策",
+      "to": "src/swarm_orchestrator/runtime/state/recovery_state.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "恢复决策",
+      "to": "worker_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "最终闸门",
+      "to": "多工作者监督器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "最终闸门",
+      "to": "工作者校验到最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "最终闸门",
+      "to": "合并闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "最终闸门",
+      "to": "恢复决策",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "最终闸门",
+      "to": "auto_merge_result.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "最终闸门",
+      "to": "docs/runtime/replay_state_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "最终闸门",
+      "to": "docs/runtime/supervisor_artifact_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "最终闸门",
+      "to": "docs/runtime/supervisor_digest_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "最终闸门",
+      "to": "final_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "最终闸门",
+      "to": "merge_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "最终闸门",
+      "to": "recovery_decision.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "最终闸门",
+      "to": "replay_execution_trace.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "最终闸门",
+      "to": "src/swarm_orchestrator/runtime/supervisor_digest_gate.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "最终闸门",
+      "to": "supervisor_digest.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行状态",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行状态",
+      "to": "docs/runtime/replay_state_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行状态",
+      "to": "run_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行状态",
+      "to": "src/swarm_orchestrator/runtime/state/recovery_state.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门失效链",
+      "to": "artifact_lineage.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门失效链",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门失效链",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门失效链",
+      "to": "final_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门失效链",
+      "to": "merge_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门失效链",
+      "to": "src/swarm_orchestrator/runtime/merge_gate.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门失效链",
+      "to": "src/swarm_orchestrator/runtime/multi_worker.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门失效链",
+      "to": "src/swarm_orchestrator/runtime/result_validation.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门失效链",
+      "to": "src/swarm_orchestrator/runtime/supervisor_digest_gate.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门失效链",
+      "to": "supervisor_digest.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "工作者校验到最终闸门失效链",
+      "to": "worker_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "失效链索引",
+      "to": "工作者校验到最终闸门失效链",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "失效链索引",
+      "to": "重放恢复流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "失效链索引",
+      "to": "冻结基线引用不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "失效链索引",
+      "to": "当前运行时基线",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "失效链索引",
+      "to": "工作者校验到最终闸门失效链",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "失效链索引",
+      "to": "重放恢复流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "失效链索引",
+      "to": "工件血缘",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "失效链索引",
+      "to": "运行状态",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "失效链索引",
+      "to": "当前运行时基线",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "失效链索引",
+      "to": "冻结基线引用不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "失效链索引",
+      "to": "合并闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "失效链索引",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "失效链索引",
+      "to": "docs/runtime/replay_state_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "失效链索引",
+      "to": "src/swarm_orchestrator/runtime/merge_gate.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "失效链索引",
+      "to": "src/swarm_orchestrator/runtime/multi_worker.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "失效链索引",
+      "to": "src/swarm_orchestrator/runtime/state/recovery_state.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "当前系统结构",
+      "to": "运行时信任地图",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "当前系统结构",
+      "to": "失效链索引",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "当前系统结构",
+      "to": "运行时层级地图",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "当前系统结构",
+      "to": "PHASE_1_CLOSEOUT",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时信任地图",
+      "to": "多工作者执行流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时信任地图",
+      "to": "工作者校验到最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时信任地图",
+      "to": "工件血缘",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时信任地图",
+      "to": "合并闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时信任地图",
+      "to": "当前运行时基线",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时信任地图",
+      "to": "多工作者执行流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时信任地图",
+      "to": "工作者校验到最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时信任地图",
+      "to": "工件血缘",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时信任地图",
+      "to": "合并闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时信任地图",
+      "to": "最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时信任地图",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时信任地图",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时信任地图",
+      "to": "src/swarm_orchestrator/runtime/merge_gate.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时信任地图",
+      "to": "src/swarm_orchestrator/runtime/multi_worker.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时信任地图",
+      "to": "src/swarm_orchestrator/runtime/result_validation.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时层级地图",
+      "to": "当前运行时基线",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时层级地图",
+      "to": "多工作者监督器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时层级地图",
+      "to": "工作树管理器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时层级地图",
+      "to": "干净仓库状态不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时层级地图",
+      "to": "冻结基线引用不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时层级地图",
+      "to": "当前运行时基线",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时层级地图",
+      "to": "多工作者监督器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时层级地图",
+      "to": "多工作者执行流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时层级地图",
+      "to": "合并闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时层级地图",
+      "to": "工作树管理器",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时层级地图",
+      "to": "干净仓库状态不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时层级地图",
+      "to": "冻结基线引用不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时层级地图",
+      "to": "GOVERNANCE.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时层级地图",
+      "to": "README.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时层级地图",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时层级地图",
+      "to": "src/swarm_orchestrator/runtime/multi_worker.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时层级地图",
+      "to": "src/swarm_orchestrator/worktree.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "分类权威收敛",
+      "to": "运行时事件集成",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "分类权威收敛",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "分类权威收敛",
+      "to": "认知强制钩子",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "分类权威收敛",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "分类权威收敛",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "分类权威收敛",
+      "to": "治理路径唯一性审查",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐协议",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐协议",
+      "to": "当前运行时基线",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐协议",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐协议",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐协议",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐协议",
+      "to": "认知失真检测",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐协议",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐协议",
+      "to": "规范运行时入口",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐协议",
+      "to": "闸门验证的真相分类",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐协议",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐协议",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐协议",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐协议",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐协议",
+      "to": "README.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "发布对齐协议",
+      "to": "reports/runtime/parallel_execution_release_reconciliation.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "发布对齐协议",
+      "to": "reports/runtime/parallel_execution_v1_release_closeout.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "发布对齐协议",
+      "to": "reports/runtime/runtime_release_index.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "规范运行时入口",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "强制失效链映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "工作者校验到最终闸门失效链",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "失效链索引",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "工作者校验到最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "合并闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "冻结基线引用不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "工作者校验到最终闸门失效链",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "auto_merge_result.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "final_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "merge_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "recovery_decision.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "合并失败映射",
+      "to": "worker_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "强制失效链映射",
+      "to": "合并失败映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "强制失效链映射",
+      "to": "运行时事件集成",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "强制失效链映射",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "强制失效链映射",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "强制失效链映射",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "强制失效链映射",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "强制失效链映射",
+      "to": "合并失败映射完整性审查",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "显示层策略",
+      "to": "LANGUAGE_POLICY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "显示层策略",
+      "to": "NOTE_CONTRACTS",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "显示层策略",
+      "to": "ONTOLOGY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "显示层策略",
+      "to": "当前系统结构",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "未解析节点治理协议",
+      "to": "未解析链接分类",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "未解析节点治理协议",
+      "to": "显示层策略",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "未解析节点治理协议",
+      "to": "NOTE_CONTRACTS",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "未解析节点治理协议",
+      "to": "ONTOLOGY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "未解析节点治理协议",
+      "to": "GOVERNANCE.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "未解析节点治理协议",
+      "to": "README.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "未解析节点治理协议",
+      "to": "docs/runtime/...",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "未解析节点治理协议",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "未解析节点治理协议",
+      "to": "reports/runtime/...",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "未解析节点治理协议",
+      "to": "src/...",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "未解析链接分类",
+      "to": "ONTOLOGY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "未解析链接分类",
+      "to": "NOTE_CONTRACTS",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "未解析链接分类",
+      "to": "LANGUAGE_POLICY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "未解析链接分类",
+      "to": "显示层策略",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "未解析链接分类",
+      "to": "未解析节点治理协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "未解析链接分类",
+      "to": "未解析节点治理协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "未解析链接分类",
+      "to": "docs/runtime/...",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "未解析链接分类",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "未解析链接分类",
+      "to": "reports/runtime/...",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "未解析链接分类",
+      "to": "src/...",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "UPDATE_POLICY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "ONTOLOGY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "NOTE_CONTRACTS",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "LANGUAGE_POLICY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "认知失真检测",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "运行时变更分类",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "规范运行时入口",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "分类权威收敛",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "闸门验证的真相分类",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "认知失真检测",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "docs/runtime/replay_state_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "docs/runtime/runtime_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "reports/runtime/parallel_execution_release_reconciliation.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "治理评审产物",
+      "to": "reports/runtime/runtime_release_index.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "治理路径收敛",
+      "to": "规范运行时入口",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径收敛",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径收敛",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径收敛",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径收敛",
+      "to": "分类权威收敛",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径收敛",
+      "to": "治理路径唯一性审查",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "规范运行时入口",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "规范运行时入口",
+      "to": "运行时事件集成",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "规范运行时入口",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "规范运行时入口",
+      "to": "合并失败映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "规范运行时入口",
+      "to": "发布对齐协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "规范运行时入口",
+      "to": "认知强制钩子",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "规范运行时入口",
+      "to": "运行时闭环完整性审查",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "规范运行时入口",
+      "to": "治理路径唯一性审查",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "规范运行时入口",
+      "to": "运行时事件集成",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "规范运行时入口",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "规范运行时入口",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "规范运行时入口",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "ONTOLOGY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "UPDATE_POLICY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "LANGUAGE_POLICY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "NOTE_CONTRACTS",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "工作者校验到最终闸门失效链",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "工作者校验到最终闸门失效链",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "失效链索引",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "UPDATE_POLICY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "README.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "docs/runtime/*.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "docs/runtime/artifact_trust_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "docs/runtime/multi_worker_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "docs/runtime/replay_state_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "docs/runtime/runtime_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知失真检测",
+      "to": "reports/runtime/runtime_release_index.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "运行时变更分类",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "认知失真检测",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "规范运行时入口",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "强制失效链映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "分类权威收敛",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "闸门验证的真相分类",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "失效链索引",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "工作者校验到最终闸门失效链",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "当前运行时基线",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "docs/runtime/*.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "docs/runtime/artifact_trust_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "docs/runtime/replay_state_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "docs/runtime/runtime_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "docs/runtime/supervisor_digest_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知强制钩子",
+      "to": "merge_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "UPDATE_POLICY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "ONTOLOGY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "LANGUAGE_POLICY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "NOTE_CONTRACTS",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "运行时变更分类",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "认知失真检测",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "规范运行时入口",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "强制失效链映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "分类权威收敛",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "闸门验证的真相分类",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "治理路径收敛",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "当前系统结构",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "运行时信任地图",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "失效链索引",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "运行时变更分类",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "NOTE_CONTRACTS",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "docs/runtime/replay_state_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知更新协议",
+      "to": "docs/runtime/runtime_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知评审闸门",
+      "to": "UPDATE_POLICY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知评审闸门",
+      "to": "ONTOLOGY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知评审闸门",
+      "to": "NOTE_CONTRACTS",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知评审闸门",
+      "to": "LANGUAGE_POLICY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知评审闸门",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知评审闸门",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知评审闸门",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知评审闸门",
+      "to": "认知失真检测",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知评审闸门",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知评审闸门",
+      "to": "运行时变更分类",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知评审闸门",
+      "to": "规范运行时入口",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知评审闸门",
+      "to": "强制失效链映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知评审闸门",
+      "to": "闸门验证的真相分类",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知评审闸门",
+      "to": "治理路径收敛",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知评审闸门",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "认知评审闸门",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "运行时变更分类",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "认知失真检测",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "规范运行时入口",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "强制失效链映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "分类权威收敛",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "闸门验证的真相分类",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "治理路径收敛",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "合并失败映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "发布对齐协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "运行时变更分类",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "artifact_lineage.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "docs/runtime/*.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "docs/runtime/artifact_trust_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "docs/runtime/replay_state_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "docs/runtime/runtime_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "docs/runtime/supervisor_digest_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "recovery_decision.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "replay_execution_trace.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "reports/runtime/parallel_execution_release_reconciliation.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "reports/runtime/runtime_release_index.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事件集成",
+      "to": "worker_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "UPDATE_POLICY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "ONTOLOGY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "LANGUAGE_POLICY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "NOTE_CONTRACTS",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "工作者校验到最终闸门失效链",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "失效链索引",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "当前运行时基线",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "重放恢复流",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "冻结基线引用不变量",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "工作者校验到最终闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "当前运行时基线",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "失效链索引",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "当前运行时基线",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "agent_result.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "docs/runtime/replay_state_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "docs/runtime/runtime_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "docs/runtime/supervisor_digest_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "final_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "merge_gate.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "recovery_decision.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "reports/runtime/parallel_execution_release_reconciliation.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "reports/runtime/runtime_release_index.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时事故映射",
+      "to": "worker_state.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时变更分类",
+      "to": "UPDATE_POLICY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时变更分类",
+      "to": "ONTOLOGY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时变更分类",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时变更分类",
+      "to": "LANGUAGE_POLICY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时变更分类",
+      "to": "NOTE_CONTRACTS",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时变更分类",
+      "to": "UPDATE_POLICY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时变更分类",
+      "to": "artifact_lineage.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时变更分类",
+      "to": "docs/runtime/artifact_trust_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时变更分类",
+      "to": "docs/runtime/failure_recovery_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时变更分类",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时变更分类",
+      "to": "docs/runtime/multi_worker_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时变更分类",
+      "to": "docs/runtime/replay_state_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时变更分类",
+      "to": "docs/runtime/runtime_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "运行时变更分类",
+      "to": "reports/runtime/runtime_release_index.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "闸门验证的真相分类",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "闸门验证的真相分类",
+      "to": "发布对齐协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "闸门验证的真相分类",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "闸门验证的真相分类",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "闸门验证的真相分类",
+      "to": "认知强制钩子",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "闸门验证的真相分类",
+      "to": "发布对齐完整性审查",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "闸门验证的真相分类",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "CURRENT_BASELINE",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "发布对齐协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "发布对齐协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "发布对齐协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "发布对齐协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "发布对齐协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "发布对齐协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "发布对齐协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "发布对齐协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "发布对齐完整性审查",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射完整性审查",
+      "to": "运行时事件集成",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射完整性审查",
+      "to": "合并失败映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射完整性审查",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射完整性审查",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射完整性审查",
+      "to": "运行时事件集成",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射完整性审查",
+      "to": "运行时事件集成",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射完整性审查",
+      "to": "运行时事件集成",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射完整性审查",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射完整性审查",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射完整性审查",
+      "to": "合并失败映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射完整性审查",
+      "to": "合并失败映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射完整性审查",
+      "to": "合并失败映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射完整性审查",
+      "to": "合并失败映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "合并失败映射完整性审查",
+      "to": "合并失败映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "本体稳定性审查",
+      "to": "ONTOLOGY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "本体稳定性审查",
+      "to": "NOTE_CONTRACTS",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "本体稳定性审查",
+      "to": "合并失败映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "本体稳定性审查",
+      "to": "运行时事件集成",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "本体稳定性审查",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "本体稳定性审查",
+      "to": "合并失败映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "本体稳定性审查",
+      "to": "ONTOLOGY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "本体稳定性审查",
+      "to": "ONTOLOGY",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "本体稳定性审查",
+      "to": "NOTE_CONTRACTS",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "运行时事件集成",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "认知强制钩子",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "发布对齐协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "运行时事件集成",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "认知强制钩子",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "治理路径唯一性审查",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时闭环完整性审查",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时闭环完整性审查",
+      "to": "治理评审产物",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时闭环完整性审查",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时闭环完整性审查",
+      "to": "运行时事件集成",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时闭环完整性审查",
+      "to": "认知强制钩子",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时闭环完整性审查",
+      "to": "运行时事故映射",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时闭环完整性审查",
+      "to": "运行时事件集成",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时闭环完整性审查",
+      "to": "运行时事件集成",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时闭环完整性审查",
+      "to": "发布对齐协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时闭环完整性审查",
+      "to": "认知评审闸门",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时闭环完整性审查",
+      "to": "认知强制钩子",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时闭环完整性审查",
+      "to": "认知强制钩子",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "运行时闭环完整性审查",
+      "to": "认知更新协议",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "笔记契约",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "当前基线",
+      "to": "PHASE_1_CLOSEOUT",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "当前基线",
+      "to": "当前系统结构",
+      "reference_type": "internal_note_link"
+    },
+    {
+      "from": "当前基线",
+      "to": "README.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "当前基线",
+      "to": "reports/runtime/parallel_execution_auto_merge_retry_closeout.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "当前基线",
+      "to": "reports/runtime/parallel_execution_merge_closeout.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "当前基线",
+      "to": "reports/runtime/parallel_execution_release_reconciliation.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "当前基线",
+      "to": "reports/runtime/parallel_execution_self_review_and_merge.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "当前基线",
+      "to": "reports/runtime/parallel_execution_v1_main_branch_closeout.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "当前基线",
+      "to": "reports/runtime/parallel_execution_v1_release_closeout.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "当前基线",
+      "to": "reports/runtime/runtime_release_index.yaml",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "当前基线",
+      "to": "src/swarm_orchestrator/orchestrator.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "当前基线",
+      "to": "src/swarm_orchestrator/worktree.py",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "认知笔记写作契约",
+      "to": "docs/runtime/merge_gate_contract.md",
+      "reference_type": "plain_source_reference"
+    },
+    {
+      "from": "missing_note_inventory",
+      "to": "最终闸门",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "missing_note_inventory",
+      "to": "工作者状态",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "missing_note_inventory",
+      "to": "恢复决策",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "missing_note_inventory",
+      "to": "反应器",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "missing_note_inventory",
+      "to": "仅可信工件不变量",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "missing_note_inventory",
+      "to": "工作树隔离不变量",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "missing_note_inventory",
+      "to": "确定性失败码不变量",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "missing_note_inventory",
+      "to": "恢复规划器",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "missing_note_inventory",
+      "to": "工作者",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "missing_note_inventory",
+      "to": "规划器",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "missing_note_inventory",
+      "to": "最终闸门流",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "non_graph_source_inventory",
+      "to": "src/*",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "non_graph_source_inventory",
+      "to": "docs/runtime/*",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "non_graph_source_inventory",
+      "to": "reports/runtime/*",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "non_graph_source_inventory",
+      "to": "README.md",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "non_graph_source_inventory",
+      "to": ".artifacts/<run_id>/*",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "non_graph_source_inventory",
+      "to": "supervisor_digest.yaml",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "non_graph_source_inventory",
+      "to": "merge_gate.yaml / auto_merge_result.yaml",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "non_graph_source_inventory",
+      "to": "replay_execution_trace.yaml",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "non_graph_source_inventory",
+      "to": "docs/runtime/reactor_contract.md",
+      "reference_type": "inventory_entry"
+    },
+    {
+      "from": "non_graph_source_inventory",
+      "to": "reports/runtime/parallel_execution_release_reconciliation.md",
+      "reference_type": "inventory_entry"
+    }
+  ]
+}

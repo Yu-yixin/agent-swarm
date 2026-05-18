@@ -1,0 +1,383 @@
+project:
+  name: automatic-cognition-note-planner-v1
+  generated_on: 2026-05-18
+constraints:
+  max_notes_per_batch: 5
+  semantic_domain_mixing: forbidden
+  runtime_boundary_crossing: forbidden
+  governance_validator_required: true
+batches:
+  -
+    id: batch-01
+    semantic_domain: governance
+    governance_validator_required: true
+    notes:
+      - 工作树隔离不变量
+      - 确定性失败码不变量
+    priority_levels:
+      - P2
+      - P2
+    validation_commands:
+      - python scripts/extract_cognition_candidates.py
+      - python scripts/classify_graph_eligibility.py
+      - python scripts/score_note_priority.py
+      - python scripts/plan_note_batches.py
+      - agent-swarm-cognition/scripts/validate_unresolved_node_governance.sh
+  -
+    id: batch-02
+    semantic_domain: runtime-entities
+    governance_validator_required: true
+    notes:
+      - 恢复规划器
+    priority_levels:
+      - P2
+    validation_commands:
+      - python scripts/extract_cognition_candidates.py
+      - python scripts/classify_graph_eligibility.py
+      - python scripts/score_note_priority.py
+      - python scripts/plan_note_batches.py
+      - agent-swarm-cognition/scripts/validate_unresolved_node_governance.sh
+excluded:
+  -
+    name: 认知评审闸门
+    reason: note_already_exists
+  -
+    name: 治理评审产物
+    reason: note_already_exists
+  -
+    name: 认知更新协议
+    reason: note_already_exists
+  -
+    name: 运行时事故映射
+    reason: note_already_exists
+  -
+    name: 规范运行时入口
+    reason: note_already_exists
+  -
+    name: 运行时事件集成
+    reason: note_already_exists
+  -
+    name: 工作者状态
+    reason: note_already_exists
+  -
+    name: 发布对齐协议
+    reason: note_already_exists
+  -
+    name: 认知失真检测
+    reason: note_already_exists
+  -
+    name: 闸门验证的真相分类
+    reason: note_already_exists
+  -
+    name: 工作者
+    reason: note_already_exists
+  -
+    name: 冻结基线引用不变量
+    reason: note_already_exists
+  -
+    name: 分类权威收敛
+    reason: note_already_exists
+  -
+    name: 合并失败映射
+    reason: note_already_exists
+  -
+    name: 强制失效链映射
+    reason: note_already_exists
+  -
+    name: 认知强制钩子
+    reason: note_already_exists
+  -
+    name: 运行时变更分类
+    reason: note_already_exists
+  -
+    name: 合并闸门
+    reason: note_already_exists
+  -
+    name: 反应器
+    reason: note_already_exists
+  -
+    name: 仅可信工件不变量
+    reason: note_already_exists
+  -
+    name: 最终闸门
+    reason: note_already_exists
+  -
+    name: 恢复决策
+    reason: note_already_exists
+  -
+    name: 治理路径收敛
+    reason: note_already_exists
+  -
+    name: 多工作者监督器
+    reason: note_already_exists
+  -
+    name: 工件血缘
+    reason: note_already_exists
+  -
+    name: 工作者校验到最终闸门
+    reason: note_already_exists
+  -
+    name: 工作者校验到最终闸门失效链
+    reason: note_already_exists
+  -
+    name: 干净仓库状态不变量
+    reason: note_already_exists
+  -
+    name: 显示层策略
+    reason: note_already_exists
+  -
+    name: 当前运行时基线
+    reason: note_already_exists
+  -
+    name: 重放恢复流
+    reason: note_already_exists
+  -
+    name: 未解析节点治理协议
+    reason: note_already_exists
+  -
+    name: 未解析链接分类
+    reason: note_already_exists
+  -
+    name: 工件总线
+    reason: note_already_exists
+  -
+    name: 多工作者执行流
+    reason: note_already_exists
+  -
+    name: 工作树管理器
+    reason: note_already_exists
+  -
+    name: 运行状态
+    reason: note_already_exists
+  -
+    name: .artifacts/<run_id>/*
+    reason: plain_source_reference
+  -
+    name: .artifacts/<run_id>/reactor/supervisor_digest.yaml
+    reason: plain_source_reference
+  -
+    name: .artifacts/<run_id>/supervisor/final_gate.yaml
+    reason: plain_source_reference
+  -
+    name: CURRENT_BASELINE
+    reason: note_already_exists
+  -
+    name: GOVERNANCE.md
+    reason: plain_source_reference
+  -
+    name: LANGUAGE_POLICY
+    reason: note_already_exists
+  -
+    name: NOTE_CONTRACTS
+    reason: note_already_exists
+  -
+    name: ONTOLOGY
+    reason: note_already_exists
+  -
+    name: PHASE_1_CLOSEOUT
+    reason: note_already_exists
+  -
+    name: README.md
+    reason: plain_source_reference
+  -
+    name: UPDATE_POLICY
+    reason: note_already_exists
+  -
+    name: agent_result.yaml
+    reason: plain_source_reference
+  -
+    name: artifact_lineage.yaml
+    reason: plain_source_reference
+  -
+    name: auto_merge_result.yaml
+    reason: plain_source_reference
+  -
+    name: dag_execution_trace.yaml
+    reason: plain_source_reference
+  -
+    name: docs/runtime/*
+    reason: plain_source_reference
+  -
+    name: docs/runtime/*.md
+    reason: plain_source_reference
+  -
+    name: docs/runtime/...
+    reason: plain_source_reference
+  -
+    name: docs/runtime/artifact_bus_contract.md
+    reason: plain_source_reference
+  -
+    name: docs/runtime/artifact_trust_contract.md
+    reason: plain_source_reference
+  -
+    name: docs/runtime/container_path_mapping.md
+    reason: plain_source_reference
+  -
+    name: docs/runtime/dependency_dag_contract.md
+    reason: plain_source_reference
+  -
+    name: docs/runtime/failure_recovery_contract.md
+    reason: plain_source_reference
+  -
+    name: docs/runtime/merge_gate_contract.md
+    reason: plain_source_reference
+  -
+    name: docs/runtime/multi_worker_contract.md
+    reason: plain_source_reference
+  -
+    name: docs/runtime/reactor_contract.md
+    reason: plain_source_reference
+  -
+    name: docs/runtime/replay_state_contract.md
+    reason: plain_source_reference
+  -
+    name: docs/runtime/runtime_contract.md
+    reason: plain_source_reference
+  -
+    name: docs/runtime/supervisor_artifact_contract.md
+    reason: plain_source_reference
+  -
+    name: docs/runtime/supervisor_digest_contract.md
+    reason: plain_source_reference
+  -
+    name: final_gate.yaml
+    reason: plain_source_reference
+  -
+    name: merge_gate.yaml
+    reason: plain_source_reference
+  -
+    name: merge_gate.yaml / auto_merge_result.yaml
+    reason: plain_source_reference
+  -
+    name: metrics.yaml
+    reason: plain_source_reference
+  -
+    name: recovery_decision.yaml
+    reason: plain_source_reference
+  -
+    name: replay_execution_trace.yaml
+    reason: plain_source_reference
+  -
+    name: reports/runtime/*
+    reason: plain_source_reference
+  -
+    name: reports/runtime/...
+    reason: plain_source_reference
+  -
+    name: reports/runtime/parallel_execution_auto_merge_retry_closeout.md
+    reason: plain_source_reference
+  -
+    name: reports/runtime/parallel_execution_merge_closeout.md
+    reason: plain_source_reference
+  -
+    name: reports/runtime/parallel_execution_release_reconciliation.md
+    reason: plain_source_reference
+  -
+    name: reports/runtime/parallel_execution_self_review_and_merge.md
+    reason: plain_source_reference
+  -
+    name: reports/runtime/parallel_execution_v1_main_branch_closeout.md
+    reason: plain_source_reference
+  -
+    name: reports/runtime/parallel_execution_v1_release_closeout.md
+    reason: plain_source_reference
+  -
+    name: reports/runtime/runtime_release_index.yaml
+    reason: plain_source_reference
+  -
+    name: run_state.yaml
+    reason: plain_source_reference
+  -
+    name: src/*
+    reason: plain_source_reference
+  -
+    name: src/...
+    reason: plain_source_reference
+  -
+    name: src/swarm_orchestrator/orchestrator.py
+    reason: plain_source_reference
+  -
+    name: src/swarm_orchestrator/reactor/digest.py
+    reason: plain_source_reference
+  -
+    name: src/swarm_orchestrator/runtime/artifact_bus.py
+    reason: plain_source_reference
+  -
+    name: src/swarm_orchestrator/runtime/merge_gate.py
+    reason: plain_source_reference
+  -
+    name: src/swarm_orchestrator/runtime/multi_worker.py
+    reason: plain_source_reference
+  -
+    name: src/swarm_orchestrator/runtime/replay/planner.py
+    reason: plain_source_reference
+  -
+    name: src/swarm_orchestrator/runtime/result_validation.py
+    reason: plain_source_reference
+  -
+    name: src/swarm_orchestrator/runtime/state/recovery_state.py
+    reason: plain_source_reference
+  -
+    name: src/swarm_orchestrator/runtime/supervisor_digest_gate.py
+    reason: plain_source_reference
+  -
+    name: src/swarm_orchestrator/worktree.py
+    reason: plain_source_reference
+  -
+    name: supervisor_digest.yaml
+    reason: plain_source_reference
+  -
+    name: verification.yaml
+    reason: plain_source_reference
+  -
+    name: worker_state.yaml
+    reason: plain_source_reference
+  -
+    name: 发布对齐完整性审查
+    reason: note_already_exists
+  -
+    name: 合并失败映射完整性审查
+    reason: note_already_exists
+  -
+    name: 失效链索引
+    reason: note_already_exists
+  -
+    name: 当前基线
+    reason: ignore
+  -
+    name: 当前系统结构
+    reason: note_already_exists
+  -
+    name: 最终闸门流
+    reason: note_already_exists
+  -
+    name: 本体稳定性审查
+    reason: note_already_exists
+  -
+    name: 本体结构
+    reason: ignore
+  -
+    name: 治理路径唯一性审查
+    reason: note_already_exists
+  -
+    name: 笔记契约
+    reason: ignore
+  -
+    name: 规划器
+    reason: ignore
+  -
+    name: 认知笔记写作契约
+    reason: ignore
+  -
+    name: 运行时信任地图
+    reason: note_already_exists
+  -
+    name: 运行时层级地图
+    reason: note_already_exists
+  -
+    name: 运行时闭环完整性审查
+    reason: note_already_exists
+verification:
+  batches_generated: true
+  no_batch_exceeds_limit: true
+  runtime_source_not_selected: true
