@@ -55,6 +55,14 @@ aliases:
 - 如存在 `aliases`，必须满足“中文 primary、英文 secondary”
 - 如未来引入 `display_label`、`graph_label` 或同类 display-facing metadata，其值必须默认使用中文
 
+## 链接契约
+
+- 指向现有 cognition note 的内部引用，才允许使用 Markdown 链接
+- vault 外部 runtime source、contract source、release source 只能写成 plain source reference，例如 `docs/runtime/merge_gate_contract.md`
+- 未创建的 note 名称不得先写成 live link
+- 示例中的 wikilink 必须转义，避免文档示例自身生成暗节点
+- graph-visible 范围内的 basename 必须保持唯一
+
 ## 标签规则
 
 - tags 如存在，必须全部使用中文
