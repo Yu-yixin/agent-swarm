@@ -72,6 +72,7 @@ class SupervisorDigestOnlyGateTests(unittest.TestCase):
                     final_gate_path=final_gate_path,
                     run_id="digest_only_validation",
                     workers=build_worker_specs(),
+                    parallel_execution=False,
                 )
             )
             workers_root = artifact_root / "workers"
@@ -110,6 +111,7 @@ class SupervisorDigestOnlyGateTests(unittest.TestCase):
                     final_gate_path=final_gate_path,
                     run_id="digest_only_validation",
                     workers=build_worker_specs(),
+                    parallel_execution=False,
                 )
             )
             return parse_yaml_mapping(result.final_gate_path.read_text(encoding="utf-8"))
