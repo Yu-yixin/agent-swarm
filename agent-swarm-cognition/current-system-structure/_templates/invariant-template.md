@@ -1,38 +1,38 @@
-# <invariant-title>
+# <中文标题（English Term）>
 
-Primary subject: <single invariant>
+主对象：<单一不变量（invariant）>
 
 - `node_kind`: `invariant`
 - `status`: `current`
 
-## Canonical Sources
+## 规范来源（Canonical Sources）
 
 - <repo source path>
 
-## Runtime Role
+## 运行角色（Runtime Role）
 
-<what the invariant protects>
+<说明该 invariant 保护什么>
 
-## Reads
+## 读取内容（Reads）
 
-- <where the invariant is checked or assumed>
+- <该 invariant 在哪里被检查或假定成立>
 
-## Writes
+## 写入内容（Writes）
 
 - none
 
-## Depends On
+## 依赖项（Depends On）
 
-- <governance source or contract>
+- <治理来源（governance source）或契约（contract）>
 
-## Invariants
+## 不变量（Invariants）
 
-- <single invariant statement>
+- <单一不变量陈述（invariant statement）>
 
-## Impact If Changed
+## 变更影响（Impact If Changed）
 
-- <affected entities, flows, or artifacts>
+- <受影响的实体（entities）、执行流（flows）或工件（artifacts）>
 
-## Unknowns
+## 未知项（Unknowns）
 
-- <unverified question only>
+- <仅记录未验证问题>

@@ -1,11 +1,11 @@
-# Multi-Worker Supervisor
+# 多工作者监督器（Multi-Worker Supervisor）
 
-Primary subject: the current multi-worker runtime supervisor.
+主对象：当前已发布运行时（released runtime）中的 multi-worker supervisor。
 
 - `node_kind`: `entity`
 - `status`: `current`
 
-## Canonical Sources
+## 规范来源（Canonical Sources）
 
 - [src/swarm_orchestrator/runtime/multi_worker.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/multi_worker.py)
 - [docs/runtime/multi_worker_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/multi_worker_contract.md)
@@ -14,19 +14,19 @@ Primary subject: the current multi-worker runtime supervisor.
 - [docs/runtime/supervisor_digest_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/supervisor_digest_contract.md)
 - [docs/runtime/merge_gate_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/merge_gate_contract.md)
 
-## Runtime Role
+## 运行角色（Runtime Role）
 
-The multi-worker supervisor is the released orchestration authority for DAG-ordered worker execution, replay decision persistence, reactor handoff, merge gate generation, and final gate generation.
+multi-worker supervisor 是当前已发布编排权威（released orchestration authority），负责 DAG 顺序执行、replay decision 持久化、reactor handoff、merge gate 生成以及 final gate 生成。
 
-## Reads
+## 读取内容（Reads）
 
-- worker specs and dependency declarations
-- frozen base ref from git
-- replay source state when replay is requested
-- worker validation reports and collected worker artifacts
-- reactor digest during final gate generation
+- worker specs 与 dependency declarations
+- git 中的 frozen base ref
+- replay requested 时的 source state
+- worker validation reports 与 collected worker artifacts
+- final gate 生成阶段使用的 reactor digest
 
-## Writes
+## 写入内容（Writes）
 
 - `dag_execution_trace.yaml`
 - `run_state.yaml`
@@ -39,28 +39,28 @@ The multi-worker supervisor is the released orchestration authority for DAG-orde
 - `final_gate.yaml`
 - `supervisor-result.json`
 
-## Depends On
+## 依赖项（Depends On）
 
 - dependency DAG validation
-- artifact bus layout and ownership rules
+- artifact bus layout 与 ownership rules
 - worker validation contract
 - recovery planner
 - reactor digest generation
 - cleanup verification
 
-## Invariants
+## 不变量（Invariants）
 
-- downstream workers do not run after failed upstream dependencies
-- trusted replay reuse comes only from persisted trusted state
-- final gate is generated from reactor digest plus cleanup checks
-- cleanup failure can fail the overall run even after worker success
+- failed upstream dependency 之后不得继续运行 downstream workers
+- trusted replay reuse 只能来自 persisted trusted state
+- final gate 必须由 reactor digest 与 cleanup checks 共同生成
+- 即使 worker success，cleanup failure 仍可让整个 run 失败
 
-## Impact If Changed
+## 变更影响（Impact If Changed）
 
-- changes here affect worker scheduling, replay reuse, merge readiness, and final gate semantics
-- changes to worker summary fields propagate into recovery state, merge gate, and supervisor result structure
-- changes to cleanup verification propagate directly into pass/fail outcomes for the full run
+- 这里的变化会影响 worker scheduling、replay reuse、merge readiness 与 final gate semantics
+- worker summary fields 的变化会传播到 recovery state、merge gate 与 supervisor result structure
+- cleanup verification 的变化会直接传播到整个 run 的 pass/fail outcome
 
-## Unknowns
+## 未知项（Unknowns）
 
-- Whether the older [src/swarm_orchestrator/orchestrator.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/orchestrator.py) foundation path will remain long-term alongside the released runtime supervisor path.
+- 较早的 [src/swarm_orchestrator/orchestrator.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/orchestrator.py) foundation path 是否会长期与当前 released runtime supervisor path 并存。

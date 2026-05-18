@@ -1,38 +1,38 @@
-# <change-impact-title>
+# <中文标题（English Term）>
 
-Primary subject: <single change impact chain>
+主对象：<单一变更影响链（change impact chain）>
 
 - `node_kind`: `impact`
 - `status`: `current`
 
-## Canonical Sources
+## 规范来源（Canonical Sources）
 
 - <repo source path>
 
-## Runtime Role
+## 运行角色（Runtime Role）
 
-<what boundary this chain explains>
+<说明这条影响链解释的系统边界（boundary）>
 
-## Reads
+## 读取内容（Reads）
 
-- <upstream state or contract>
+- <上游状态（upstream state）或契约（contract）>
 
-## Writes
+## 写入内容（Writes）
 
-- <downstream state or gate>
+- <下游状态（downstream state）或闸门（gate）>
 
-## Depends On
+## 依赖项（Depends On）
 
-- <entities, flows, or invariants in the chain>
+- <该链条涉及的实体（entities）、执行流（flows）或不变量（invariants）>
 
-## Invariants
+## 不变量（Invariants）
 
-- <what must remain true for the chain to stay valid>
+- <该链条保持有效所依赖的条件>
 
-## Impact If Changed
+## 变更影响（Impact If Changed）
 
-- <full invalidation chain>
+- <完整失效链（invalidation chain）>
 
-## Unknowns
+## 未知项（Unknowns）
 
-- <unverified question only>
+- <仅记录未验证问题>

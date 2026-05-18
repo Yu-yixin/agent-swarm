@@ -1,50 +1,50 @@
-# Current Runtime Baseline
+# 当前运行时基线（Current Runtime Baseline）
 
-Primary subject: the current released runtime baseline for `agent-swarm`.
+主对象：`agent-swarm` 当前发布的运行时基线（released runtime baseline）。
 
 - `node_kind`: `baseline`
 - `status`: `current`
 
-## Canonical Sources
+## 规范来源（Canonical Sources）
 
 - [README.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/README.md)
 - [reports/runtime/parallel_execution_v1_release_closeout.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_v1_release_closeout.md)
 - [reports/runtime/runtime_release_index.yaml](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/runtime_release_index.yaml)
 - [reports/runtime/parallel_execution_release_reconciliation.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_release_reconciliation.md)
 
-## Runtime Role
+## 运行角色（Runtime Role）
 
-This note identifies which runtime release is current truth and which release documents are historical, superseded, or foundation-only references.
+本 note 用来标识哪个运行时发布版本（runtime release）是当前 truth，以及哪些 release documents 属于 historical、superseded 或 foundation 层。
 
-## Reads
+## 读取内容（Reads）
 
-- release status declared in [README.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/README.md)
-- canonical closeout in [reports/runtime/parallel_execution_v1_release_closeout.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_v1_release_closeout.md)
-- release index in [reports/runtime/runtime_release_index.yaml](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/runtime_release_index.yaml)
-- reconciliation state in [reports/runtime/parallel_execution_release_reconciliation.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_release_reconciliation.md)
+- [README.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/README.md) 中声明的发布状态（release status）
+- [reports/runtime/parallel_execution_v1_release_closeout.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_v1_release_closeout.md) 中的 canonical closeout
+- [reports/runtime/runtime_release_index.yaml](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/runtime_release_index.yaml) 中的 release index
+- [reports/runtime/parallel_execution_release_reconciliation.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_release_reconciliation.md) 中的 reconciliation state
 
-## Writes
+## 写入内容（Writes）
 
-- none in the runtime repository
+- 不向 runtime repository 写入任何内容
 
-## Depends On
+## 依赖项（Depends On）
 
-- canonical release closeout remaining unique
-- reconciliation documents correctly downgrading older closeouts
-- repository README continuing to point at the same canonical release sources
+- canonical release closeout 保持唯一
+- reconciliation documents 正确降级旧 closeouts
+- repository README 持续指向同一组 canonical release sources
 
-## Invariants
+## 不变量（Invariants）
 
-- there must be one current released runtime baseline
-- canonical release truth must not be inferred from superseded closeouts
-- reconciliation state overrides contradictory historical closeout status
+- 当前 released runtime baseline 必须唯一
+- canonical release truth 不得从 superseded closeouts 反推
+- reconciliation state 必须覆盖相互冲突的历史 closeout status
 
-## Impact If Changed
+## 变更影响（Impact If Changed）
 
-- baseline changes require review of ontology status labels
-- baseline changes require review of current flow and entity notes that reference release truth
-- reconciliation changes may downgrade or promote source status without changing runtime code
+- baseline 变化会影响 ontology status labels
+- baseline 变化会影响引用当前 release truth 的 flow 与 entity notes
+- reconciliation 变化可能在不改 runtime code 的情况下改变 source status
 
-## Unknowns
+## 未知项（Unknowns）
 
-- Whether a future runtime release will preserve the same canonical source pattern of `README + release closeout + release index + reconciliation`.
+- 未来运行时发布（runtime release）是否仍会保持 `README + release closeout + release index + reconciliation` 这组 canonical source 结构。

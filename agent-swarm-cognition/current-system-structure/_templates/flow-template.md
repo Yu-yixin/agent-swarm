@@ -1,38 +1,38 @@
-# <flow-title>
+# <中文标题（English Term）>
 
-Primary subject: <single execution flow>
+主对象：<单一执行流（execution flow）>
 
 - `node_kind`: `flow`
 - `status`: `current`
 
-## Canonical Sources
+## 规范来源（Canonical Sources）
 
 - <repo source path>
 
-## Runtime Role
+## 运行角色（Runtime Role）
 
-<what the flow accomplishes>
+<说明该执行流完成什么，默认使用中文，必要时在括号中保留英文术语>
 
-## Reads
+## 读取内容（Reads）
 
-- <artifact, contract, or input>
+- <工件（artifact）、契约（contract）或输入（input）>
 
-## Writes
+## 写入内容（Writes）
 
-- <artifact, state, or output>
+- <工件（artifact）、状态（state）或输出（output）>
 
-## Depends On
+## 依赖项（Depends On）
 
-- <upstream entity, contract, or invariant>
+- <上游实体（upstream entity）、契约（contract）或不变量（invariant）>
 
-## Invariants
+## 不变量（Invariants）
 
-- <flow rule that must stay true>
+- <执行流必须保持成立的规则>
 
-## Impact If Changed
+## 变更影响（Impact If Changed）
 
-- <invalidation chain or affected downstream gates>
+- <失效链（invalidation chain）或下游闸门（downstream gate）>
 
-## Unknowns
+## 未知项（Unknowns）
 
-- <unverified question only>
+- <仅记录未验证问题>

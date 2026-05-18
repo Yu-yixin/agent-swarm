@@ -1,12 +1,12 @@
-# Ontology
+# 本体结构（Ontology）
 
-## Scope
+## 范围
 
-- This phase maps only `current-system-structure/`.
-- This phase does not build `knowledge/`, `learning/`, `reflection/`, semantic memory, or autonomous note generation.
-- The ontology is repository-grounded and runtime-grounded.
+- 当前阶段只映射 `current-system-structure/`
+- 当前阶段不建设 `knowledge/`、`learning/`、`reflection/`、semantic memory 或 autonomous note generation
+- 本体结构必须同时以仓库真相（repository truth）与运行时真相（runtime truth）为基础
 
-## Allowed Node Kinds
+## 允许的节点类型
 
 - `baseline`
 - `entity`
@@ -15,21 +15,21 @@
 - `artifact`
 - `impact`
 
-## Node Rules
+## 节点规则
 
-- Every note must have exactly one primary `node_kind`.
-- Every note must have exactly one primary subject.
-- A note must not mix `entity + flow`.
-- A note must not mix `flow + release summary`.
-- A note must not mix `baseline + implementation details`.
-- A note must not mix `invariant + learning/reflection`.
+- 每篇笔记（note）必须且只能有一个 primary `node_kind`
+- 每篇笔记（note）必须且只能有一个 primary subject
+- note 不得混合 `entity + flow`
+- note 不得混合 `flow + release summary`
+- note 不得混合 `baseline + implementation details`
+- note 不得混合 `invariant + learning/reflection`
 
-## Category Map
+## 分类结构
 
 - `00-baseline`
-  - released runtime baseline
-  - canonical closeout pointers
-  - reconciliation state
+- 当前发布的运行时基线（released runtime baseline）
+- canonical closeout pointer
+- reconciliation state
 - `01-runtime-entities`
   - supervisor
   - worker
@@ -58,12 +58,12 @@
   - recovery decision
   - final gate
 - `05-change-impact`
-  - invalidation chains
-  - boundary change propagation
+- 失效链（invalidation chain）
+- 边界变更传播（boundary change propagation）
 
-## Exclusions
+## 排除项
 
-- Runtime logs are not ontology nodes.
-- Benchmark dumps are not ontology nodes.
-- Closeout copies are not ontology nodes.
-- Code module trees are not ontology nodes by themselves.
+- 运行时日志（runtime logs）不是 ontology node
+- 基准转储（benchmark dumps）不是 ontology node
+- closeout 副本（closeout copies）不是 ontology node
+- 代码模块目录树本身不是 ontology

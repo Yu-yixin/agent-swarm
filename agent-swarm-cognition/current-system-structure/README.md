@@ -1,27 +1,27 @@
-# Current System Structure
+# 当前系统结构（Current System Structure）
 
-This folder maps the current `agent-swarm` system structure as a derived, low-entropy navigation layer.
+本目录用于映射 `agent-swarm` 的当前系统结构，并作为低熵、可追踪的导航层存在。
 
-## Scope
+## 范围
 
-- current released runtime baseline
-- runtime entities
-- execution flows
-- governance invariants
-- state artifacts
-- change impact relationships
+- 当前发布的运行时基线（released runtime baseline）
+- 运行时实体（runtime entities）
+- 执行流（execution flows）
+- 治理不变量（governance invariants）
+- 状态工件（state artifacts）
+- 变更影响关系（change impact relationships）
 
-## Out Of Scope
+## 非范围
 
 - `knowledge/`
 - `learning/`
 - `reflection/`
 - semantic memory
 - autonomous note generation
-- log archives
-- benchmark dumps
+- 日志归档（log archives）
+- 基准转储（benchmark dumps）
 
-## Directory Layout
+## 目录结构
 
 - `00-baseline`
 - `01-runtime-entities`
@@ -30,7 +30,7 @@ This folder maps the current `agent-swarm` system structure as a derived, low-en
 - `04-state-artifacts`
 - `05-change-impact`
 
-## Phase 1A Limit
+## Phase 1A 限制
 
-- Only 3 sample notes are present in this phase.
-- This folder is not a full vault.
+- 当前阶段只有 3 篇示例笔记（sample notes）
+- 当前目录不是完整 vault（full vault）
