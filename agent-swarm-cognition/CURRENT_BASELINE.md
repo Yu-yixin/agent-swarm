@@ -40,4 +40,4 @@ tags:
 - 当前 cognition baseline 收尾文件：
   - [PHASE_1_CLOSEOUT.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/PHASE_1_CLOSEOUT.md)
 - 当前结构入口：
-  - [当前系统结构](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/README.md)
+  - [当前系统结构](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/当前系统结构.md)
