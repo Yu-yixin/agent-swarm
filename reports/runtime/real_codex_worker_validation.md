@@ -119,7 +119,7 @@ goofy_burnell Up 28 hours node:22-bullseye
 
 ```text
 /mnt/c/users/yuyix/desktop/agent-swarm                                   83c1a37 [feature/real-codex-worker-validation]
-/mnt/c/Users/yuyix/Desktop/.agent-worktrees/W01-create-hello-world-file  304e5a7 [agent/W01-create-hello-world-file]
+<repo-parent>/.agent-worktrees/W01-create-hello-world-file  304e5a7 [agent/W01-create-hello-world-file]
 ```
 
 `find /mnt/c/users/yuyix/desktop/.agent-worktrees -name '*.tmp'`

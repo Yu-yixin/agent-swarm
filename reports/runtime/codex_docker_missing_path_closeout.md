@@ -4,7 +4,7 @@
 
 - closeout date: `2026-05-15`
 - branch: `fix/diagnose-codex-docker-feature-override`
-- primary diagnosis report: [codex_feature_override_error_diagnosis.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/codex_feature_override_error_diagnosis.md:1)
+- primary diagnosis report: [codex_feature_override_error_diagnosis.md](<repo-root>/reports/runtime/codex_feature_override_error_diagnosis.md:1)
 - scope: document closeout status for the Docker missing-path and runtime cleanup guard fix without changing runtime logic
 
 ## Root Cause

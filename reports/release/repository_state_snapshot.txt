@@ -1,0 +1,142 @@
+# Repository State Snapshot
+
+generated_on: 2026-05-18
+branch: feat/planner-driven-cognition-fill-v1
+commit: 10c22180e8eb2df1210b4abf4c059a8c43fde372
+
+[git_status_short]
+ M .gitignore
+ M README.md
+ M agent-swarm-cognition/CURRENT_BASELINE.md
+ M "agent-swarm-cognition/GOVERNANCE/\345\210\206\347\261\273\346\235\203\345\250\201\346\224\266\346\225\233.md"
+ M "agent-swarm-cognition/GOVERNANCE/\345\217\221\345\270\203\345\257\271\351\275\220\345\215\217\350\256\256.md"
+ M "agent-swarm-cognition/GOVERNANCE/\345\220\210\345\271\266\345\244\261\350\264\245\346\230\240\345\260\204.md"
+ M "agent-swarm-cognition/GOVERNANCE/\345\274\272\345\210\266\345\244\261\346\225\210\351\223\276\346\230\240\345\260\204.md"
+ M "agent-swarm-cognition/GOVERNANCE/\346\230\276\347\244\272\345\261\202\347\255\226\347\225\245.md"
+ M "agent-swarm-cognition/GOVERNANCE/\346\234\252\350\247\243\346\236\220\350\212\202\347\202\271\346\262\273\347\220\206\345\215\217\350\256\256.md"
+ M "agent-swarm-cognition/GOVERNANCE/\346\234\252\350\247\243\346\236\220\351\223\276\346\216\245\345\210\206\347\261\273.md"
+ M "agent-swarm-cognition/GOVERNANCE/\346\262\273\347\220\206\350\257\204\345\256\241\344\272\247\347\211\251.md"
+ M "agent-swarm-cognition/GOVERNANCE/\346\262\273\347\220\206\350\267\257\345\276\204\346\224\266\346\225\233.md"
+ M "agent-swarm-cognition/GOVERNANCE/\350\247\204\350\214\203\350\277\220\350\241\214\346\227\266\345\205\245\345\217\243.md"
+ M "agent-swarm-cognition/GOVERNANCE/\350\256\244\347\237\245\345\244\261\347\234\237\346\243\200\346\265\213.md"
+ M "agent-swarm-cognition/GOVERNANCE/\350\256\244\347\237\245\345\274\272\345\210\266\351\222\251\345\255\220.md"
+ M "agent-swarm-cognition/GOVERNANCE/\350\256\244\347\237\245\346\233\264\346\226\260\345\215\217\350\256\256.md"
+ M "agent-swarm-cognition/GOVERNANCE/\350\256\244\347\237\245\350\257\204\345\256\241\351\227\270\351\227\250.md"
+ M "agent-swarm-cognition/GOVERNANCE/\350\277\220\350\241\214\346\227\266\344\272\213\344\273\266\351\233\206\346\210\220.md"
+ M "agent-swarm-cognition/GOVERNANCE/\350\277\220\350\241\214\346\227\266\344\272\213\346\225\205\346\230\240\345\260\204.md"
+ M "agent-swarm-cognition/GOVERNANCE/\350\277\220\350\241\214\346\227\266\345\217\230\346\233\264\345\210\206\347\261\273.md"
+ M "agent-swarm-cognition/GOVERNANCE/\351\227\270\351\227\250\351\252\214\350\257\201\347\232\204\347\234\237\347\233\270\345\210\206\347\261\273.md"
+ M "agent-swarm-cognition/REVIEWS/\345\217\221\345\270\203\345\257\271\351\275\220\345\256\214\346\225\264\346\200\247\345\256\241\346\237\245.md"
+ M "agent-swarm-cognition/REVIEWS/\345\220\210\345\271\266\345\244\261\350\264\245\346\230\240\345\260\204\345\256\214\346\225\264\346\200\247\345\256\241\346\237\245.md"
+ M "agent-swarm-cognition/REVIEWS/\346\234\254\344\275\223\347\250\263\345\256\232\346\200\247\345\256\241\346\237\245.md"
+ M "agent-swarm-cognition/REVIEWS/\346\262\273\347\220\206\350\267\257\345\276\204\345\224\257\344\270\200\346\200\247\345\256\241\346\237\245.md"
+ M "agent-swarm-cognition/REVIEWS/\350\277\220\350\241\214\346\227\266\351\227\255\347\216\257\345\256\214\346\225\264\346\200\247\345\256\241\346\237\245.md"
+ M "agent-swarm-cognition/current-system-structure/01-runtime-entities/\345\217\215\345\272\224\345\231\250.md"
+ M "agent-swarm-cognition/current-system-structure/01-runtime-entities/\345\244\232\345\267\245\344\275\234\350\200\205\347\233\221\347\235\243\345\231\250.md"
+ M "agent-swarm-cognition/current-system-structure/01-runtime-entities/\345\267\245\344\273\266\346\200\273\347\272\277.md"
+ M "agent-swarm-cognition/current-system-structure/01-runtime-entities/\345\267\245\344\275\234\350\200\205.md"
+ M "agent-swarm-cognition/current-system-structure/01-runtime-entities/\346\201\242\345\244\215\350\247\204\345\210\222\345\231\250.md"
+ M "agent-swarm-cognition/current-system-structure/02-execution-flows/\345\244\232\345\267\245\344\275\234\350\200\205\346\211\247\350\241\214\346\265\201.md"
+ M "agent-swarm-cognition/current-system-structure/02-execution-flows/\345\267\245\344\275\234\350\200\205\346\240\241\351\252\214\345\210\260\346\234\200\347\273\210\351\227\270\351\227\250.md"
+ M "agent-swarm-cognition/current-system-structure/02-execution-flows/\351\207\215\346\224\276\346\201\242\345\244\215\346\265\201.md"
+ M "agent-swarm-cognition/current-system-structure/03-governance-invariants/\344\273\205\345\217\257\344\277\241\345\267\245\344\273\266\344\270\215\345\217\230\351\207\217.md"
+ M "agent-swarm-cognition/current-system-structure/03-governance-invariants/\345\267\245\344\275\234\346\240\221\351\232\224\347\246\273\344\270\215\345\217\230\351\207\217.md"
+ M "agent-swarm-cognition/current-system-structure/03-governance-invariants/\347\241\256\345\256\232\346\200\247\345\244\261\350\264\245\347\240\201\344\270\215\345\217\230\351\207\217.md"
+ M "agent-swarm-cognition/current-system-structure/04-state-artifacts/\345\267\245\344\273\266\350\241\200\347\274\230.md"
+ M "agent-swarm-cognition/current-system-structure/04-state-artifacts/\345\267\245\344\275\234\350\200\205\347\212\266\346\200\201.md"
+ M "agent-swarm-cognition/current-system-structure/04-state-artifacts/\346\201\242\345\244\215\345\206\263\347\255\226.md"
+ M "agent-swarm-cognition/current-system-structure/04-state-artifacts/\346\234\200\347\273\210\351\227\270\351\227\250.md"
+ M "agent-swarm-cognition/current-system-structure/\345\244\261\346\225\210\351\223\276\347\264\242\345\274\225.md"
+ M "agent-swarm-cognition/current-system-structure/\345\275\223\345\211\215\347\263\273\347\273\237\347\273\223\346\236\204.md"
+ M "agent-swarm-cognition/current-system-structure/\350\277\220\350\241\214\346\227\266\344\277\241\344\273\273\345\234\260\345\233\276.md"
+ M "agent-swarm-cognition/current-system-structure/\350\277\220\350\241\214\346\227\266\345\261\202\347\272\247\345\234\260\345\233\276.md"
+ M agent-swarm-cognition/scripts/validate_unresolved_node_governance.sh
+ M docs/practice_projects.md
+ M docs/runtime/codex_docker_runtime.md
+ M pyproject.toml
+ M reports/runtime/codex_docker_missing_path_closeout.md
+ M reports/runtime/codex_feature_override_error_diagnosis.md
+ M reports/runtime/multi_worker_orchestration_v1_report.md
+ M reports/runtime/parallel_execution_self_review_and_merge.md
+ M reports/runtime/real_codex_worker_validation.md
+ M reports/runtime/real_worker_contract_hardening_report.md
+ M src/swarm_orchestrator/__init__.py
+?? CODE_OF_CONDUCT.md
+?? CONTRIBUTING.md
+?? LICENSE
+?? QUICKSTART.md
+?? SECURITY.md
+?? cleanup_report.md
+?? docs/architecture/system_overview.md
+?? docs/vision/next-stage.md
+?? release_notes_v1.md
+?? release_tree_snapshot.txt
+?? reports/release/environment_requirements.md
+?? reports/release/experimental_components.yaml
+?? reports/release/final_validation_matrix.yaml
+?? reports/release/release_validation.md
+?? reports/release/repository_state_snapshot.txt
+?? reports/release/runtime_inventory.yaml
+?? reports/release/v1_closeout.md
+?? reports/release/v1_release_scope.md
+
+[git_diff_stat]
+ .gitignore                                         |   1 +
+ README.md                                          | 158 +++++++++++++--------
+ agent-swarm-cognition/CURRENT_BASELINE.md          |   4 +-
+ ...235\203\345\250\201\346\224\266\346\225\233.md" |  12 +-
+ ...257\271\351\275\220\345\215\217\350\256\256.md" |  26 ++--
+ ...244\261\350\264\245\346\230\240\345\260\204.md" |  26 ++--
+ ...225\210\351\223\276\346\230\240\345\260\204.md" |  14 +-
+ ...244\272\345\261\202\347\255\226\347\225\245.md" |   8 +-
+ ...262\273\347\220\206\345\215\217\350\256\256.md" |   8 +-
+ ...223\276\346\216\245\345\210\206\347\261\273.md" |  12 +-
+ ...257\204\345\256\241\344\272\247\347\211\251.md" |  32 ++---
+ ...267\257\345\276\204\346\224\266\346\225\233.md" |  12 +-
+ ...241\214\346\227\266\345\205\245\345\217\243.md" |  24 ++--
+ ...244\261\347\234\237\346\243\200\346\265\213.md" |  20 +--
+ ...274\272\345\210\266\351\222\251\345\255\220.md" |  32 ++---
+ ...233\264\346\226\260\345\215\217\350\256\256.md" |  48 +++----
+ ...257\204\345\256\241\351\227\270\351\227\250.md" |  32 ++---
+ ...272\213\344\273\266\351\233\206\346\210\220.md" |  36 ++---
+ ...272\213\346\225\205\346\230\240\345\260\204.md" |  38 ++---
+ ...217\230\346\233\264\345\210\206\347\261\273.md" |  12 +-
+ ...234\237\347\233\270\345\210\206\347\261\273.md" |  14 +-
+ ...225\264\346\200\247\345\256\241\346\237\245.md" |  38 ++---
+ ...225\264\346\200\247\345\256\241\346\237\245.md" |  28 ++--
+ ...256\232\346\200\247\345\256\241\346\237\245.md" |  18 +--
+ ...270\200\346\200\247\345\256\241\346\237\245.md" |  36 ++---
+ ...225\264\346\200\247\345\256\241\346\237\245.md" |  26 ++--
+ .../\345\217\215\345\272\224\345\231\250.md"       |  28 ++--
+ ...200\205\347\233\221\347\235\243\345\231\250.md" |  14 +-
+ ...267\245\344\273\266\346\200\273\347\272\277.md" |   6 +-
+ .../\345\267\245\344\275\234\350\200\205.md"       |  30 ++--
+ ...244\215\350\247\204\345\210\222\345\231\250.md" |  22 +--
+ ...200\205\346\211\247\350\241\214\346\265\201.md" |   4 +-
+ ...234\200\347\273\210\351\227\270\351\227\250.md" |   4 +-
+ ...224\276\346\201\242\345\244\215\346\265\201.md" |   8 +-
+ ...273\266\344\270\215\345\217\230\351\207\217.md" |  36 ++---
+ ...246\273\344\270\215\345\217\230\351\207\217.md" |  20 +--
+ ...240\201\344\270\215\345\217\230\351\207\217.md" |  22 +--
+ ...267\245\344\273\266\350\241\200\347\274\230.md" |   2 +-
+ ...275\234\350\200\205\347\212\266\346\200\201.md" |   8 +-
+ ...201\242\345\244\215\345\206\263\347\255\226.md" |   8 +-
+ ...234\200\347\273\210\351\227\270\351\227\250.md" |   8 +-
+ ...225\210\351\223\276\347\264\242\345\274\225.md" |  22 +--
+ ...263\273\347\273\237\347\273\223\346\236\204.md" |   8 +-
+ ...277\241\344\273\273\345\234\260\345\233\276.md" |  20 +--
+ ...261\202\347\272\247\345\234\260\345\233\276.md" |  24 ++--
+ .../scripts/validate_unresolved_node_governance.sh |  50 +++++--
+ docs/practice_projects.md                          |   2 +-
+ docs/runtime/codex_docker_runtime.md               |   8 +-
+ pyproject.toml                                     |   2 +-
+ .../runtime/codex_docker_missing_path_closeout.md  |   2 +-
+ .../codex_feature_override_error_diagnosis.md      |  44 +++---
+ .../multi_worker_orchestration_v1_report.md        |  12 +-
+ .../parallel_execution_self_review_and_merge.md    |  36 ++---
+ reports/runtime/real_codex_worker_validation.md    |   2 +-
+ .../real_worker_contract_hardening_report.md       |  26 ++--
+ src/swarm_orchestrator/__init__.py                 |   2 +-
+ 56 files changed, 629 insertions(+), 566 deletions(-)
+
+[ignored_residue]

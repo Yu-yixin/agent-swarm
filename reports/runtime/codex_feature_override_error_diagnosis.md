@@ -4,7 +4,7 @@
 
 - investigation date: `2026-05-15`
 - branch: `fix/diagnose-codex-docker-feature-override`
-- repo: `/mnt/c/Users/yuyix/Desktop/agent-swarm`
+- repo: `<repo-root>`
 
 ## Phase 0 Safety Snapshot
 
@@ -22,17 +22,17 @@
 
 The latest healthy real-worker run was already present in:
 
-- [.swarm-runs/real-worker-validation/hello_validation/docker-preflight.json](/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/real-worker-validation/hello_validation/docker-preflight.json:1)
-- [.swarm-runs/real-worker-validation/hello_validation/worker-lifecycle.jsonl](/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/real-worker-validation/hello_validation/worker-lifecycle.jsonl:1)
-- [.swarm-runs/real-worker-validation/hello_validation/worker-result.json](/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/real-worker-validation/hello_validation/worker-result.json:1)
+- [.swarm-runs/real-worker-validation/hello_validation/docker-preflight.json](<repo-root>/.swarm-runs/real-worker-validation/hello_validation/docker-preflight.json:1)
+- [.swarm-runs/real-worker-validation/hello_validation/worker-lifecycle.jsonl](<repo-root>/.swarm-runs/real-worker-validation/hello_validation/worker-lifecycle.jsonl:1)
+- [.swarm-runs/real-worker-validation/hello_validation/worker-result.json](<repo-root>/.swarm-runs/real-worker-validation/hello_validation/worker-result.json:1)
 
 Healthy launch shape on `2026-05-15T17:10:10Z`:
 
 - container name: `swarm-hello_validation`
-- worktree mount: `/mnt/c/Users/yuyix/Desktop/.agent-worktrees/demo-worker -> /desktop/.agent-worktrees/demo-worker`
-- runtime mount: `/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/real-worker-validation/hello_validation -> /runtime`
+- worktree mount: `<repo-parent>/.agent-worktrees/demo-worker -> /desktop/.agent-worktrees/demo-worker`
+- runtime mount: `<repo-root>/.swarm-runs/real-worker-validation/hello_validation -> /runtime`
 - auth scratch mount: `/mnt/c/Users/yuyix/AppData/Local/Temp/codex-home-a920gguj -> /codex-home`
-- repo git mount: `/mnt/c/Users/yuyix/Desktop/agent-swarm/.git -> /workspace/.git:ro`
+- repo git mount: `<repo-root>/.git -> /workspace/.git:ro`
 - container `pwd`: `/desktop/.agent-worktrees/demo-worker`
 - container `~/.codex`: absent, because runtime sets `HOME=/tmp`
 - active Codex home inside container: `/codex-home`
@@ -43,7 +43,7 @@ This establishes that the orchestrator runtime itself uses `/codex-home`, not `~
 
 Captured artifacts:
 
-- [.swarm-runs/feature-override-diagnosis/feature_override_probe_logs/probe-launch.json](/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/feature-override-diagnosis/feature_override_probe_logs/probe-launch.json:1)
+- [.swarm-runs/feature-override-diagnosis/feature_override_probe_logs/probe-launch.json](<repo-root>/.swarm-runs/feature-override-diagnosis/feature_override_probe_logs/probe-launch.json:1)
 
 Container snapshot before deletion:
 
@@ -52,10 +52,10 @@ Container snapshot before deletion:
 - created: `2026-05-15T19:18:23Z`
 - startup shape: detached `docker run` with the normal real-worker mounts plus an added `sleep 30`
 - `docker inspect` `Mounts`:
-  - `/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/feature-override-diagnosis/feature_override_probe_logs -> /runtime`
+  - `<repo-root>/.swarm-runs/feature-override-diagnosis/feature_override_probe_logs -> /runtime`
   - `/mnt/c/Users/yuyix/AppData/Local/Temp/codex-home-lox8fkl5 -> /codex-home`
-  - `/mnt/c/Users/yuyix/Desktop/agent-swarm/.git -> /workspace/.git:ro`
-  - `/mnt/c/Users/yuyix/Desktop/.agent-worktrees/feature-override-probe-logs -> /desktop/.agent-worktrees/feature-override-probe-logs`
+  - `<repo-root>/.git -> /workspace/.git:ro`
+  - `<repo-parent>/.agent-worktrees/feature-override-probe-logs -> /desktop/.agent-worktrees/feature-override-probe-logs`
 
 Host-side deletion performed while container was sleeping:
 
@@ -94,7 +94,7 @@ Container snapshot:
 
 Host-side deletion performed mid-flight:
 
-- deleted path: `/mnt/c/Users/yuyix/Desktop/.agent-worktrees/feature-override-probe-worktree-missing`
+- deleted path: `<repo-parent>/.agent-worktrees/feature-override-probe-worktree-missing`
 
 Observed failure:
 
@@ -125,10 +125,10 @@ The replay evidence confirms the mount lifetime hypothesis.
 
 Relevant host paths proven to be mount sources during replays:
 
-- `/mnt/c/Users/yuyix/Desktop/.agent-worktrees/<worker>`
-- `/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/.../<task>`
+- `<repo-parent>/.agent-worktrees/<worker>`
+- `<repo-root>/.swarm-runs/.../<task>`
 - `/mnt/c/Users/yuyix/AppData/Local/Temp/codex-home-*`
-- `/mnt/c/Users/yuyix/Desktop/agent-swarm/.git`
+- `<repo-root>/.git`
 
 ## Phase 3 Codex Config Check
 
@@ -182,10 +182,10 @@ The exact user-visible phrase is therefore a downstream Codex symptom. The actio
 
 Changed files:
 
-- [src/swarm_orchestrator/runtime/real_worker.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/real_worker.py:1)
-- [src/swarm_orchestrator/runtime/result_validation.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/result_validation.py:1)
-- [tests/test_prompt_handoff.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/tests/test_prompt_handoff.py:1)
-- [tests/test_container_worktree_mapping.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/tests/test_container_worktree_mapping.py:1)
+- [src/swarm_orchestrator/runtime/real_worker.py](<repo-root>/src/swarm_orchestrator/runtime/real_worker.py:1)
+- [src/swarm_orchestrator/runtime/result_validation.py](<repo-root>/src/swarm_orchestrator/runtime/result_validation.py:1)
+- [tests/test_prompt_handoff.py](<repo-root>/tests/test_prompt_handoff.py:1)
+- [tests/test_container_worktree_mapping.py](<repo-root>/tests/test_container_worktree_mapping.py:1)
 
 Behavioral changes:
 
@@ -205,7 +205,7 @@ Behavioral changes:
 
 Artifact:
 
-- [.swarm-runs/feature-override-diagnosis/postfix_missing_mount_guard/postfix-missing-mount-guard.json](/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/feature-override-diagnosis/postfix_missing_mount_guard/postfix-missing-mount-guard.json:1)
+- [.swarm-runs/feature-override-diagnosis/postfix_missing_mount_guard/postfix-missing-mount-guard.json](<repo-root>/.swarm-runs/feature-override-diagnosis/postfix_missing_mount_guard/postfix-missing-mount-guard.json:1)
 
 Observed result:
 
@@ -217,7 +217,7 @@ Observed result:
 
 Artifact:
 
-- [.swarm-runs/feature-override-diagnosis/postfix_cleanup_guard/postfix-cleanup-guard.json](/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/feature-override-diagnosis/postfix_cleanup_guard/postfix-cleanup-guard.json:1)
+- [.swarm-runs/feature-override-diagnosis/postfix_cleanup_guard/postfix-cleanup-guard.json](<repo-root>/.swarm-runs/feature-override-diagnosis/postfix_cleanup_guard/postfix-cleanup-guard.json:1)
 
 Observed result:
 
@@ -238,7 +238,7 @@ Skipped cleanup because the Docker worker container is still running: task_id=po
 
 Artifact:
 
-- [.swarm-runs/feature-override-diagnosis/postfix_normal_runtime/postfix-normal-runtime-summary.json](/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/feature-override-diagnosis/postfix_normal_runtime/postfix-normal-runtime-summary.json:1)
+- [.swarm-runs/feature-override-diagnosis/postfix_normal_runtime/postfix-normal-runtime-summary.json](<repo-root>/.swarm-runs/feature-override-diagnosis/postfix_normal_runtime/postfix-normal-runtime-summary.json:1)
 
 Observed result:
 

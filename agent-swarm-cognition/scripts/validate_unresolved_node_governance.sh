@@ -9,24 +9,48 @@ if rg -n '\[\[[^]]+\]\]' "$ROOT" -g '*.md'; then
   exit 1
 fi
 
-echo "[2/4] 检查 vault 外部 Markdown 链接"
-if rg -n -P '\]\(/mnt/c/Users/yuyix/Desktop/agent-swarm/(?!agent-swarm-cognition/)' "$ROOT" -g '*.md'; then
-  echo "发现 vault 外部 Markdown 链接，source reference 被 graph 化。"
+echo "[2/4] 检查本地绝对路径 Markdown 链接"
+if rg -n -P '\]\((/mnt/|/home/|[A-Za-z]:[/\\])' "$ROOT" -g '*.md'; then
+  echo "发现本地绝对路径 Markdown 链接，不允许进入 release。"
   exit 1
 fi
 
-echo "[3/4] 检查内部 Markdown 目标存在性"
-perl -ne '
-  while(/\[[^\]]*\]\(([^)#]+\.md)(?::\d+)?\)/g){
-    $p=$1;
-    next unless $p =~ m{^/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/};
-    if(!-e $p){
-      print "$ARGV:$.:$p\n";
-      $bad=1;
+echo "[3/4] 检查内部 Markdown 目标存在性与边界"
+perl -MCwd=abs_path -MFile::Basename=dirname -e '
+  use strict;
+  use warnings;
+
+  my $root = abs_path(shift @ARGV);
+  my $bad = 0;
+
+  sub within_root {
+    my ($path, $root_path) = @_;
+    return index($path, "$root_path/") == 0 || $path eq $root_path;
+  }
+
+  for my $file (@ARGV) {
+    open my $fh, "<:encoding(UTF-8)", $file or die "failed to open $file: $!";
+    local $/;
+    my $text = <$fh>;
+    while ($text =~ /\[[^\]]*\]\(([^)#]+\.md)(?::\d+)?\)/g) {
+      my $target = $1;
+      my $resolved = $target =~ m{^/}
+        ? abs_path($target)
+        : abs_path(dirname($file) . "/" . $target);
+      if (!defined $resolved) {
+        print "$file:$target\n";
+        $bad = 1;
+        next;
+      }
+      if (!within_root($resolved, $root)) {
+        print "$file:$target\n";
+        $bad = 1;
+      }
     }
   }
-  END { exit($bad ? 1 : 0) }
-' $(find "$ROOT" -name '*.md' -print)
+
+  exit($bad ? 1 : 0);
+' "$ROOT" $(find "$ROOT" -name '*.md' -print)
 
 echo "[4/4] 检查 basename 唯一性"
 dups="$(find "$ROOT" \

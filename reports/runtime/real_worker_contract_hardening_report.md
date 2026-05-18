@@ -71,8 +71,8 @@ git status --short --untracked-files=all
 git branch --show-current
 git log --oneline --decorate -n 14
 docker ps --format '{{.Names}} {{.Status}} {{.Image}}'
-git -C /mnt/c/Users/yuyix/Desktop/agent-swarm worktree list
-find /mnt/c/Users/yuyix/Desktop/.agent-worktrees -name '*.tmp'
+git -C <repo-root> worktree list
+find <repo-parent>/.agent-worktrees -name '*.tmp'
 ```
 
 ## Replay Output
@@ -80,22 +80,22 @@ find /mnt/c/Users/yuyix/Desktop/.agent-worktrees -name '*.tmp'
 `scripts/run_real_worker_validation.sh`
 
 ```text
-repo_root=/mnt/c/Users/yuyix/Desktop/agent-swarm
+repo_root=<repo-root>
 branch=feature/real-worker-contract-hardening
-output_root=/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/real-worker-validation
+output_root=<repo-root>/.swarm-runs/real-worker-validation
 == unit tests ==
 Ran 34 tests in 44.407s
 
 OK
 == real worker validation ==
-worker_result_json=/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/real-worker-validation/hello_validation/worker-result.json
-agent_result_yaml=/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/real-worker-validation/hello_validation/agent_result.yaml
+worker_result_json=<repo-root>/.swarm-runs/real-worker-validation/hello_validation/worker-result.json
+agent_result_yaml=<repo-root>/.swarm-runs/real-worker-validation/hello_validation/agent_result.yaml
 == invariant summary ==
 ok=true
 codex_exit_code=0
 container_exit_code=0
-artifact_path=/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/real-worker-validation/hello_validation/agent_result.yaml
-worker_result_path=/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/real-worker-validation/hello_validation/worker-result.json
+artifact_path=<repo-root>/.swarm-runs/real-worker-validation/hello_validation/agent_result.yaml
+worker_result_path=<repo-root>/.swarm-runs/real-worker-validation/hello_validation/worker-result.json
 worker_head_sha=678a25dda947f32ef80a72aef5753c82fa83294a
 cleanup_worktree_exists=false
 cleanup_prompt_exists=false
@@ -103,8 +103,8 @@ cleanup_auth_home_exists=false
 cleanup_tmp_files_empty=true
 == cleanup checks ==
 goofy_burnell Up 28 hours node:22-bullseye
-/mnt/c/Users/yuyix/Desktop/agent-swarm                                   678a25d [feature/real-worker-contract-hardening]
-/mnt/c/Users/yuyix/Desktop/.agent-worktrees/W01-create-hello-world-file  304e5a7 [agent/W01-create-hello-world-file]
+<repo-root>                                   678a25d [feature/real-worker-contract-hardening]
+<repo-parent>/.agent-worktrees/W01-create-hello-world-file  304e5a7 [agent/W01-create-hello-world-file]
 == git cleanliness ==
 ```
 
@@ -121,7 +121,7 @@ Notes:
 
 ```json
 {
-  "artifact_path": "/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/real-worker-validation/hello_validation/agent_result.yaml",
+  "artifact_path": "<repo-root>/.swarm-runs/real-worker-validation/hello_validation/agent_result.yaml",
   "artifact_validation": {
     "error": null,
     "exists": true,
@@ -136,7 +136,7 @@ Notes:
       "task_id": "hello_validation",
       "worker_id": "W01"
     },
-    "snapshot_path": "/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/real-worker-validation/hello_validation/agent_result.yaml"
+    "snapshot_path": "<repo-root>/.swarm-runs/real-worker-validation/hello_validation/agent_result.yaml"
   },
   "cleanup": {
     "auth_home_exists_after_cleanup": false,
@@ -153,7 +153,7 @@ Notes:
   "ok": true,
   "root_git_status_output": "",
   "task_id": "hello_validation",
-  "validation_report_path": "/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/real-worker-validation/hello_validation/worker-result.json",
+  "validation_report_path": "<repo-root>/.swarm-runs/real-worker-validation/hello_validation/worker-result.json",
   "worker_commit_count": 0,
   "worker_git_status_output": "",
   "worker_head_sha": "678a25dda947f32ef80a72aef5753c82fa83294a",

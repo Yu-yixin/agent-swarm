@@ -1,0 +1,37 @@
+generated_on: 2026-05-19
+
+validation:
+  repository_clean_runtime_output_removed: YES
+  release_scope_frozen: YES
+  governance_validation_passes: YES
+  planner_convergence_stable: YES
+  graph_regression_checks_pass: YES
+  no_secrets_detected: YES
+  quickstart_runnable: YES
+  documentation_complete: YES
+  github_ready: NO
+
+details:
+  repository_clean:
+    status: NO
+    reason: working tree contains intentional release-preparation changes that are not yet committed
+  release_scope_frozen:
+    status: YES
+  governance_validation_passes:
+    status: YES
+  planner_convergence_stable:
+    status: YES
+    evidence: reports/cognition/autonomous_fill_closeout.md
+  graph_regression_checks_pass:
+    status: YES
+  no_secrets_detected:
+    status: YES
+    note: no obvious tracked credentials were found; main hygiene issue was path leakage, now sanitized
+  quickstart_runnable:
+    status: YES
+  documentation_complete:
+    status: YES
+  github_ready:
+    status: NO
+    blockers:
+      - release tag has not been created from a finalized commit

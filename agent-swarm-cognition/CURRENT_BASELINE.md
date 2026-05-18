@@ -57,6 +57,6 @@ aliases:
 ## 认知基线固化点
 
 - 当前 cognition baseline 收尾文件：
-  - [第一阶段收尾](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/PHASE_1_CLOSEOUT.md)
+  - [第一阶段收尾](PHASE_1_CLOSEOUT.md)
 - 当前结构入口：
-  - [当前系统结构](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/当前系统结构.md)
+  - [当前系统结构](current-system-structure/当前系统结构.md)

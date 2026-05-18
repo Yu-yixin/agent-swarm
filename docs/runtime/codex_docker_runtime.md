@@ -101,9 +101,9 @@ If worker worktrees live outside the repository root, mount the parent directory
 Example:
 
 ```text
-host repo:      /mnt/c/Users/yuyix/Desktop/agent-swarm
-host worktrees: /mnt/c/Users/yuyix/Desktop/.agent-worktrees
-required mount: /mnt/c/Users/yuyix/Desktop:/desktop
+host repo:      <repo-root>
+host worktrees: <repo-parent>/.agent-worktrees
+required mount: <repo-parent>:/desktop
 ```
 
 With that layout, a safe container workdir for a worker is:
@@ -199,7 +199,7 @@ Example using a Desktop-level mount:
 
 ```bash
 docker run --rm \
-  -v "/mnt/c/Users/yuyix/Desktop:/desktop" \
+  -v "<repo-parent>:/desktop" \
   -v "$HOME/.codex:/root/.codex:ro" \
   -w "/desktop/.agent-worktrees/W01-create-hello-world-file" \
   -e OPENAI_API_KEY \

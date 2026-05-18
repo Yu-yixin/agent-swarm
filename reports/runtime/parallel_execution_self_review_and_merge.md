@@ -61,40 +61,40 @@ rollback_plan:
 ## Implementation Review
 
 - `planner_layers_drive_parallelism`: `true`
-  - `MultiWorkerSupervisorRequest` exposes `parallel_execution` and `system_parallel_worker_limit`, while `_layer_parallelism()` derives actual concurrency from the current execution layer size and the system limit in [multi_worker.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/multi_worker.py:27) and [multi_worker.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/multi_worker.py:135).
+  - `MultiWorkerSupervisorRequest` exposes `parallel_execution` and `system_parallel_worker_limit`, while `_layer_parallelism()` derives actual concurrency from the current execution layer size and the system limit in [multi_worker.py](<repo-root>/src/swarm_orchestrator/runtime/multi_worker.py:27) and [multi_worker.py](<repo-root>/src/swarm_orchestrator/runtime/multi_worker.py:135).
 - `system_parallel_worker_limit_present`: `true`
-  - Request contract and effective-limit helper are present in [multi_worker.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/multi_worker.py:41) and [multi_worker.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/multi_worker.py:135).
+  - Request contract and effective-limit helper are present in [multi_worker.py](<repo-root>/src/swarm_orchestrator/runtime/multi_worker.py:41) and [multi_worker.py](<repo-root>/src/swarm_orchestrator/runtime/multi_worker.py:135).
 - `default_limit_is_4`: `true`
-  - The default is defined as `DEFAULT_SYSTEM_PARALLEL_WORKER_LIMIT = 4` in [multi_worker.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/multi_worker.py:23).
+  - The default is defined as `DEFAULT_SYSTEM_PARALLEL_WORKER_LIMIT = 4` in [multi_worker.py](<repo-root>/src/swarm_orchestrator/runtime/multi_worker.py:23).
 - `cross_layer_execution_forbidden`: `true`
-  - `_run_dag()` iterates `for layer_index, layer in enumerate(dag.execution_layers)` and only advances after the current layer has fully collected and committed its results in [multi_worker.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/multi_worker.py:377).
+  - `_run_dag()` iterates `for layer_index, layer in enumerate(dag.execution_layers)` and only advances after the current layer has fully collected and committed its results in [multi_worker.py](<repo-root>/src/swarm_orchestrator/runtime/multi_worker.py:377).
 - `same_layer_execution_parallel`: `true`
-  - Same-layer runnables use `ThreadPoolExecutor(max_workers=layer_parallelism)` in [multi_worker.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/multi_worker.py:455).
+  - Same-layer runnables use `ThreadPoolExecutor(max_workers=layer_parallelism)` in [multi_worker.py](<repo-root>/src/swarm_orchestrator/runtime/multi_worker.py:455).
 - `worker_threads_do_not_write_recovery_state`: `true`
-  - Recovery writes happen through `mark_worker_running()`, `_record_worker_result_commit()`, and `_record_blocked_worker_commit()` on the main thread in [multi_worker.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/multi_worker.py:444), [multi_worker.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/multi_worker.py:500), and [multi_worker.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/multi_worker.py:492), while `_run_worker()` only returns a `WorkerSummary` in [multi_worker.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/multi_worker.py:535).
+  - Recovery writes happen through `mark_worker_running()`, `_record_worker_result_commit()`, and `_record_blocked_worker_commit()` on the main thread in [multi_worker.py](<repo-root>/src/swarm_orchestrator/runtime/multi_worker.py:444), [multi_worker.py](<repo-root>/src/swarm_orchestrator/runtime/multi_worker.py:500), and [multi_worker.py](<repo-root>/src/swarm_orchestrator/runtime/multi_worker.py:492), while `_run_worker()` only returns a `WorkerSummary` in [multi_worker.py](<repo-root>/src/swarm_orchestrator/runtime/multi_worker.py:535).
 - `worker_threads_do_not_mutate_completed_summaries`: `true`
-  - Each layer freezes `completed_snapshot = deepcopy(worker_summaries)` and a `completed_workers_snapshot` before worker execution in [multi_worker.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/multi_worker.py:378).
+  - Each layer freezes `completed_snapshot = deepcopy(worker_summaries)` and a `completed_workers_snapshot` before worker execution in [multi_worker.py](<repo-root>/src/swarm_orchestrator/runtime/multi_worker.py:378).
 - `main_thread_commits_results_in_layer_order`: `true`
-  - Futures are awaited into `layer_summaries` by declared `runnable_specs` order, then committed by iterating the planner `layer` order in [multi_worker.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/multi_worker.py:472) and [multi_worker.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/multi_worker.py:475).
+  - Futures are awaited into `layer_summaries` by declared `runnable_specs` order, then committed by iterating the planner `layer` order in [multi_worker.py](<repo-root>/src/swarm_orchestrator/runtime/multi_worker.py:472) and [multi_worker.py](<repo-root>/src/swarm_orchestrator/runtime/multi_worker.py:475).
 - `failure_blocks_downstream_layers`: `true`
-  - Any non-success in `layer_failures` triggers `_block_downstream_layers(...)` and breaks later-layer execution in [multi_worker.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/runtime/multi_worker.py:507).
+  - Any non-success in `layer_failures` triggers `_block_downstream_layers(...)` and breaks later-layer execution in [multi_worker.py](<repo-root>/src/swarm_orchestrator/runtime/multi_worker.py:507).
 
 ## Test Review
 
 - `default_serial_compatibility`: `true`
-  - `test_parallel_execution_false_preserves_serial_execution` asserts `probe.max_running == 1` and recovery outputs exist in [test_multi_worker_parallel_execution.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/tests/runtime/test_multi_worker_parallel_execution.py:201).
+  - `test_parallel_execution_false_preserves_serial_execution` asserts `probe.max_running == 1` and recovery outputs exist in [test_multi_worker_parallel_execution.py](<repo-root>/tests/runtime/test_multi_worker_parallel_execution.py:201).
 - `planner_layer_driven_parallelism`: `true`
-  - `test_planner_layers_drive_same_layer_parallelism_without_cross_layer_leakage` checks `execution_layers == (("A",), ("B", "C", "D"), ("E",))` and verifies `E` starts after layer 2 completes in [test_multi_worker_parallel_execution.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/tests/runtime/test_multi_worker_parallel_execution.py:224).
+  - `test_planner_layers_drive_same_layer_parallelism_without_cross_layer_leakage` checks `execution_layers == (("A",), ("B", "C", "D"), ("E",))` and verifies `E` starts after layer 2 completes in [test_multi_worker_parallel_execution.py](<repo-root>/tests/runtime/test_multi_worker_parallel_execution.py:224).
 - `system_parallel_limit`: `true`
-  - `test_system_parallel_worker_limit_caps_same_layer_concurrency` asserts `max_running <= 4` and `>= 2` in [test_multi_worker_parallel_execution.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/tests/runtime/test_multi_worker_parallel_execution.py:259).
+  - `test_system_parallel_worker_limit_caps_same_layer_concurrency` asserts `max_running <= 4` and `>= 2` in [test_multi_worker_parallel_execution.py](<repo-root>/tests/runtime/test_multi_worker_parallel_execution.py:259).
 - `same_layer_snapshot_isolation`: `true`
-  - `test_same_layer_workers_only_see_previous_layer_snapshot` verifies same-layer workers only receive `A/shared.txt` in their staged dependency inputs in [test_multi_worker_parallel_execution.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/tests/runtime/test_multi_worker_parallel_execution.py:273).
+  - `test_same_layer_workers_only_see_previous_layer_snapshot` verifies same-layer workers only receive `A/shared.txt` in their staged dependency inputs in [test_multi_worker_parallel_execution.py](<repo-root>/tests/runtime/test_multi_worker_parallel_execution.py:273).
 - `failure_blocks_downstream`: `true`
-  - `test_failed_same_layer_worker_blocks_all_downstream_layers` asserts downstream `D` is blocked and never starts in [test_multi_worker_parallel_execution.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/tests/runtime/test_multi_worker_parallel_execution.py:304).
+  - `test_failed_same_layer_worker_blocks_all_downstream_layers` asserts downstream `D` is blocked and never starts in [test_multi_worker_parallel_execution.py](<repo-root>/tests/runtime/test_multi_worker_parallel_execution.py:304).
 - `deterministic_commit_order`: `true`
-  - Artifact lineage producer order is asserted in [test_multi_worker_parallel_execution.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/tests/runtime/test_multi_worker_parallel_execution.py:251), and deterministic trace order remains asserted in [test_topological_scheduler.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/tests/test_topological_scheduler.py:106).
+  - Artifact lineage producer order is asserted in [test_multi_worker_parallel_execution.py](<repo-root>/tests/runtime/test_multi_worker_parallel_execution.py:251), and deterministic trace order remains asserted in [test_topological_scheduler.py](<repo-root>/tests/test_topological_scheduler.py:106).
 - `old_scheduler_assertions_updated`: `true`
-  - Replay and topological tests now assert layered launch ordering with set-based same-layer checks in [test_replay_hardening.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/tests/runtime/replay/test_replay_hardening.py:74) and [test_topological_scheduler.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/tests/test_topological_scheduler.py:73).
+  - Replay and topological tests now assert layered launch ordering with set-based same-layer checks in [test_replay_hardening.py](<repo-root>/tests/runtime/replay/test_replay_hardening.py:74) and [test_topological_scheduler.py](<repo-root>/tests/test_topological_scheduler.py:73).
 
 ## Validation Review
 
@@ -113,10 +113,10 @@ rollback_plan:
   - Result: `passed`
 - `PYTHONPATH=src bash scripts/run_dependency_dag_validation.sh`
   - Result: `failed`
-  - Exact failure reason: its embedded `python3 -m unittest discover -s tests -v` run failed with `test_missing_artifact_marks_final_gate_failed` at [test_multi_worker_supervisor.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/tests/test_multi_worker_supervisor.py:59) and `test_executor_accepts_safe_parallel_groups` at [test_planner_parallelism.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/tests/test_planner_parallelism.py:97).
+  - Exact failure reason: its embedded `python3 -m unittest discover -s tests -v` run failed with `test_missing_artifact_marks_final_gate_failed` at [test_multi_worker_supervisor.py](<repo-root>/tests/test_multi_worker_supervisor.py:59) and `test_executor_accepts_safe_parallel_groups` at [test_planner_parallelism.py](<repo-root>/tests/test_planner_parallelism.py:97).
 - `PYTHONPATH=src bash scripts/run_failure_recovery_validation.sh`
   - Result: `failed_with_exact_recorded_reason`
-  - Exact failure reason: its embedded `python3 -m unittest discover -s tests -v` run failed with `test_executor_accepts_safe_parallel_groups` at [test_planner_parallelism.py](/mnt/c/Users/yuyix/Desktop/agent-swarm/tests/test_planner_parallelism.py:97).
+  - Exact failure reason: its embedded `python3 -m unittest discover -s tests -v` run failed with `test_executor_accepts_safe_parallel_groups` at [test_planner_parallelism.py](<repo-root>/tests/test_planner_parallelism.py:97).
 
 ## Final Reconciliation
 

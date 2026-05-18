@@ -1,0 +1,114 @@
+project:
+  name: agent-swarm
+  package_name: swarm-orchestrator
+  package_version: 1.0.0
+  release_candidate_tag: agent-swarm-v1.0.0
+  generated_on: 2026-05-18
+
+entrypoints:
+  - command: "PYTHONPATH=src python3 -m swarm_orchestrator run --request <request.yaml> --dry-run-planner"
+    purpose: dry_run_planner
+  - command: "PYTHONPATH=src python3 -m swarm_orchestrator task-split-plan --input <task_split_input.yaml>"
+    purpose: deterministic_task_split
+  - command: "PYTHONPATH=src python3 -m swarm_orchestrator run --spec <spec.json>"
+    purpose: orchestration_runtime
+  - command: "PYTHONPATH=src python3 -m swarm_orchestrator planner-executor-run --input <task_split_input.yaml> --repo <repo> --base-branch <branch> --run-id <run_id> --output-root <output_root> --artifact-root <artifact_root>"
+    purpose: validated_planner_executor_runtime
+
+top_level_components:
+  - path: src/swarm_orchestrator
+    class: core_runtime
+    release_status: include
+    rationale: shipped Python package and CLI surface
+  - path: docs/governance
+    class: governance
+    release_status: include
+    rationale: contract layer for cognition governance and planner-driven fill
+  - path: agent-swarm-cognition
+    class: cognition_runtime
+    release_status: include
+    rationale: governed cognition corpus plus validator used by shipped cognition flow
+  - path: docs/runtime
+    class: core_runtime
+    release_status: include
+    rationale: runtime contracts and advanced runtime notes
+  - path: reports/runtime
+    class: archival
+    release_status: selective_include
+    rationale: tracked evidence includes both canonical and historical runtime material
+  - path: reports/cognition
+    class: cognition_runtime
+    release_status: include
+    rationale: tracked evidence for planner convergence, graph regression, and batch history
+  - path: tests
+    class: core_runtime
+    release_status: include
+    rationale: regression and contract verification suite
+  - path: scripts
+    class: governance
+    release_status: include
+    rationale: validation and cognition wrapper scripts
+  - path: requests
+    class: core_runtime
+    release_status: include
+    rationale: example dry-run planner request input
+  - path: templates
+    class: cognition_runtime
+    release_status: include
+    rationale: cognition note template for governed note authoring
+  - path: apps/daily-planner-v1
+    class: experimental
+    release_status: exclude
+    rationale: practice-project residue, not part of shipped runtime
+  - path: .artifacts
+    class: removable_before_release
+    release_status: exclude
+    rationale: generated runtime artifacts
+  - path: .swarm-runs
+    class: removable_before_release
+    release_status: exclude
+    rationale: generated run output
+
+python_modules:
+  - module: swarm_orchestrator.cli
+    class: core_runtime
+  - module: swarm_orchestrator.config
+    class: core_runtime
+  - module: swarm_orchestrator.models
+    class: core_runtime
+  - module: swarm_orchestrator.monitor
+    class: core_runtime
+  - module: swarm_orchestrator.orchestrator
+    class: core_runtime
+  - module: swarm_orchestrator.state_machine
+    class: core_runtime
+  - module: swarm_orchestrator.validation
+    class: core_runtime
+  - module: swarm_orchestrator.worktree
+    class: core_runtime
+  - module: swarm_orchestrator.adapters
+    class: core_runtime
+  - module: swarm_orchestrator.contracts
+    class: core_runtime
+  - module: swarm_orchestrator.runtime
+    class: core_runtime
+  - module: swarm_orchestrator.reactor
+    class: core_runtime
+  - module: swarm_orchestrator.product_request
+    class: governance
+  - module: swarm_orchestrator.planner_contract
+    class: governance
+  - module: swarm_orchestrator.planner_score
+    class: governance
+  - module: swarm_orchestrator.review_gate
+    class: governance
+  - module: swarm_orchestrator.cognition_planner
+    class: cognition_runtime
+  - module: swarm_orchestrator.cognition_fill
+    class: cognition_runtime
+
+verification:
+  all_modules_classified: YES
+  release_scope_defined: YES
+  experimental_scope_isolated: YES
+

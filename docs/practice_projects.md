@@ -13,7 +13,7 @@ apps/daily-planner-v1
 New local path:
 
 ```text
-/mnt/c/Users/yuyix/Desktop/daily-planner-v1
+<repo-parent>/daily-planner-v1
 ```
 
 Purpose:

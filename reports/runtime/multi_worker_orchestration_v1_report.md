@@ -18,12 +18,12 @@
 
 ## Worker Artifacts
 
-- `W01`: status=`success`, artifact=`/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/multi-worker-validation/workers/hello_a/agent_result.yaml`
-  validation_report=`/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/multi-worker-validation/workers/hello_a/worker-result.json`
-- `W02`: status=`success`, artifact=`/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/multi-worker-validation/workers/hello_b/agent_result.yaml`
-  validation_report=`/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/multi-worker-validation/workers/hello_b/worker-result.json`
-- `W03`: status=`success`, artifact=`/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/multi-worker-validation/workers/hello_c/agent_result.yaml`
-  validation_report=`/mnt/c/Users/yuyix/Desktop/agent-swarm/.swarm-runs/multi-worker-validation/workers/hello_c/worker-result.json`
+- `W01`: status=`success`, artifact=`<repo-root>/.swarm-runs/multi-worker-validation/workers/hello_a/agent_result.yaml`
+  validation_report=`<repo-root>/.swarm-runs/multi-worker-validation/workers/hello_a/worker-result.json`
+- `W02`: status=`success`, artifact=`<repo-root>/.swarm-runs/multi-worker-validation/workers/hello_b/agent_result.yaml`
+  validation_report=`<repo-root>/.swarm-runs/multi-worker-validation/workers/hello_b/worker-result.json`
+- `W03`: status=`success`, artifact=`<repo-root>/.swarm-runs/multi-worker-validation/workers/hello_c/agent_result.yaml`
+  validation_report=`<repo-root>/.swarm-runs/multi-worker-validation/workers/hello_c/worker-result.json`
 
 ## Cleanup
 

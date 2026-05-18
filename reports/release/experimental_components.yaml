@@ -1,0 +1,52 @@
+generated_on: 2026-05-18
+
+experimental_or_archival_components:
+  - path: apps/daily-planner-v1
+    class: experimental
+    action: exclude_from_release_scope
+    reason: practice-project residue, not part of the shipped runtime contract
+  - path: docs/practice_projects.md
+    class: experimental
+    action: keep_as_reference_only
+    reason: contextual note, not newcomer-facing release documentation
+  - path: reports/runtime/parallel_execution_self_review_and_merge.md
+    class: archival
+    action: retain_as_historical_evidence
+    reason: superseded by canonical release closeout and reconciliation documents
+  - path: reports/runtime/parallel_execution_auto_merge_retry_closeout.md
+    class: archival
+    action: retain_as_historical_evidence
+    reason: historical closeout, not canonical release truth
+  - path: reports/runtime/codex_feature_override_error_diagnosis.md
+    class: archival
+    action: retain_as_diagnostic_history
+    reason: internal diagnostic evidence, not onboarding material
+  - path: reports/runtime/codex_docker_missing_path_closeout.md
+    class: archival
+    action: retain_as_diagnostic_history
+    reason: historical environment-specific diagnosis
+  - path: reports/runtime/real_worker_contract_hardening_report.md
+    class: archival
+    action: retain_as_validation_evidence
+    reason: useful validation history, but advanced and not a release entrypoint
+  - path: reports/runtime/real_codex_worker_validation.md
+    class: archival
+    action: retain_as_validation_evidence
+    reason: advanced Docker/Codex validation reference
+  - path: .artifacts/
+    class: removable_before_release
+    action: remove_from_worktree
+    reason: generated runtime artifacts
+  - path: .swarm-runs/
+    class: removable_before_release
+    action: remove_from_worktree
+    reason: generated run output
+  - path: agent-swarm-cognition/.obsidian/
+    class: removable_before_release
+    action: remove_from_worktree
+    reason: editor state, not repository content
+  - path: __pycache__/
+    class: removable_before_release
+    action: remove_from_worktree
+    reason: interpreter cache
+
