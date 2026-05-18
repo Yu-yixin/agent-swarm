@@ -1,6 +1,6 @@
 # 工作者校验到最终闸门（Worker Validation To Final Gate）
 
-主对象：从已校验的工作者输出（validated worker output）到 `final_gate.yaml` 的当前执行流。
+主对象：从已校验运行时输出（validated runtime outputs）到 `final_gate.yaml` 的当前执行流。
 
 - `node_kind`: `flow`
 - `status`: `current`
@@ -18,7 +18,7 @@
 
 ## 运行角色（Runtime Role）
 
-这条执行流（flow）负责把每个 worker 的 validated runtime outputs 转换成 reactor summary、merge readiness evidence，以及整个 run 的 final pass/fail gate。
+这条执行流（flow）负责把每个工作者（worker）的已校验运行时输出（validated runtime outputs）转换成反应器摘要（reactor summary）、合并就绪证据（merge readiness evidence），以及整个运行（run）的最终通过/失败闸门（final pass/fail gate）。
 
 ## 读取内容（Reads）
 
@@ -27,12 +27,12 @@
 - `verification.yaml`
 - `metrics.yaml`
 - `dag_execution_trace.yaml`
-- frozen base ref 与 current base ref
-- cleanup verification state
+- 冻结基线引用（frozen base ref）与当前基线引用（current base ref）
+- 清理校验状态（cleanup verification state）
 
 ## 写入内容（Writes）
 
-- trusted 或 untrusted 的 worker validation outcome
+- 受信任或不受信任的工作者校验结果（worker validation outcome）
 - `supervisor_digest.yaml`
 - `merge_gate.yaml`
 - `auto_merge_result.yaml`
@@ -40,27 +40,27 @@
 
 ## 依赖项（Depends On）
 
-- worker runtime contract 产生有效 artifacts
-- artifact bus 正确收集 required worker files
-- reactor 只读 worker-owned artifacts，且不修改它们
-- merge gate 只依赖 persisted runtime state
-- final gate 只消费 reactor digest 与 cleanup checks
+- 工作者运行时契约（worker runtime contract）产生有效工件（artifacts）
+- 工件总线（artifact bus）正确收集必需的工作者文件（required worker files）
+- 反应器（reactor）只读工作者拥有的工件（worker-owned artifacts），且不修改它们
+- 合并闸门（merge gate）只依赖已持久化的运行时状态（persisted runtime state）
+- 最终闸门（final gate）只消费反应器摘要（reactor digest）与清理检查（cleanup checks）
 
 ## 不变量（Invariants）
 
-- worker success 不得从 stdout 单独推断
-- missing 或 invalid worker artifacts 必须阻断 trusted promotion
-- merge readiness 必须在 cleanup verification 之后评估
-- 当 digest 或 requested auto-merge state 无效时，final gate 必须确定性失败
+- 工作者成功（worker success）不得从 stdout 单独推断
+- 缺失或无效的工作者工件（missing or invalid worker artifacts）必须阻断受信任提升（trusted promotion）
+- 合并就绪性（merge readiness）必须在清理校验（cleanup verification）之后评估
+- 当摘要（digest）或请求的自动合并状态（requested auto-merge state）无效时，最终闸门（final gate）必须确定性失败
 
 ## 变更影响（Impact If Changed）
 
-- worker validation
-- artifact trust
-- reactor digest
-- merge readiness
-- final gate
+- 工作者校验（worker validation）
+- 工件信任（artifact trust）
+- 反应器摘要（reactor digest）
+- 合并就绪性（merge readiness）
+- 最终闸门（final gate）
 
 ## 未知项（Unknowns）
 
-- 未来 runtime release 是否仍会把 merge gate 与 final gate 保持为两个独立的 persisted artifacts，而不是收敛成单一 gate file。
+- 未来运行时发布（runtime release）是否仍会把合并闸门（merge gate）与最终闸门（final gate）保持为两个独立的持久化工件（persisted artifacts），而不是收敛成单一闸门文件（gate file）。

@@ -1,13 +1,13 @@
 # 当前基线（Current Baseline）
 
-本目录是 `agent-swarm` 的 derived system map。runtime repository 仍然是唯一 source of truth。
+本目录是 `agent-swarm` 的派生系统地图（derived system map）。运行时仓库（runtime repository）仍然是唯一事实来源（source of truth）。
 
 ## 当前发布真相
 
-- 当前 released baseline：`parallel-execution-v1`
-- canonical release source：[reports/runtime/parallel_execution_v1_release_closeout.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_v1_release_closeout.md)
-- canonical release index：[reports/runtime/runtime_release_index.yaml](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/runtime_release_index.yaml)
-- repository-level release pointer：[README.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/README.md)
+- 当前发布基线（released baseline）：`parallel-execution-v1`
+- 规范发布来源（canonical release source）：[reports/runtime/parallel_execution_v1_release_closeout.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_v1_release_closeout.md)
+- 规范发布索引（canonical release index）：[reports/runtime/runtime_release_index.yaml](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/runtime_release_index.yaml)
+- 仓库级发布指针（repository-level release pointer）：[README.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/README.md)
 
 ## 来源分类
 
@@ -27,6 +27,6 @@
 
 ## 规则
 
-- 本文件只指向 canonical runtime sources，不复制 release closeout 内容
-- 当历史 closeout 与 canonical release documents 冲突时，以 reconciliation state 为准
-- foundation source 可以仍然存在于代码中，但不代表当前 released runtime path
+- 本文件只指向规范运行时来源（canonical runtime sources），不复制发布收尾文档（release closeout）内容
+- 当历史 closeout 与规范发布文档（canonical release documents）冲突时，以 reconciliation state 为准
+- foundation source 可以仍然存在于代码中，但不代表当前已发布运行时路径（released runtime path）
