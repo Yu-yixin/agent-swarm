@@ -1,4 +1,8 @@
-# 工作者校验到最终闸门失效链（Worker Validation To Final Gate Invalidation Chain）
+---
+tags:
+  - 失效链
+---
+# 工作者校验到最终闸门失效链
 
 主对象：从工作者校验（worker validation）到最终闸门（final gate）的失效传播链（invalidation chain）。
 

@@ -1,4 +1,8 @@
-# 多工作者监督器（Multi-Worker Supervisor）
+---
+tags:
+  - 运行时实体
+---
+# 多工作者监督器
 
 主对象：当前已发布运行时（released runtime）中的多工作者监督器（Multi-Worker Supervisor）。
 

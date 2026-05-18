@@ -1,4 +1,8 @@
-# 干净 Git 状态不变量（Clean Git Tree Invariant）
+---
+tags:
+  - 治理不变量
+---
+# 干净仓库状态不变量
 
 主对象：运行时治理中的干净 Git 状态不变量（Clean Git Tree Invariant）。
 

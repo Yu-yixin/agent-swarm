@@ -1,4 +1,8 @@
-# 工作者校验到最终闸门（Worker Validation To Final Gate）
+---
+tags:
+  - 执行流
+---
+# 工作者校验到最终闸门
 
 主对象：从已校验运行时输出（validated runtime outputs）到 `final_gate.yaml` 的当前执行流。
 

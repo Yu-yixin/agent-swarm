@@ -1,4 +1,8 @@
-# <中文标题（English Term）>
+---
+tags:
+  - 运行时实体
+---
+# <中文标题>
 
 主对象：<单一运行时实体（runtime entity）或子系统（subsystem）>
 

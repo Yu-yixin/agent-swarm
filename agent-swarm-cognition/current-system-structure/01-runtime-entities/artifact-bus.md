@@ -1,4 +1,8 @@
-# 工件总线（Artifact Bus）
+---
+tags:
+  - 运行时实体
+---
+# 工件总线
 
 主对象：当前已发布运行时（released runtime）中的工件总线（Artifact Bus）。
 

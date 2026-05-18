@@ -1,4 +1,8 @@
-# 冻结基线引用不变量（Frozen Base Ref Invariant）
+---
+tags:
+  - 治理不变量
+---
+# 冻结基线引用不变量
 
 主对象：运行时治理中的冻结基线引用不变量（Frozen Base Ref Invariant）。
 

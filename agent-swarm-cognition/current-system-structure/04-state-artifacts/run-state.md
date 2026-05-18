@@ -1,4 +1,8 @@
-# 运行状态（Run State）
+---
+tags:
+  - 状态工件
+---
+# 运行状态
 
 主对象：当前已发布运行时（released runtime）中的运行状态（Run State）状态工件。
 

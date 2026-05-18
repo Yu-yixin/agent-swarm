@@ -1,4 +1,8 @@
-# <中文标题（English Term）>
+---
+tags:
+  - 失效链
+---
+# <中文标题>
 
 主对象：<单一变更影响链（change impact chain）>
 

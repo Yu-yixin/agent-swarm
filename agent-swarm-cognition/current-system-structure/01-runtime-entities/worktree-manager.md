@@ -1,4 +1,9 @@
-# 工作树管理器（Worktree Manager）
+---
+tags:
+  - 运行时实体
+  - 基础层
+---
+# 工作树管理器
 
 主对象：基础层（foundation）中的工作树管理器（Worktree Manager）。
 

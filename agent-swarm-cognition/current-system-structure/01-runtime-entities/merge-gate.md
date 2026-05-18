@@ -1,4 +1,8 @@
-# 合并闸门（Merge Gate）
+---
+tags:
+  - 运行时实体
+---
+# 合并闸门
 
 主对象：当前已发布运行时（released runtime）中的合并闸门（Merge Gate）。
 

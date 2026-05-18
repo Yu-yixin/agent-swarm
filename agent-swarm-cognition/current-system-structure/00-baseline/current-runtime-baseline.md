@@ -1,4 +1,8 @@
-# 当前运行时基线（Current Runtime Baseline）
+---
+tags:
+  - 当前基线
+---
+# 当前运行时基线
 
 主对象：`agent-swarm` 当前发布的运行时基线（released runtime baseline）。
 
@@ -14,7 +18,7 @@
 
 ## 运行角色（Runtime Role）
 
-本 note 用来标识哪个运行时发布版本（runtime release）是当前 truth，以及哪些 release documents 属于 historical、superseded 或 foundation 层。
+当前运行时基线（Current Runtime Baseline）note 用来标识哪个运行时发布版本（runtime release）是当前 truth，以及哪些 release documents 属于 historical、superseded 或 foundation 层。
 
 ## 读取内容（Reads）
 

@@ -1,4 +1,8 @@
-# 本体结构（Ontology）
+---
+tags:
+  - 本体结构
+---
+# 本体结构
 
 ## 范围
 
@@ -60,6 +64,13 @@
 - `05-change-impact`
 - 失效链（invalidation chain）
 - 边界变更传播（boundary change propagation）
+
+## 导航层说明
+
+- 导航层（navigation layer）用于人工维护的确定性入口
+- 导航层不是自动语义图（semantic graph）
+- 导航层不得新增新的 ontology category
+- 导航层只索引已有节点与已有关系，不复制运行时长篇描述
 
 ## 排除项
 

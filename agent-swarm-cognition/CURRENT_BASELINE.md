@@ -1,6 +1,10 @@
-# 当前基线（Current Baseline）
+---
+tags:
+  - 当前基线
+---
+# 当前基线
 
-本目录是 `agent-swarm` 的派生系统地图（derived system map）。运行时仓库（runtime repository）仍然是唯一事实来源（source of truth）。
+当前基线（Current Baseline）文件用于标识 `agent-swarm` 的派生系统地图（derived system map）当前应指向哪组运行时真相来源。运行时仓库（runtime repository）仍然是唯一事实来源（source of truth）。
 
 ## 当前发布真相
 

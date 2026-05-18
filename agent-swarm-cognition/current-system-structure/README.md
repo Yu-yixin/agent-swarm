@@ -1,6 +1,10 @@
-# 当前系统结构（Current System Structure）
+---
+tags:
+  - 导航
+---
+# 当前系统结构
 
-本目录用于映射 `agent-swarm` 的当前系统结构，并作为低熵、可追踪的导航层存在。
+当前系统结构（Current System Structure）目录用于映射 `agent-swarm` 的当前系统结构，并作为低熵、可追踪的导航层存在。
 
 ## 范围
 
@@ -29,8 +33,17 @@
 - `03-governance-invariants`
 - `04-state-artifacts`
 - `05-change-impact`
+- `runtime-trust-map.md`
+- `invalidation-chain-index.md`
+- `runtime-layer-map.md`
 
-## Phase 1A 限制
+## 导航入口
 
-- 当前阶段只有 3 篇示例笔记（sample notes）
-- 当前目录不是完整 vault（full vault）
+- [运行时信任地图](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/runtime-trust-map.md)
+- [失效链索引](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/invalidation-chain-index.md)
+- [运行时层级地图](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/runtime-layer-map.md)
+
+## 当前阶段
+
+- 当前目录已进入 Phase 1B review 对齐阶段
+- 导航层必须保持人工维护、确定性与低重复

@@ -1,31 +1,31 @@
-# Update Policy
+# 更新策略
 
-## Update Triggers
+## 更新触发器
 
 - `contract_boundary_change`
 - `canonical_baseline_change`
 - `reconciliation_state_change`
 
-## Non-Triggers
+## 非触发器
 
 - raw code diff only
 - new file only
 
-## Required Change Questions
+## 必答问题
 
 - `changed_entity`
 - `changed_flow`
 - `changed_invariant`
 - `changed_artifact_edges`
 
-## Update Method
+## 更新方法
 
 - Use invalidation-chain style.
 - Update the smallest affected note set.
 - Prefer changing canonical source pointers over copying new runtime prose.
 - Preserve separation between runtime truth and cognition summary.
 
-## Example Invalidation Chain
+## 失效链示例
 
 ```text
 worker validation
