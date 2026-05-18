@@ -8,7 +8,7 @@ tags:
 
 ## 目标与边界
 
-本文件定义运行时事故（runtime incident）到认知层影响面的确定性映射规则，用于把已发生的运行时真相变化收束成可追溯的治理导航。
+本文件定义运行时事故（runtime incident）到认知层影响面的确定性映射规则，用于把已发生的运行时真相变化收束成可追溯的治理导航与后续治理产物，而不是直接修改 cognition notes。
 
 本映射机制只做两件事：
 
@@ -40,6 +40,9 @@ tags:
 - [CURRENT_BASELINE.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/CURRENT_BASELINE.md)
 - [LANGUAGE_POLICY.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/LANGUAGE_POLICY.md)
 - [NOTE_CONTRACTS.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/NOTE_CONTRACTS.md)
+- [认知更新协议](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-update-protocol.md)
+- [治理评审产物](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/governance-review-artifacts.md)
+- [认知评审闸门](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-review-gate.md)
 - [工作者校验到最终闸门失效链](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md)
 - [失效链索引](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/失效链索引.md)
 - [当前运行时基线](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/00-baseline/当前运行时基线.md)
@@ -64,6 +67,23 @@ incident:
   affected_flows:
   affected_invariants:
   affected_invalidation_chains:
+
+runtime_change:
+  changed_entity:
+  changed_flow:
+  changed_invariant:
+  changed_artifact_edges:
+
+required_cognition_updates:
+  affected_notes:
+  affected_navigation_maps:
+  affected_invalidation_chains:
+
+governance_review:
+  truth_sources_used:
+  reconciliation_sources_used:
+  cognition_drift_checks:
+  review_result:
 ```
 
 字段约束如下：
@@ -74,6 +94,8 @@ incident:
 - `affected_flows` 只能引用现有执行流节点，不得把实体和执行流混写
 - `affected_invariants` 只能引用现有不变量节点
 - `affected_invalidation_chains` 只能指向既有失效链入口或既有影响笔记
+- `runtime_change` 与 `required_cognition_updates` 必须由事故映射显式生成，不得留给后续人工猜测
+- `governance_review` 必须在事故映射后继续生成，未生成前不得直接修改 cognition notes
 
 ## 事故类型分类
 
@@ -91,12 +113,6 @@ incident:
 - 工作者校验到最终闸门执行流
 - 工作者校验到最终闸门失效链
 
-主要规范来源：
-
-- `docs/runtime/runtime_contract.md`
-- `current-system-structure/02-execution-flows/工作者校验到最终闸门.md`
-- `current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md`
-
 ### 工件契约事故
 
 适用范围：
@@ -110,12 +126,6 @@ incident:
 - 状态工件节点
 - 工件总线相关实体
 - 受信任提升与下游闸门解释
-
-主要规范来源：
-
-- `docs/runtime/runtime_contract.md`
-- `docs/runtime/failure_recovery_contract.md`
-- `docs/runtime/replay_state_contract.md`
 
 ### 重放恢复事故
 
@@ -131,12 +141,6 @@ incident:
 - 冻结基线引用不变量
 - 基于重放的失效链解释
 
-主要规范来源：
-
-- `docs/runtime/failure_recovery_contract.md`
-- `docs/runtime/replay_state_contract.md`
-- `current-system-structure/02-execution-flows/重放恢复流.md`
-
 ### 合并闸门事故
 
 适用范围：
@@ -150,11 +154,6 @@ incident:
 - 合并闸门实体
 - 工作者校验到最终闸门执行流
 - 下游最终闸门解释
-
-主要规范来源：
-
-- `docs/runtime/merge_gate_contract.md`
-- `current-system-structure/02-execution-flows/工作者校验到最终闸门.md`
 
 ### 最终闸门事故
 
@@ -170,12 +169,6 @@ incident:
 - 工作者校验到最终闸门失效链
 - 运行状态与监督器摘要解释
 
-主要规范来源：
-
-- `docs/runtime/supervisor_digest_contract.md`
-- `docs/runtime/runtime_contract.md`
-- `current-system-structure/02-execution-flows/工作者校验到最终闸门.md`
-
 ### 基线漂移事故
 
 适用范围：
@@ -190,19 +183,13 @@ incident:
 - 冻结基线引用不变量
 - 基线失效链入口
 
-主要规范来源：
-
-- `docs/runtime/failure_recovery_contract.md`
-- `docs/runtime/merge_gate_contract.md`
-- `current-system-structure/03-governance-invariants/冻结基线引用不变量.md`
-
 ### 发布对账事故
 
 适用范围：
 
 - 规范发布指针冲突
 - 发布索引与收尾文档状态不一致
-- `current`、`historical`、`superseded`、`foundation` 分类失真
+- `current`、`historical`、`superseded`、`reconciliation` 分类失真
 
 主要影响面：
 
@@ -212,15 +199,15 @@ incident:
 
 主要规范来源：
 
-- `CURRENT_BASELINE.md`
-- `current-system-structure/00-baseline/当前运行时基线.md`
-- `reports/runtime/runtime_release_index.yaml`
-- `reports/runtime/parallel_execution_release_reconciliation.md`
+- [CURRENT_BASELINE.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/CURRENT_BASELINE.md)
+- [当前运行时基线](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/00-baseline/当前运行时基线.md)
+- [reports/runtime/runtime_release_index.yaml](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/runtime_release_index.yaml)
+- [reports/runtime/parallel_execution_release_reconciliation.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_release_reconciliation.md)
 
 ## 从事故到认知层影响面的确定性映射步骤
 
 1. 先锁定当前真相来源集合。
-   只允许从 `CURRENT_BASELINE.md` 标记为 `current` 的来源开始；`historical`、`superseded`、`foundation` 只能作为对照，不能直接充当当前事故结论依据。
+   只允许从 `CURRENT_BASELINE.md` 显式标记为 `current` 的来源建立当前运行时事实；显式标记为 `reconciliation` 的来源只用于裁定 source status conflict；`historical` 与 `superseded` 只能作为对照，不能直接充当当前事故结论依据。
 
 2. 精确定位 `runtime_location`。
    必须落到具体契约文件、运行时工件、持久化字段、执行路径或当前笔记入口，禁止写成模糊的“某处调度逻辑”或“某个闸门问题”。
@@ -240,11 +227,18 @@ incident:
 7. 解析 `affected_invalidation_chains`。
    只从现有 `05-change-impact/` 笔记或 [失效链索引](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/失效链索引.md) 中挑选既有入口；如果没有覆盖现成链条，记录“需要人工补建导航入口”，而不是自动扩张关系图。
 
-8. 判断认知层动作。
-   若事故只影响事实状态，不改变导航边界，则更新最小必要笔记集合；若事故改变下游失效传播语义，则同步复核失效链；若事故影响当前来源状态或发布指针，则升级为基线复核。
+8. 生成协议输入与治理产物。
+   事故映射完成后，必须继续生成 `runtime_change`、`required_cognition_updates` 与 `governance_review`；在三者齐备前，不得进入 cognition note 修改阶段。
 
 9. 记录来源与状态边界。
-   每次映射都必须显式写出所用规范来源，以及这些来源属于 `current` 还是对照层；禁止把基础层来源的存在误写成当前发布语义。
+   每次映射都必须显式写出所用规范来源，以及这些来源属于 `current`、`historical`、`superseded` 或 `reconciliation` 中的哪一类；若使用了 `reconciliation` 来源，必须单独列出 `reconciliation_sources_used`；若来源未在 `CURRENT_BASELINE.md` 中显式分类，则本次映射无效。
+
+## 事故协议封口规则
+
+- incident path 必须依次产出 `incident`、`runtime_change`、`required_cognition_updates` 与 `governance_review`
+- incident mapping 不得直接修改 cognition notes
+- incident mapping 完成后必须进入 [认知评审闸门](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-review-gate.md)
+- 未通过认知评审闸门的 incident path，不得进入认知更新阶段
 
 ## 事故到影响面的确定性映射规则
 
@@ -252,57 +246,40 @@ incident:
 
 映射顺序固定为：
 
-`worker-result.json` 或 `agent_result.yaml`
+```text
+worker-result.json 或 agent_result.yaml
 -> 工作者校验结果
 -> 工件受信任状态
 -> 反应器摘要
 -> 合并闸门
 -> 最终闸门
-
-对应认知层影响面固定为：
-
-- `affected_entities` 优先检查工作者、工件总线、合并闸门
-- `affected_flows` 优先检查工作者校验到最终闸门
-- `affected_invariants` 优先检查受信任工件与干净仓库状态相关不变量
-- `affected_invalidation_chains` 优先检查工作者校验到最终闸门失效链
+```
 
 ### 重放恢复或基线漂移事故
 
 映射顺序固定为：
 
-`worker_state.yaml` 或 `recovery_decision.yaml`
+```text
+worker_state.yaml 或 recovery_decision.yaml
 -> 可复用判定
 -> 下游阻断或失效
 -> 基线一致性
 -> 合并就绪性
 -> 最终闸门解释
-
-对应认知层影响面固定为：
-
-- `affected_entities` 优先检查多工作者监督器、合并闸门
-- `affected_flows` 优先检查重放恢复流
-- `affected_invariants` 优先检查冻结基线引用不变量
-- `affected_invalidation_chains` 优先检查基线失效链入口与重放恢复相关入口
+```
 
 ### 发布对账事故
 
 映射顺序固定为：
 
+```text
 规范发布指针
 -> 当前来源状态
 -> 基线导航入口
 -> 依赖当前真相的笔记
-
-对应认知层影响面固定为：
-
-- `affected_entities` 只在当前发布实体角色受影响时填写
-- `affected_flows` 只在当前执行流引用来源变化时填写
-- `affected_invariants` 优先检查冻结基线引用不变量与当前状态分类边界
-- `affected_invalidation_chains` 优先检查基线失效链入口
+```
 
 ## 与失效链的关系
-
-事故映射是“从运行时事件回指到认知层入口”的治理步骤；失效链（invalidation chain）是“从上游失效传播到下游闸门”的导航结构。二者关系固定如下：
 
 - 事故映射负责找到失效链入口，不负责自动生成新链
 - 失效链负责表达传播顺序，不负责补写事故根因
@@ -310,22 +287,17 @@ incident:
 - 若事故只改变观察结果、不改变传播顺序，则失效链笔记不应被重写
 - 若事故改变了 `FAILED_UNTRUSTED`、`BLOCKED_UPSTREAM`、`INVALIDATED`、合并就绪性或最终闸门的传播语义，则必须复核相关失效链
 
-当前优先对齐规则：
-
-- 工作者校验失败优先对齐 [工作者校验到最终闸门失效链](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md)
-- 重放阻断或失效优先对齐 [重放恢复流](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/02-execution-flows/重放恢复流.md) 与 [失效链索引](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/失效链索引.md)
-- 基线状态冲突优先对齐 [当前运行时基线](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/00-baseline/当前运行时基线.md) 与 [冻结基线引用不变量](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/03-governance-invariants/冻结基线引用不变量.md)
-
 ## 基线复核触发条件
 
 出现以下任一情况时，事故映射必须升级为基线复核：
 
 - 当前规范来源指针发生变化
 - 发布收尾文档、发布索引、对账状态三者出现状态冲突
-- 某条当前认知笔记只能依赖 `historical`、`superseded` 或 `foundation` 来源才能成立
+- 某条当前认知笔记只能依赖非 `current` 来源或未分类来源才能成立
 - 事故表明当前发布语义已经变化，但 `CURRENT_BASELINE.md` 或 [当前运行时基线](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/00-baseline/当前运行时基线.md) 还未更新
 - 失效链或导航入口把基础层来源误当作当前运行时路径
 - 为解释事故而出现基线复制、收尾文档复制或从 superseded closeout 反推当前真相的倾向
+- 出现未分类 truth source
 
 ## 禁止事项
 
@@ -336,8 +308,9 @@ incident:
 - 禁止新增本体顶层分类
 - 禁止混写 `entity + flow`
 - 禁止复制基线内容到治理文档中
-- 禁止把 `foundation` 或 `historical` 状态来源当成当前发布依据
+- 禁止把 `reconciliation`、基础实现参照或 `historical` 状态来源当成当前发布依据
 - 禁止把“未来可能演进”写成当前事故事实
+- 禁止在缺少 `runtime_change`、`required_cognition_updates` 或 `governance_review` 时直接修改 cognition notes
 
 ## 验收规则
 
@@ -345,8 +318,10 @@ incident:
 - 每个事故映射都必须能回指至少一个当前规范运行时来源
 - `runtime_location` 必须可定位，不得是抽象描述
 - `affected_entities`、`affected_flows`、`affected_invariants`、`affected_invalidation_chains` 必须只引用既有节点或明确写空
+- `runtime_change`、`required_cognition_updates` 与 `governance_review` 必须同时存在
 - 若涉及失效传播变化，必须显式复核对应失效链
 - 若涉及当前来源状态变化，必须显式触发基线复核
+- 若使用了 `reconciliation` 来源，必须显式列出并完成状态分类
 - 文档不得出现语义记忆（semantic memory）、自主知识生成（autonomous knowledge generation）、规划器驱动认知扩张（planner-driven cognition expansion）之类能力扩张表述
 - 文档不得要求自动生成关系，不得引入功能目录（feature catalog）风格扩写
 
