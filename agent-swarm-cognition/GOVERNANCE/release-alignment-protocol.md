@@ -31,6 +31,8 @@ tags:
 - [认知评审闸门](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-review-gate.md)
 - [认知失真检测](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-drift-detection.md)
 - [运行时事故映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-incident-mapping.md)
+- [规范运行时入口](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/canonical-runtime-ingress.md)
+- [闸门验证的真相分类](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/gate-verified-truth-classification.md)
 - [README.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/README.md)
 - [reports/runtime/parallel_execution_v1_release_closeout.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_v1_release_closeout.md)
 - [reports/runtime/runtime_release_index.yaml](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/runtime_release_index.yaml)
@@ -38,10 +40,11 @@ tags:
 
 ## 协议在治理生命周期中的位置
 
-`release_change` 是 `runtime_change` 的特化入口，固定流转为：
+`release_change` 是 `reconciliation_update` 场景下的 derived release view，不是独立 ingress。该视图必须先折返到 canonical `runtime_change`，再固定流转为：
 
 ```text
-release_change
+reconciliation_update
+-> runtime_change
 -> governance_review
 -> cognition_review_gate
 -> cognition_update
@@ -49,6 +52,8 @@ release_change
 ```
 
 ## 标准输入结构
+
+以下结构只用于 release/reconciliation 场景下的局部视图，不替代 canonical `runtime_change`：
 
 ```yaml
 release_change:
@@ -87,7 +92,9 @@ release_change:
 4. 再填写 `affected_navigation_maps` 与 `affected_notes`。
    只列因 release/reconciliation 变化而必须更新的基线入口、导航入口与直接依赖当前真相的 notes。
 
-5. 再进入 `governance_review -> cognition_review_gate -> drift_review`。
+5. 再完成 `CURRENT_BASELINE` 与 truth classification 更新，并写入 `governance_review_verification`。
+
+6. 再进入 `governance_review -> cognition_review_gate -> drift_review`。
    不得直接进入 note 修改阶段。
 
 ## 与既有治理闭环的衔接
@@ -95,6 +102,7 @@ release_change:
 - `release_reconciliation` 必须同步更新 [当前基线](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/CURRENT_BASELINE.md) 与 truth classification，不允许只改导航 note 不改来源状态。
 - `release_change` 可以由 [运行时事故映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-incident-mapping.md) 中的“发布对账事故”触发，但本文件不重复定义 incident 分类体系。
 - `affected_navigation_maps`、`affected_notes` 是 release 场景下对 `required_cognition_updates` 的聚焦表达，不另起平行协议。
+- 本文件不得绕过 canonical `runtime_change`、`governance_review` 与 `cognition_review_gate`
 
 ## 触发基线复核的条件
 

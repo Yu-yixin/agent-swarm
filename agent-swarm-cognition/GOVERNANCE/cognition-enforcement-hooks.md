@@ -12,6 +12,8 @@ tags:
 
 本文件定义的是 workflow closure rule，不是 runtime repo 自动化实现说明。
 
+本文件中的 `enforcement_hook` 只是关闭阻断视角（derived taxonomy），不是独立治理入口。
+
 ## 规范来源
 
 - [当前基线](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/CURRENT_BASELINE.md)
@@ -21,6 +23,10 @@ tags:
 - [运行时事故映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-incident-mapping.md)
 - [运行时变更分类](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-change-classification.md)
 - [认知失真检测](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-drift-detection.md)
+- [规范运行时入口](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/canonical-runtime-ingress.md)
+- [强制失效链映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/mandatory-invalidation-mapping.md)
+- [分类权威收敛](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/taxonomy-authority-convergence.md)
+- [闸门验证的真相分类](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/gate-verified-truth-classification.md)
 - [docs/runtime/runtime_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/runtime_contract.md)
 - [docs/runtime/merge_gate_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/merge_gate_contract.md)
 - [docs/runtime/failure_recovery_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/failure_recovery_contract.md)
@@ -65,6 +71,7 @@ rule:
       before:
         - governance_review
         - cognition_review_gate
+        - drift_review
 ```
 
 这些 hook 命中后，runtime change 不得以“代码已改”“runtime 已恢复”或“closeout 已写”视为完成。
@@ -89,12 +96,12 @@ rule:
 ### `merge_gate_change`
 
 - 不只指 `merge_gate.yaml` schema 改动，也包括 merge readiness rule、cleanup gating、auto-merge safety boundary 的变化
-- 命中后若相关失效链与导航解释未复核，不得闭合
+- 命中后若相关失效链、不变量或导航解释未复核，不得闭合
 
 ### `reconciliation_change`
 
 - 只要 `current / historical / superseded / reconciliation` 的状态边界变化，就命中
-- 命中后必须先完成基线与评审，不得先改 notes 再补分类
+- 命中后必须先完成 `CURRENT_BASELINE_update`、`truth_classification_update` 与 `governance_review_verification`，不得先改 notes 再补分类
 
 ## 阻断条件
 
@@ -102,8 +109,11 @@ rule:
 - 缺少 `required_cognition_updates`
 - 缺少 `governance_review`
 - 缺少 `cognition_review_gate`
+- 缺少 `drift_review`
 - 使用未分类 truth source
 - 命中 drift signal 但未完成 drift review
+- merge failure 缺少非空失效链、不变量或导航入口
+- reconciliation change 缺少 `CURRENT_BASELINE_update`、`truth_classification_update` 或 `governance_review_verification`
 
 ## 日常工程使用
 
@@ -117,6 +127,7 @@ rule:
 - [认知评审闸门](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-review-gate.md) 负责“怎么审”
 - 本文件负责“哪些 runtime change 不经审就不能关闭”
 - 本文件不重写完整协议，只复用 [认知更新协议](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-update-protocol.md) 的生命周期与阻断逻辑
+- 本文件不得生成独立 ingress 或平行 review path
 
 ## 禁止事项
 
@@ -128,6 +139,6 @@ rule:
 ## 验收规则
 
 - 五类 enforcement hooks 必须固定存在
-- `cannot_be_closed` 规则必须明确要求 `governance_review` 与 `cognition_review_gate`
+- `cannot_be_closed` 规则必须明确要求 `governance_review`、`cognition_review_gate` 与 `drift_review`
 - hook 文档不得与 review gate 重复定义审核项
 - hook 文档必须能落到日常工程关闭条件

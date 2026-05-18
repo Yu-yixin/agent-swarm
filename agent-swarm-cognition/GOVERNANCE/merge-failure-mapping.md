@@ -16,6 +16,8 @@ tags:
 - merge/review failure 到 invalidation chain 的映射
 - merge/review failure 到 cognition workflow 的分派
 
+本文件中的 `merge_failure` 只是 derived failure view，不是独立治理入口。所有 merge/review failure 都必须先折返到 canonical `runtime_change`。
+
 本文件不做：
 
 - semantic graph
@@ -30,6 +32,8 @@ tags:
 - [认知更新协议](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-update-protocol.md)
 - [治理评审产物](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/governance-review-artifacts.md)
 - [认知评审闸门](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-review-gate.md)
+- [规范运行时入口](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/canonical-runtime-ingress.md)
+- [强制失效链映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/mandatory-invalidation-mapping.md)
 - [运行时事故映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-incident-mapping.md)
 - [工作者校验到最终闸门失效链](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md)
 - [失效链索引](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/失效链索引.md)
@@ -96,14 +100,16 @@ merge_failure:
 
 ## 合并失败到认知更新的分派规则
 
-- 每个 merge failure 必须至少映射出：
+- 每个 merge failure 必须同时映射出且不得为空：
   - `violated_invariants`
   - `invalidation_chain`
   - `required_cognition_updates.affected_navigation_maps`
+- 每个 merge failure 还必须映射出非空的 `required_cognition_updates.affected_invalidation_chains`
+- 上述 `violated_invariants` 还必须在后续 `governance_review.affected_invariants` 中被显式承接，供 review gate 验证。
 - 不允许把 merge failure 直接写成 note 修改结论。
 - 必须继续生成 `required_cognition_updates`，并进入既有 `governance_review -> cognition_review_gate -> drift_review` 生命周期。
 - 若 merge failure 改变了 gate 语义、失效传播顺序、基线状态边界或 trust propagation 解释，则 `affected_navigation_maps` 不得为空。
-- 若 merge failure 只是单次运行实例中的阻断结果、但没有改变 current runtime truth，则可以记录为空更新，但必须显式写空列表。
+- 若 merge/review failure 无法映射到既有失效链入口，则结论只能是 `驳回`、`需基线复核` 或“治理缺口”，不得以空列表关闭。
 
 ## 何时必须进入治理动作
 
@@ -123,10 +129,18 @@ merge_failure:
 ## 导航与本体约束
 
 - `invalidation_chain` 只能指向现有主链入口，不得新建语义链
-- `affected_navigation_maps` 只能引用既有导航入口，例如失效链索引、相关 flow note、相关 entity note
+- `affected_navigation_maps` 只能引用既有导航入口，例如失效链索引、信任地图、层级入口或其他既有导航 note
 - 不得新增 ontology top-level category
 - 不得混写 `entity + flow`
 - 不得把 `foundation` note status 写成 truth status
+
+## gate 强制验证要求
+
+- `cognition_review_gate` 必须显式验证：
+  - `invalidation_chain_exists`
+  - `affected_invariants_exist`
+  - `affected_navigation_maps_exist`
+- 上述任一未通过，本次 merge/review failure 不得 closed
 
 ## 禁止事项与验收规则
 

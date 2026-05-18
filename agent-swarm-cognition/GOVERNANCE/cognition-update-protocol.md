@@ -30,6 +30,11 @@ tags:
 - [运行时事故映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-incident-mapping.md)
 - [治理评审产物](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/governance-review-artifacts.md)
 - [认知评审闸门](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-review-gate.md)
+- [规范运行时入口](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/canonical-runtime-ingress.md)
+- [强制失效链映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/mandatory-invalidation-mapping.md)
+- [分类权威收敛](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/taxonomy-authority-convergence.md)
+- [闸门验证的真相分类](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/gate-verified-truth-classification.md)
+- [治理路径收敛](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/governance-path-convergence.md)
 - [docs/runtime/runtime_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/runtime_contract.md)
 - [docs/runtime/failure_recovery_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/failure_recovery_contract.md)
 - [docs/runtime/replay_state_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/replay_state_contract.md)
@@ -39,6 +44,8 @@ tags:
 - [失效链索引](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/失效链索引.md)
 
 ## 输入结构
+
+`runtime_change` 是唯一 canonical governance ingress。所有 runtime-driven update，不论其上游来自 runtime event、incident、merge failure、release/reconciliation 还是 enforcement hook，都必须先归一化为同一份 `runtime_change` 结构，再继续后续治理流程。
 
 每次更新评估都必须先填写同一份结构化输入，不允许跳题：
 
@@ -68,6 +75,8 @@ runtime_change
 ```
 
 在进入 `cognition_update` 之前，`governance_review` 必须已经生成且通过认知评审闸门（cognition review gate）。
+
+其他治理文档只能生成、补充、阻断或验证这条生命周期，不得替代它。
 
 ## 输入字段解释
 
@@ -120,7 +129,7 @@ runtime_change
 5. 生成 `required_cognition_updates`，只列出直接受影响对象，不预先扩散到全目录。
 6. 生成 `governance_review`，记录 `truth_sources_used`、`reconciliation_sources_used`、`cognition_drift_checks` 与 `review_result`。
 7. 进入 [认知评审闸门](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-review-gate.md)，未通过则不得修改任何 cognition notes。
-8. 先更新 canonical source 指针与状态分类，再更新 note 内容，再更新导航层与失效链。
+8. 若本次属于 `reconciliation_change`，则必须先完成 `CURRENT_BASELINE` 与 truth classification 更新，并记录 `governance_review_verification`，再进入 gate；其他更新继续先更新 canonical source 指针与状态分类，再更新 note 内容，再更新导航层与失效链。
 9. 每完成一个对象，都要核对其 `node_kind`、`status`、`canonical_sources` 与主对象边界是否仍然符合 [NOTE_CONTRACTS.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/NOTE_CONTRACTS.md)。
 10. 更新完成后执行 drift review，确认没有引入 ontology 漂移、导航重复或语言违规。
 
@@ -195,6 +204,8 @@ required_cognition_updates:
 
 incident path 不得直接修改 cognition notes，不得跳过 `governance_review`，也不得把 incident 结论直接写成最终 note 内容。
 
+incident path 只是 derived path，不是独立 ingress。
+
 ## 追溯规则
 
 - 每条新增或改写事实都必须能回指到至少一个规范来源。
@@ -232,6 +243,7 @@ incident path 不得直接修改 cognition notes，不得跳过 `governance_revi
 - 不得把治理文档扩写为 feature catalog。
 - 不得跳过 `governance_review` 或认知评审闸门。
 - 不得使用未分类的 `reconciliation` 来源。
+- 不得使用 `release_change`、`incident`、`merge_failure` 或 `enforcement_hook` 替代 `runtime_change` 作为 ingress。
 
 ## 失败处理
 

@@ -34,6 +34,11 @@ tags:
 - [运行时事故映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-incident-mapping.md)
 - [运行时变更分类](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-change-classification.md)
 - [认知失真检测](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-drift-detection.md)
+- [规范运行时入口](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/canonical-runtime-ingress.md)
+- [强制失效链映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/mandatory-invalidation-mapping.md)
+- [分类权威收敛](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/taxonomy-authority-convergence.md)
+- [闸门验证的真相分类](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/gate-verified-truth-classification.md)
+- [治理路径收敛](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/governance-path-convergence.md)
 - [docs/runtime/runtime_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/runtime_contract.md)
 - [docs/runtime/failure_recovery_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/failure_recovery_contract.md)
 - [docs/runtime/replay_state_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/replay_state_contract.md)
@@ -51,6 +56,7 @@ tags:
 - 确定性更新路径（deterministic update paths）
 - 导航必须继续保持人工维护（manually curated navigation）
 - 集成必须服从既有协议，不另起平行流程
+- `runtime_event.type` 是唯一 taxonomy authority
 
 ## 运行时事件分类
 
@@ -87,7 +93,8 @@ required_cognition_actions:
 
 - 先映射受影响不变量、执行流、导航入口与失效链。
 - 不得直接写成 note 修改结论。
-- 应优先进入 [运行时事故映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-incident-mapping.md) 与 [合并失败映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/merge-failure-mapping.md)。
+- 必须先归一化为 `runtime_change`，再通过 [运行时事故映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-incident-mapping.md) 与 [合并失败映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/merge-failure-mapping.md) 补充 derived failure view。
+- `affected_invalidation_chains` 不得为空；为空时不得结束事件处理。
 
 ### `replay_failure`
 
@@ -109,7 +116,8 @@ required_cognition_actions:
 
 - 只用于裁定 truth status 边界。
 - 不得单独建立当前执行流、实体职责或治理不变量真相。
-- 必须进入 [发布对齐协议](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/release-alignment-protocol.md)。
+- 必须先归一化为 `runtime_change`。
+- [发布对齐协议](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/release-alignment-protocol.md) 只提供 derived release view，不构成独立 ingress。
 
 ### `governance_violation`
 
@@ -132,10 +140,11 @@ runtime_event
 
 衔接规则如下：
 
-- `merge_failure`、`replay_failure`、`governance_violation` 优先进入 [运行时事故映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-incident-mapping.md)
-- `runtime_contract_change`、`artifact_schema_change`、`reconciliation_update` 可直接进入 [认知更新协议](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-update-protocol.md)
+- `merge_failure`、`replay_failure`、`governance_violation` 优先进入 [运行时事故映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-incident-mapping.md)，但都不得绕过 `runtime_change`
+- `runtime_contract_change`、`artifact_schema_change`、`reconciliation_update` 也必须先归一化为 `runtime_change`，然后再进入 [认知更新协议](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-update-protocol.md)
 - 本文件不重新定义 `note_update_required`、`navigation_update_required` 或 `baseline_review_required`，而是复用 [运行时变更分类](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-change-classification.md)
 - 本文件不授权直接修改 notes，不自动生成关系，也不自动扩写导航
+- `incident_type`、`enforcement_hook` 与 review 结论都只能是 derived taxonomy，不得反向定义 ingress
 
 ## 日常工程使用
 

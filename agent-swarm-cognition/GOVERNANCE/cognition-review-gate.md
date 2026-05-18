@@ -24,6 +24,10 @@ tags:
 - [认知失真检测](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-drift-detection.md)
 - [运行时事故映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-incident-mapping.md)
 - [运行时变更分类](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-change-classification.md)
+- [规范运行时入口](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/canonical-runtime-ingress.md)
+- [强制失效链映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/mandatory-invalidation-mapping.md)
+- [闸门验证的真相分类](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/gate-verified-truth-classification.md)
+- [治理路径收敛](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/governance-path-convergence.md)
 
 ## 闸门在生命周期中的位置
 
@@ -57,7 +61,7 @@ runtime_change
 
 - `通过`
 - `驳回`
-- `转基线复核`
+- `需基线复核`
 
 ## 必需检查项总表
 
@@ -70,9 +74,15 @@ review_gate:
     - no_protocol_bypass
     - no_unclassified_reconciliation_source
     - no_ontology_drift
+    - invalidation_chain_exists
+    - affected_invariants_exist
+    - affected_navigation_maps_exist
+    - CURRENT_BASELINE_updated
+    - truth_classification_updated
+    - reconciliation_source_classified
 ```
 
-## 六项检查定义
+## 检查项定义
 
 ### `runtime_change_present`
 
@@ -106,6 +116,35 @@ review_gate:
 - 不得把基础实现参照写成 current。
 - 不得复制 baseline。
 
+### `invalidation_chain_exists`
+
+- 若 `runtime_event_type=merge_failure`，则 `affected_invalidation_chains` 不得为空。
+- 且必须指向既有失效链入口。
+
+### `affected_invariants_exist`
+
+- 若 `runtime_event_type=merge_failure`，则 `affected_invariants` 不得为空。
+- 且必须引用既有治理不变量。
+
+### `affected_navigation_maps_exist`
+
+- 若 `runtime_event_type=merge_failure`，则 `affected_navigation_maps` 不得为空。
+- 且必须引用既有人工维护导航入口。
+
+### `CURRENT_BASELINE_updated`
+
+- 若本次属于 `reconciliation_change`，则必须显式验证 `CURRENT_BASELINE` 已更新。
+- 口头声明或计划更新不算通过。
+
+### `truth_classification_updated`
+
+- 若本次属于 `reconciliation_change`，则必须显式验证 truth classification 已更新。
+- 该更新不得依赖 reconstructed truth 或 closeout duplication。
+
+### `reconciliation_source_classified`
+
+- 若本次使用了 reconciliation source，则该来源必须在 `CURRENT_BASELINE.md` 中显式标记为 `reconciliation`。
+
 ## 事故路径封口规则
 
 - incident mapping 完成后，必须继续生成 `runtime_change`、`required_cognition_updates` 与 `governance_review`。
@@ -116,7 +155,7 @@ review_gate:
 
 ### 通过条件
 
-- 六项检查全部通过
+- 必需检查项全部通过
 - 本次使用的 truth source 都已分类
 - 若使用了 `reconciliation` 来源，也已显式列出并限定其裁定角色
 - 本次更新范围保持最小，且未突破现有 ontology 边界
@@ -130,8 +169,10 @@ review_gate:
 - 存在未分类 truth source
 - 存在未分类 `reconciliation` 来源
 - 存在 ontology drift
+- merge failure 缺少失效链、不变量或导航入口
+- reconciliation change 缺少 `CURRENT_BASELINE_updated`、`truth_classification_updated` 或 `reconciliation_source_classified`
 
-### 转基线复核条件
+### 需基线复核条件
 
 - 当前来源状态冲突
 - 发布指针冲突

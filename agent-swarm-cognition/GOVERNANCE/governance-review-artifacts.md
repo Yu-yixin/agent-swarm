@@ -34,6 +34,9 @@ tags:
 - [运行时事故映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-incident-mapping.md)
 - [运行时变更分类](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-change-classification.md)
 - [认知评审闸门](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-review-gate.md)
+- [规范运行时入口](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/canonical-runtime-ingress.md)
+- [分类权威收敛](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/taxonomy-authority-convergence.md)
+- [闸门验证的真相分类](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/gate-verified-truth-classification.md)
 - [docs/runtime/runtime_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/runtime_contract.md)
 - [docs/runtime/failure_recovery_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/failure_recovery_contract.md)
 - [docs/runtime/replay_state_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/replay_state_contract.md)
@@ -62,17 +65,21 @@ runtime_change
 ```yaml
 governance_review:
   runtime_change:
+  runtime_event_type:
+  derived_taxonomies:
   changed_entity:
   changed_flow:
   changed_invariant:
   changed_artifact_edges:
 
+  affected_invariants:
   affected_notes:
   affected_navigation_maps:
   affected_invalidation_chains:
 
   truth_sources_used:
   reconciliation_sources_used:
+  governance_review_verification:
 
   cognition_drift_checks:
   review_result:
@@ -83,7 +90,12 @@ governance_review:
 ### 运行时变化字段
 
 - `runtime_change`
-  - 填写本次变化的入口类型，例如 `runtime_change_classification`、`runtime_incident_mapping` 或 `drift_repair`。
+  - 引用 canonical `runtime_change` 记录本身，不得把它重定义为“入口类型”字段。
+- `runtime_event_type`
+  - 填写本次变化对应的唯一 runtime event type。
+- `derived_taxonomies`
+  - 如需记录 `incident_type`、`enforcement_hook` 或其他派生分类，只能写在这里。
+  - 派生分类不得拥有独立 ingress。
 - `changed_entity`
   - 必须显式回答是否有实体职责、输入输出、状态或契约变化。
 - `changed_flow`
@@ -95,6 +107,8 @@ governance_review:
 
 ### 认知影响字段
 
+- `affected_invariants`
+  - 只列本次变化直接破坏、重判或需要重新验证的既有治理不变量。
 - `affected_notes`
   - 只列直接受影响的主 note。
 - `affected_navigation_maps`
@@ -112,6 +126,12 @@ governance_review:
   - 只在本次确实使用 `reconciliation` 来源时填写。
   - 每项至少要说明 `path`、`classification`、`conflict_resolved`。
   - 不得把 `reconciliation` 混入普通 truth source 列表后不说明其对账角色。
+- `governance_review_verification`
+  - 用于记录 gate-verifiable 的 truth boundary 结果。
+  - 至少应覆盖：
+    - `CURRENT_BASELINE_updated`
+    - `truth_classification_updated`
+    - `reconciliation_source_classified`
 
 ### 失真检查字段
 
@@ -158,6 +178,8 @@ governance_review:
 
 - 若本次变化涉及当前来源状态、发布指针、`reconciliation` 冲突或当前真相边界不清，则 `review_result.decision` 必须为 `需基线复核`。
 - 若缺少 `runtime_change`、`required_cognition_updates`、来源状态分类或失真检查记录，则 `review_result.decision` 必须为 `驳回`。
+- 若本次属于 `merge_failure`，且 `affected_invalidation_chains`、`affected_invariants` 或 `affected_navigation_maps` 为空，则 `review_result.decision` 必须为 `驳回`。
+- 若本次属于 `reconciliation_change`，且 `CURRENT_BASELINE_updated`、`truth_classification_updated` 或 `reconciliation_source_classified` 任一缺失，则 `review_result.decision` 必须为 `驳回`。
 - 只有在协议字段完整、来源分类完整、失真检查完整且未命中阻断项时，`review_result.decision` 才可为 `通过`。
 
 ## 禁止事项与验收规则

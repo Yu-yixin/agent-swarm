@@ -15,6 +15,8 @@ tags:
 - 运行时真相投影（runtime truth projection）
 - 治理导航（governance navigation）
 
+incident mapping 是 derived incident view，不是独立 governance ingress。
+
 本映射机制明确不做：
 
 - 自动知识生成
@@ -96,6 +98,7 @@ governance_review:
 - `affected_invalidation_chains` 只能指向既有失效链入口或既有影响笔记
 - `runtime_change` 与 `required_cognition_updates` 必须由事故映射显式生成，不得留给后续人工猜测
 - `governance_review` 必须在事故映射后继续生成，未生成前不得直接修改 cognition notes
+- incident path 生成的所有结果都必须折返到 canonical `runtime_change`
 
 ## 事故类型分类
 
@@ -278,6 +281,12 @@ worker_state.yaml 或 recovery_decision.yaml
 -> 基线导航入口
 -> 依赖当前真相的笔记
 ```
+
+### merge/review failure 的补充封口规则
+
+- 若 incident 对应 `merge_failure` 或等价 review/merge blocking 事故，则 `affected_invalidation_chains` 不得为空。
+- 若无法落到既有失效链入口，结论只能是 `驳回`、`需基线复核` 或“治理缺口”。
+- 不得以空链关闭 incident path。
 
 ## 与失效链的关系
 
