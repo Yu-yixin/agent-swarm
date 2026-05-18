@@ -2,6 +2,8 @@
 tags:
   - 治理
   - 失真检测
+aliases:
+  - 认知失真检测
 ---
 # 认知失真检测
 
@@ -22,18 +24,18 @@ tags:
 
 ## 规范来源
 
-- [agent-swarm-cognition/ONTOLOGY.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/ONTOLOGY.md)
-- [agent-swarm-cognition/UPDATE_POLICY.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/UPDATE_POLICY.md)
-- [agent-swarm-cognition/LANGUAGE_POLICY.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/LANGUAGE_POLICY.md)
-- [agent-swarm-cognition/NOTE_CONTRACTS.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/NOTE_CONTRACTS.md)
-- [agent-swarm-cognition/CURRENT_BASELINE.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/CURRENT_BASELINE.md)
-- [docs/runtime/runtime_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/runtime_contract.md)
-- [docs/runtime/multi_worker_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/multi_worker_contract.md)
-- [docs/runtime/artifact_trust_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/artifact_trust_contract.md)
-- [docs/runtime/failure_recovery_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/failure_recovery_contract.md)
-- [docs/runtime/replay_state_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/replay_state_contract.md)
-- [docs/runtime/merge_gate_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/merge_gate_contract.md)
-- [agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md)
+- [本体结构](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/ONTOLOGY.md)
+- [更新策略](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/UPDATE_POLICY.md)
+- [中文输出策略](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/LANGUAGE_POLICY.md)
+- [笔记契约](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/NOTE_CONTRACTS.md)
+- [当前基线](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/CURRENT_BASELINE.md)
+- [运行时契约（runtime_contract.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/runtime_contract.md)
+- [多工作者契约（multi_worker_contract.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/multi_worker_contract.md)
+- [工件信任契约（artifact_trust_contract.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/artifact_trust_contract.md)
+- [失败恢复契约（failure_recovery_contract.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/failure_recovery_contract.md)
+- [重放状态契约（replay_state_contract.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/replay_state_contract.md)
+- [合并闸门契约（merge_gate_contract.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/merge_gate_contract.md)
+- [工作者校验到最终闸门失效链](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md)
 
 ## 检测总原则
 
@@ -190,8 +192,8 @@ drift_signals:
   - 核对链条中的每一环是否仍有对应实体、执行流、状态工件或闸门。
   - 用当前契约中的失败状态与阻断条件验证链条能否闭合到最终结论。
 - 允许证据：
-  - [agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md)
-  - [agent-swarm-cognition/current-system-structure/失效链索引.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/失效链索引.md)
+  - [工作者校验到最终闸门失效链](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/05-change-impact/工作者校验到最终闸门失效链.md)
+  - [失效链索引](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/失效链索引.md)
   - `docs/runtime/failure_recovery_contract.md`
   - `docs/runtime/artifact_trust_contract.md`
   - `docs/runtime/merge_gate_contract.md`
@@ -234,7 +236,7 @@ drift_signals:
 ## 手工复核流程
 
 1. 先确认基线：
-   - 以 [agent-swarm-cognition/CURRENT_BASELINE.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/CURRENT_BASELINE.md) 指向的 `current` 来源作为唯一比对基线。
+   - 以 [当前基线](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/CURRENT_BASELINE.md) 指向的 `current` 来源作为唯一比对基线。
 2. 再定位主对象：
    - 确认被检笔记的主对象是 `baseline`、`entity`、`flow`、`invariant`、`artifact` 或 `impact` 中哪一类，不得跨类补救。
 3. 再收集证据：
@@ -263,7 +265,7 @@ drift_signals:
 - 命中“运行时流已陈旧”时，至少回填 `changed_flow` 与 `changed_artifact_edges`。
 - 命中“失效链断裂”时，必须同时列出受影响的 `impact` 笔记、关联 flow 与下游闸门。
 
-上述衔接默认同时遵循 [认知更新协议](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-update-protocol.md) 与 [agent-swarm-cognition/UPDATE_POLICY.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/UPDATE_POLICY.md) 的必答问题、最小更新原则与治理约束。
+上述衔接默认同时遵循 [认知更新协议](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-update-protocol.md) 与 [更新策略](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/UPDATE_POLICY.md) 的必答问题、最小更新原则与治理约束。
 
 ## 禁止事项
 

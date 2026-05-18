@@ -3,6 +3,8 @@ tags:
   - 治理
   - 真相分类
   - 闸门验证
+aliases:
+  - 闸门验证的真相分类
 ---
 # 闸门验证的真相分类
 
@@ -29,7 +31,7 @@ reconciliation_change:
     - governance_review_verification
 ```
 
-## review gate 必需检查
+## 评审闸门必需检查
 
 ```yaml
 review_gate:
@@ -51,7 +53,7 @@ governance_review_verification:
 ## 规则解释
 
 - `CURRENT_BASELINE_updated`
-  - 相关 reconciliation change 已显式更新 [CURRENT_BASELINE.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/CURRENT_BASELINE.md)。
+  - 相关 reconciliation change 已显式更新 [当前基线](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/CURRENT_BASELINE.md)。
 - `truth_classification_updated`
   - 相关来源的 `current`、`historical`、`superseded`、`reconciliation` 状态边界已显式更新。
 - `reconciliation_source_classified`

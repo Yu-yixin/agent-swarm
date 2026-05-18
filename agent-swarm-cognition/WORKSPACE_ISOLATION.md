@@ -1,10 +1,17 @@
-# Workspace Isolation
+---
+tags:
+  - 治理
+  - 工作区隔离
+aliases:
+  - 工作区隔离
+---
+# 工作区隔离
 
 ## 目标
 
 确保 `agent-swarm` 与 `agent-swarm-cognition` 的职责彻底分离。
 
-## Runtime Workspace
+## 运行时工作区
 
 路径：
 
@@ -23,7 +30,7 @@
 - cognition templates
 - vault metadata
 
-## Cognition Workspace
+## 认知工作区
 
 路径：
 
@@ -43,7 +50,7 @@
 - metadata validation
 - wikilink validation
 
-## Mixed Tasks
+## 混合任务
 
 如任务同时包含 cognition 与 runtime：
 
@@ -52,9 +59,8 @@
 - cognition task 在 `agent-swarm-cognition/`
 - runtime task 在 `agent-swarm/`
 
-## Boundary Rule
+## 边界规则
 
 - cognition layer 是 derived system map
 - runtime repo 仍然是唯一 source of truth
 - cognition 文件不得反向驱动 runtime 行为
-

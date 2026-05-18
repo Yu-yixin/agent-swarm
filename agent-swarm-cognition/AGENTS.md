@@ -1,4 +1,11 @@
-# agent-swarm-cognition / AGENTS
+---
+tags:
+  - 治理
+  - 协作代理
+aliases:
+  - 协作代理说明
+---
+# 协作代理说明
 
 ## 角色边界
 
@@ -18,13 +25,13 @@
 - semantic memory
 - autonomous note generation
 
-## Workspace Isolation
+## 工作区隔离
 
 - 当前工作目录位于 `agent-swarm-cognition/` 时，允许进行 cognition 层任务。
 - 如果任务需要修改 `agent-swarm/` runtime 代码，必须停止并拆分为独立 session。
 - 不允许在 cognition session 中直接承担 runtime implementation 任务。
 
-## Obsidian Tooling Rules
+## 工具规则（Obsidian）
 
 Obsidian tooling 只允许用于：
 
@@ -67,4 +74,3 @@ Obsidian tooling 禁止用于：
 1. 先拆分 cognition task 与 runtime task
 2. 在 `agent-swarm-cognition/` 完成结构映射
 3. 在独立 runtime session 中处理代码工作
-

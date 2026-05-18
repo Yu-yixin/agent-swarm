@@ -1,6 +1,8 @@
 ---
 tags:
   - 笔记契约
+aliases:
+  - 笔记契约
 ---
 # 笔记契约
 
@@ -44,6 +46,15 @@ tags:
 - 英文术语应在正文首次出现时以括号映射保留
 - 英文术语只作为 secondary mapping，不得成为主体表达
 
+## 显示契约
+
+- graph-visible title、label 与 wikilink display 必须默认使用中文
+- 如需保留英文术语，只能作为括号映射、secondary alias 或精确字段说明
+- 不允许 `[[中文对象|english-display]]`
+- 不允许 `[[english-object]]` 作为当前认知层的主显示入口
+- 如存在 `aliases`，必须满足“中文 primary、英文 secondary”
+- 如未来引入 `display_label`、`graph_label` 或同类 display-facing metadata，其值必须默认使用中文
+
 ## 标签规则
 
 - tags 如存在，必须全部使用中文
@@ -59,3 +70,4 @@ tags:
 - semantic memory language
 - AI philosophy
 - unsupported claims
+- english-first display metadata

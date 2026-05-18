@@ -3,6 +3,8 @@ tags:
   - 治理
   - 发布对齐
   - 基线一致性
+aliases:
+  - 发布对齐协议
 ---
 # 发布对齐协议
 
@@ -33,10 +35,10 @@ tags:
 - [运行时事故映射](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/runtime-incident-mapping.md)
 - [规范运行时入口](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/canonical-runtime-ingress.md)
 - [闸门验证的真相分类](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/gate-verified-truth-classification.md)
-- [README.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/README.md)
-- [reports/runtime/parallel_execution_v1_release_closeout.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_v1_release_closeout.md)
-- [reports/runtime/runtime_release_index.yaml](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/runtime_release_index.yaml)
-- [reports/runtime/parallel_execution_release_reconciliation.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_release_reconciliation.md)
+- [仓库说明（README.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/README.md)
+- [并行执行 V1 发布收尾（parallel_execution_v1_release_closeout.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_v1_release_closeout.md)
+- [运行时发布索引（runtime_release_index.yaml）](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/runtime_release_index.yaml)
+- [并行执行发布对账（parallel_execution_release_reconciliation.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_release_reconciliation.md)
 
 ## 协议在治理生命周期中的位置
 

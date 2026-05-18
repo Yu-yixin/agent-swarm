@@ -3,6 +3,8 @@ tags:
   - 治理
   - 强制失效链
   - 合并失败
+aliases:
+  - 强制失效链映射
 ---
 # 强制失效链映射
 
@@ -42,7 +44,7 @@ merge_failure:
     - affected_navigation_maps_non_empty
 ```
 
-## review gate 强制验证
+## 评审闸门强制验证
 
 ```yaml
 review_gate:
@@ -72,7 +74,7 @@ review_gate:
   - `治理缺口`
 - 不允许以空链、空不变量或空导航入口通过 gate。
 
-## review failure 处理规则
+## 评审失败处理规则
 
 - 若 runtime repository 中尚无可追溯的 review-specific runtime artifact，则该 failure 仍不得口头关闭。
 - 此时只能将其视为需要补足 deterministic mapping 的治理缺口，不得以“暂不入链”通过。

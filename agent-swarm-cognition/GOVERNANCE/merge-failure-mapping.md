@@ -3,6 +3,8 @@ tags:
   - 治理
   - 合并失败
   - 失效链
+aliases:
+  - 合并失败映射
 ---
 # 合并失败映射
 
@@ -27,8 +29,8 @@ tags:
 
 ## 规范来源
 
-- [docs/runtime/merge_gate_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/merge_gate_contract.md)
-- [docs/runtime/failure_recovery_contract.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/failure_recovery_contract.md)
+- [合并闸门契约（merge_gate_contract.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/merge_gate_contract.md)
+- [失败恢复契约（failure_recovery_contract.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/docs/runtime/failure_recovery_contract.md)
 - [认知更新协议](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-update-protocol.md)
 - [治理评审产物](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/governance-review-artifacts.md)
 - [认知评审闸门](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/GOVERNANCE/cognition-review-gate.md)
@@ -134,7 +136,7 @@ merge_failure:
 - 不得混写 `entity + flow`
 - 不得把 `foundation` note status 写成 truth status
 
-## gate 强制验证要求
+## 闸门强制验证要求
 
 - `cognition_review_gate` 必须显式验证：
   - `invalidation_chain_exists`

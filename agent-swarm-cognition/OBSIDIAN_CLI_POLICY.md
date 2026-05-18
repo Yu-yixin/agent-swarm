@@ -1,10 +1,17 @@
-# Obsidian CLI 与 Skill Policy
+---
+tags:
+  - 治理
+  - 工具策略
+aliases:
+  - 笔记工具命令行策略
+---
+# 笔记工具命令行策略（Obsidian CLI 与 Skill Policy）
 
 ## 目的
 
 本文件定义 `agent-swarm-cognition/` 中 Obsidian 相关 tooling 的允许范围与禁止范围。
 
-## Allowed
+## 允许项
 
 - `read_note`
 - `search_note`
@@ -12,7 +19,7 @@
 - `validate_metadata`
 - `inspect_wikilinks`
 
-## Forbidden
+## 禁止项
 
 - bulk vault rewrite
 - autonomous knowledge generation
@@ -47,4 +54,3 @@
 
 - Obsidian CLI 是 cognition tooling
 - Obsidian CLI 不是 autonomous AI runtime
-

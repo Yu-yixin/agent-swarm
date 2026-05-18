@@ -3,6 +3,8 @@ tags:
   - 治理
   - 规范入口
   - 运行时闭环
+aliases:
+  - 规范运行时入口
 ---
 # 规范运行时入口
 
@@ -71,7 +73,7 @@ canonical_ingress_rules:
 - `release_change` 只是 reconciliation/update 场景下的局部视图，不是 ingress。
 - `enforcement_hook` 只负责阻断 close，不负责开启独立治理路径。
 
-## direct path 禁止规则
+## 直接路径禁止规则
 
 - 不得从 `incident` 直接进入 note 修改。
 - 不得从 `release_change` 直接进入 gate 或 note 修改。
