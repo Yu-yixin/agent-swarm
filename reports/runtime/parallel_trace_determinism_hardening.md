@@ -50,17 +50,16 @@ validation:
     passed
 
   dependency_dag_validation:
-    failed_due_to_docker_unavailable
+    passed
 
   failure_recovery_validation:
-    failed_due_to_docker_unavailable
+    passed
 
 git_status_clean:
   true
 
 remaining_risks:
-  - "Real Docker validation remains unavailable in this WSL environment. `dependency_dag_validation` failed after its 168 embedded unittest cases passed because worker `W01` hit `CONTAINER_FAILURE` with `Docker runtime unavailable: The command 'docker' could not be found in this WSL 2 distro.`"
-  - "The failure-recovery validation script also passed its 168 embedded unittest cases and replay scenarios, then failed only at `real Docker validation` for the same host-level Docker unavailability."
+  - "The validation scripts write tracked report artifacts as part of their contract, so the committed report baselines need to stay synchronized with the active integration branch for reruns to remain clean."
 ```
 
 ## Validation Notes
@@ -73,5 +72,5 @@ remaining_risks:
 - Repeated full-suite verification after the fix:
   - `5` complete `PYTHONPATH=src python3 -m unittest discover -s tests -v` runs passed from the current code state.
 - Sequential script validation after the fix:
-  - `PYTHONPATH=src bash scripts/run_dependency_dag_validation.sh` completed its embedded unittest suite with `Ran 168 tests ... OK`, then stopped at the allowed Docker-unavailable gate.
-  - `PYTHONPATH=src bash scripts/run_failure_recovery_validation.sh` completed its embedded unittest suite with `Ran 168 tests ... OK`, completed replay scenarios successfully, then stopped at the allowed Docker-unavailable gate.
+  - `PYTHONPATH=src bash scripts/run_dependency_dag_validation.sh` completed its embedded unittest suite with `Ran 168 tests ... OK`, completed real Docker DAG execution, and reported `passed=true`.
+  - `PYTHONPATH=src bash scripts/run_failure_recovery_validation.sh` completed its embedded unittest suite with `Ran 168 tests ... OK`, completed replay scenarios successfully, and reported `real_docker_validation=true`.

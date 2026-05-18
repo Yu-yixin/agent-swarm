@@ -31,13 +31,13 @@ post_merge_validation:
 validation_scripts:
 
   dependency_dag_validation:
-    failed_due_to_docker_unavailable
+    passed
 
   failure_recovery_validation:
-    failed_due_to_docker_unavailable
+    passed
 
 remaining_risks:
-  - "docker unavailable in current WSL environment"
+  - "The validation scripts write tracked report artifacts as part of their contract, so the committed report baselines need to stay synchronized with the active integration branch for reruns to remain clean."
 
 rollback:
 
@@ -60,5 +60,5 @@ rollback:
 - Post-merge full-suite validation passed:
   - `PYTHONPATH=src python3 -m unittest discover -s tests -v`
 - Script-level validation status for the merged tree:
-  - `PYTHONPATH=src bash scripts/run_dependency_dag_validation.sh` passed its embedded `168`-test unittest suite and then stopped at the allowed Docker-unavailable host gate.
-  - `PYTHONPATH=src bash scripts/run_failure_recovery_validation.sh` passed its embedded `168`-test unittest suite and replay scenarios, then stopped at the allowed Docker-unavailable host gate.
+  - `PYTHONPATH=src bash scripts/run_dependency_dag_validation.sh` passed its embedded `168`-test unittest suite, completed real Docker DAG execution, and reported `passed=true`.
+  - `PYTHONPATH=src bash scripts/run_failure_recovery_validation.sh` passed its embedded `168`-test unittest suite, completed replay scenarios, and reported `real_docker_validation=true`.
