@@ -449,17 +449,19 @@ class ParallelSubtaskExecutionRunner:
             dry_run=False,
         )
 
-        start = time.monotonic()
         adapter_result = SubtaskAdapterResult(ok=False, failure_reason="subtask_not_executed")
         produced_artifacts: tuple[str, ...] = ()
         ownership_check = OwnershipCheckResult(passed=True, changed_paths=(), violations=())
         failure_reason: str | None = None
+        execution_start: float | None = None
+        execution_end: float | None = None
         try:
             before_status = self._helper._git_status(context.worktree_path)  # noqa: SLF001
             if before_status.strip():
                 failure_reason = "workspace_dirty_before_execution"
             else:
                 try:
+                    execution_start = time.monotonic()
                     adapter_result = self._adapter.execute(
                         SubtaskAdapterRequest(
                             task_id=request.plan.task_id,
@@ -470,7 +472,9 @@ class ParallelSubtaskExecutionRunner:
                             dependency_input_path=dependency_input_path,
                         )
                     )
+                    execution_end = time.monotonic()
                 except Exception as exc:
+                    execution_end = time.monotonic()
                     adapter_result = SubtaskAdapterResult(ok=False, failure_reason=str(exc) or "worker_runtime_error")
                 after_status = self._helper._git_status(context.worktree_path)  # noqa: SLF001
                 ownership_check = self._helper._ownership_check(  # noqa: SLF001
@@ -496,7 +500,10 @@ class ParallelSubtaskExecutionRunner:
         finally:
             self._worktree_manager.cleanup_worktree(spec, worktree_plan)
 
-        elapsed = time.monotonic() - start
+        # Timeout classification must reflect only the worker execution window.
+        # Cleanup and post-execution validation stay outside the budget so load-sensitive
+        # cleanup latency cannot flip a deterministic run into worker_timeout.
+        elapsed = 0.0 if execution_start is None or execution_end is None else execution_end - execution_start
         timeout_exceeded = elapsed > request.resource_limits.per_worker_timeout_seconds
         if failure_reason is None and timeout_exceeded:
             failure_reason = "worker_timeout"

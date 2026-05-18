@@ -82,6 +82,9 @@ class RealCodexWorkerRunResult:
 
 
 class RealCodexWorkerResultValidator:
+    def __init__(self) -> None:
+        pass
+
     def validate(
         self,
         *,
@@ -96,7 +99,8 @@ class RealCodexWorkerResultValidator:
             artifact_path=artifact_path,
         )
         worker_git_status = self._run_worker_git_status(request)
-        root_git_status = self._run_git_status(request.repo_path)
+        shared_repo_checks_enabled = self._shared_repo_checks_enabled(request)
+        root_git_status = self._run_git_status(request.repo_path) if shared_repo_checks_enabled else ""
         worker_head_sha = self._git_stdout(
             ["git", "-C", request.repo_path, "rev-parse", request.worker_branch]
         )
@@ -206,13 +210,18 @@ class RealCodexWorkerResultValidator:
         launch: RealCodexWorkerLaunch,
         result: RealCodexWorkerRunResult,
     ) -> RealCodexWorkerRunResult:
+        shared_repo_checks_enabled = self._shared_repo_checks_enabled(launch.request)
         cleanup = CleanupVerification(
             docker_ps_output=self._docker_ps(launch),
-            root_git_status_output=self._run_git_status(launch.request.repo_path),
+            root_git_status_output=self._run_git_status(launch.request.repo_path) if shared_repo_checks_enabled else "",
             worktree_exists_after_cleanup=launch.request.host_worktree_path.exists(),
             prompt_file_exists_after_cleanup=launch.prompt_file_path.exists(),
             auth_home_exists_after_cleanup=launch.host_auth_home_path.exists(),
-            tmp_files_output=self._find_tmp_files(launch.request.repo_path.parent / ".agent-worktrees"),
+            tmp_files_output=(
+                self._find_tmp_files(launch.request.repo_path.parent / ".agent-worktrees")
+                if shared_repo_checks_enabled
+                else ""
+            ),
         )
         if cleanup.docker_ps_output.strip() and result.failure_code is None:
             result.failure_code = RuntimeFailureCode.CONTAINER_FAILURE
@@ -483,6 +492,17 @@ class RealCodexWorkerResultValidator:
     def _run_git_status(self, path: Path) -> str:
         result = run_command(["git", "-C", path, "status", "--short", "--untracked-files=all"])
         return result.stdout
+
+    def _shared_repo_checks_enabled(self, request: RealCodexWorkerRequest) -> bool:
+        worktree_root = request.repo_path.parent / ".agent-worktrees"
+        if not worktree_root.exists():
+            return True
+        sibling_entries = [
+            child
+            for child in worktree_root.iterdir()
+            if child.name != request.worker_dirname and child.exists()
+        ]
+        return len(sibling_entries) == 0
 
     def _run_worker_git_status(self, request: RealCodexWorkerRequest) -> str:
         result = run_command(

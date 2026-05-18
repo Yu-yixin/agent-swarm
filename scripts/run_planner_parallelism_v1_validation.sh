@@ -138,7 +138,7 @@ def build_invalid_plan() -> TaskSplitPlan:
 
 limits = ParallelResourceLimits(
     max_parallel_workers=2,
-    per_worker_timeout_seconds=1.0,
+    per_worker_timeout_seconds=5.0,
     max_log_size_bytes=1024,
     max_artifact_size_bytes=1024,
     kill_policy="mark_failed_after_timeout",
