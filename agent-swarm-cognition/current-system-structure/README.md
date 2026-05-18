@@ -45,5 +45,6 @@ tags:
 
 ## 当前阶段
 
-- 当前目录已进入 Phase 1B review 对齐阶段
+- 当前目录已完成 Phase 1 closeout
 - 导航层必须保持人工维护、确定性与低重复
+- 后续扩展必须先通过 [PHASE_1_CLOSEOUT.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/PHASE_1_CLOSEOUT.md) 中定义的 gate

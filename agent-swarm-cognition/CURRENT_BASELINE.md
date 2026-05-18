@@ -34,3 +34,10 @@ tags:
 - 本文件只指向规范运行时来源（canonical runtime sources），不复制发布收尾文档（release closeout）内容
 - 当历史 closeout 与规范发布文档（canonical release documents）冲突时，以 reconciliation state 为准
 - foundation source 可以仍然存在于代码中，但不代表当前已发布运行时路径（released runtime path）
+
+## cognition baseline 固化点
+
+- 当前 cognition baseline 收尾文件：
+  - [PHASE_1_CLOSEOUT.md](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/PHASE_1_CLOSEOUT.md)
+- 当前结构入口：
+  - [当前系统结构](/mnt/c/Users/yuyix/Desktop/agent-swarm/agent-swarm-cognition/current-system-structure/README.md)
