@@ -1,3 +1,10 @@
+release:
+  tag: parallel-execution-v1
+  commit: b4a83c3b09860175a74566ded75cb816b006d999
+  status: ACCEPT
+  primary_branch: main
+  canonical_release_closeout: reports/runtime/parallel_execution_v1_release_closeout.md
+
 validation_cases:
   - id: single_worker_failure
     expected: true

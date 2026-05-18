@@ -1,0 +1,29 @@
+runtime_releases:
+
+  parallel_execution_v1:
+
+    release_tag:
+      parallel-execution-v1
+
+    release_commit:
+      b4a83c3b09860175a74566ded75cb816b006d999
+
+    status:
+      ACCEPT
+
+    primary_branch:
+      main
+
+    canonical_release_closeout:
+      reports/runtime/parallel_execution_v1_release_closeout.md
+
+    canonical_validation_matrix:
+      reports/runtime/recovery_validation_matrix.yaml
+
+    superseded_documents:
+      - parallel_execution_self_review_and_merge.md
+      - parallel_execution_merge_closeout.md
+      - parallel_execution_auto_merge_retry_review.md
+      - parallel_execution_auto_merge_retry_closeout.md
+      - parallel_execution_v1_main_branch_closeout.md
+      - parallel_execution_validation_blockers_fix.md
