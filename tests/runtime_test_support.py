@@ -4,7 +4,6 @@ import json
 import shutil
 import subprocess
 from pathlib import Path
-import threading
 
 from swarm_orchestrator.adapters.docker_preflight import DockerCodexPreflightResult
 from swarm_orchestrator.commands import CommandResult
@@ -247,27 +246,21 @@ class DependencyArtifactRuntime(SimulatedRuntime):
 
 
 class MainBranchAdvanceRuntime(SimulatedRuntime):
-    _advance_lock = threading.Lock()
-    _advanced_repos: set[str] = set()
-
     def __init__(self) -> None:
         super().__init__(scenario="success")
 
     def launch(self, launch: RealCodexWorkerLaunch) -> CommandResult:
         result = super().launch(launch)
-        repo_key = str(launch.request.repo_path.resolve())
-        with self._advance_lock:
-            if repo_key not in self._advanced_repos:
-                self._advanced_repos.add(repo_key)
-                target = launch.request.repo_path / "README.md"
-                target.write_text(target.read_text(encoding="utf-8") + "advanced\n", encoding="utf-8")
-                subprocess.run(["git", "-C", launch.request.repo_path, "add", "README.md"], check=True)
-                subprocess.run(
-                    ["git", "-C", launch.request.repo_path, "commit", "-m", "advance main during runtime"],
-                    check=True,
-                    capture_output=True,
-                    text=True,
-                )
+        if launch.request.worker_id == "W01":
+            target = launch.request.repo_path / "README.md"
+            target.write_text(target.read_text(encoding="utf-8") + "advanced\n", encoding="utf-8")
+            subprocess.run(["git", "-C", launch.request.repo_path, "add", "README.md"], check=True)
+            subprocess.run(
+                ["git", "-C", launch.request.repo_path, "commit", "-m", "advance main during runtime"],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
         return result
 
 
