@@ -1,6 +1,6 @@
 # Failure Recovery v1 Report
 
-- Branch: `main`
+- Branch: `fix/failure-recovery-suite-isolation`
 - Validation scope: `failure-state correctness`
 - Runtime freeze: `dependency_dag_v1`, `reactor_artifact_bus_v1`, `multi_worker_orchestration_v1`, `final_gate_v1`
 
