@@ -11,10 +11,10 @@ aliases:
 ## 当前发布真相
 
 - 当前发布基线（released baseline）：`parallel-execution-v1`
-- 规范发布来源（canonical release source）：[并行执行 V1 发布收尾（parallel_execution_v1_release_closeout.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_v1_release_closeout.md)
-- 规范发布索引（canonical release index）：[运行时发布索引（runtime_release_index.yaml）](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/runtime_release_index.yaml)
-- 规范对账来源（canonical reconciliation source）：[并行执行发布对账（parallel_execution_release_reconciliation.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_release_reconciliation.md)
-- 仓库级发布指针（repository-level release pointer）：[仓库说明（README.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/README.md)
+- 规范发布来源（canonical release source）：`reports/runtime/parallel_execution_v1_release_closeout.md`
+- 规范发布索引（canonical release index）：`reports/runtime/runtime_release_index.yaml`
+- 规范对账来源（canonical reconciliation source）：`reports/runtime/parallel_execution_release_reconciliation.md`
+- 仓库级发布指针（repository-level release pointer）：`README.md`
 
 ## 真相来源状态分类
 
@@ -26,23 +26,23 @@ aliases:
 - `reconciliation`
 
 - `current`
-  - [仓库说明（README.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/README.md)
-  - [并行执行 V1 发布收尾（parallel_execution_v1_release_closeout.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_v1_release_closeout.md)
-  - [运行时发布索引（runtime_release_index.yaml）](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/runtime_release_index.yaml)
+  - `README.md`
+  - `reports/runtime/parallel_execution_v1_release_closeout.md`
+  - `reports/runtime/runtime_release_index.yaml`
 - `historical`
-  - [自动合并重试收尾（parallel_execution_auto_merge_retry_closeout.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_auto_merge_retry_closeout.md)
+  - `reports/runtime/parallel_execution_auto_merge_retry_closeout.md`
 - `superseded`
-  - [自审与合并收尾（parallel_execution_self_review_and_merge.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_self_review_and_merge.md)
-  - [并行执行合并收尾（parallel_execution_merge_closeout.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_merge_closeout.md)
-  - [并行执行 V1 主分支收尾（parallel_execution_v1_main_branch_closeout.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_v1_main_branch_closeout.md)
+  - `reports/runtime/parallel_execution_self_review_and_merge.md`
+  - `reports/runtime/parallel_execution_merge_closeout.md`
+  - `reports/runtime/parallel_execution_v1_main_branch_closeout.md`
 - `reconciliation`
-  - [并行执行发布对账（parallel_execution_release_reconciliation.md）](/mnt/c/Users/yuyix/Desktop/agent-swarm/reports/runtime/parallel_execution_release_reconciliation.md)
+  - `reports/runtime/parallel_execution_release_reconciliation.md`
 
 ## 基础实现参照
 
 - 以下来源可以作为基础实现参照（implementation references）存在，但它们不是 `truth_status`：
-  - [旧监督器入口（orchestrator.py）](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/orchestrator.py)
-  - [工作树管理器实现（worktree.py）](/mnt/c/Users/yuyix/Desktop/agent-swarm/src/swarm_orchestrator/worktree.py)
+  - `src/swarm_orchestrator/orchestrator.py`
+  - `src/swarm_orchestrator/worktree.py`
 - 其他 note 中若出现 `status: foundation`，那是 note status，不是本文件中的 `truth_status`
 
 ## 规则

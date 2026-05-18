@@ -50,8 +50,8 @@ aliases:
 
 - graph-visible title、label 与 wikilink display 必须默认使用中文
 - 如需保留英文术语，只能作为括号映射、secondary alias 或精确字段说明
-- 不允许 `[[中文对象|english-display]]`
-- 不允许 `[[english-object]]` 作为当前认知层的主显示入口
+- 不允许 `\[\[中文对象|english-display\]\]`
+- 不允许 `\[\[english-object\]\]` 作为当前认知层的主显示入口
 - 如存在 `aliases`，必须满足“中文 primary、英文 secondary”
 - 如未来引入 `display_label`、`graph_label` 或同类 display-facing metadata，其值必须默认使用中文
 
