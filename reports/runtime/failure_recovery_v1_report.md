@@ -1,6 +1,6 @@
 # Failure Recovery v1 Report
 
-- Branch: `chore/parallel-execution-self-review-and-merge`
+- Branch: `main`
 - Validation scope: `failure-state correctness`
 - Runtime freeze: `dependency_dag_v1`, `reactor_artifact_bus_v1`, `multi_worker_orchestration_v1`, `final_gate_v1`
 
